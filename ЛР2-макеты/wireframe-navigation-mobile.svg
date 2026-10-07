@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="820" viewBox="0 0 1000 820" font-family="Inter, Arial, sans-serif">
+  <rect width="1000" height="820" fill="#E5E7EB"/>
+  <text x="40" y="26" font-size="15" font-weight="700" fill="#6B7280">Wireframe (низкая точность): навигационные элементы — мобильное приложение, 375 × 670</text>
+
+  <!-- PHONE 1: typical screen with bottom nav -->
+  <g transform="translate(40,40)">
+    <rect x="0" y="0" width="375" height="670" rx="24" fill="#F9FAFB" stroke="#6B7280" stroke-width="2"/>
+    <rect x="130" y="10" width="115" height="16" rx="8" fill="#D1D5DB"/>
+    <rect x="8" y="40" width="359" height="56" rx="10" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <text x="24" y="74" font-size="14" fill="#374151">← Заголовок раздела</text>
+    <text x="300" y="74" font-size="13" fill="#6B7280">Профиль</text>
+    <rect x="16" y="112" width="343" height="440" fill="#FFFFFF" stroke="#9CA3AF" stroke-dasharray="6 4"/>
+    <text x="187" y="330" font-size="14" fill="#9CA3AF" text-anchor="middle">Контент экрана</text>
+    <rect x="8" y="574" width="359" height="80" rx="12" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <rect x="20" y="592" width="80" height="44" rx="8" fill="#9CA3AF"/>
+    <rect x="106" y="592" width="80" height="44" rx="8" fill="#F3F4F6"/>
+    <rect x="192" y="592" width="80" height="44" rx="8" fill="#F3F4F6"/>
+    <rect x="278" y="592" width="80" height="44" rx="8" fill="#F3F4F6"/>
+    <text x="34" y="619" font-size="12" fill="#FFFFFF">Генератор</text>
+    <text x="124" y="619" font-size="12" fill="#6B7280">Каталог</text>
+    <text x="212" y="619" font-size="12" fill="#6B7280">История</text>
+    <text x="296" y="619" font-size="12" fill="#6B7280">Ещё</text>
+    <text x="187" y="700" font-size="12" fill="#6B7280" text-anchor="middle">← нижняя навигация (4 пункта)</text>
+  </g>
+
+  <!-- PHONE 2: execution mode, no global nav -->
+  <g transform="translate(470,40)">
+    <rect x="0" y="0" width="375" height="670" rx="24" fill="#F9FAFB" stroke="#6B7280" stroke-width="2"/>
+    <rect x="130" y="10" width="115" height="16" rx="8" fill="#D1D5DB"/>
+    <rect x="8" y="40" width="359" height="56" rx="10" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <text x="24" y="74" font-size="14" fill="#374151">Выполнение · Слот 3/9</text>
+    <rect x="16" y="112" width="343" height="18" rx="9" fill="#E5E7EB"/>
+    <rect x="16" y="112" width="120" height="18" rx="9" fill="#9CA3AF"/>
+    <rect x="16" y="146" width="343" height="300" rx="12" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <rect x="32" y="162" width="311" height="150" rx="8" fill="#E5E7EB"/>
+    <text x="187" y="245" font-size="14" fill="#9CA3AF" text-anchor="middle">Видео техники</text>
+    <rect x="32" y="328" width="200" height="18" fill="#D1D5DB"/>
+    <rect x="32" y="356" width="120" height="20" rx="10" fill="#E5E7EB"/>
+    <rect x="160" y="356" width="120" height="20" rx="10" fill="#E5E7EB"/>
+    <rect x="16" y="462" width="166" height="64" rx="10" fill="#F3F4F6" stroke="#9CA3AF"/>
+    <text x="99" y="500" font-size="13" fill="#6B7280" text-anchor="middle">Оценить 1–10</text>
+    <rect x="193" y="462" width="166" height="64" rx="10" fill="#F3F4F6" stroke="#9CA3AF"/>
+    <text x="276" y="500" font-size="13" fill="#6B7280" text-anchor="middle">Заменить</text>
+    <text x="187" y="700" font-size="12" fill="#6B7280" text-anchor="middle">← монопольный режим: навигация скрыта</text>
+  </g>
+
+  <text x="40" y="776" font-size="13" fill="#6B7280">Правило: зона нажатия ≥ 44 × 44 px; элементы управления — в нижней трети (работа одной рукой).</text>
+  <text x="40" y="800" font-size="13" fill="#6B7280">Активный пункт — акцентный цвет + подпись; недоступные пункты — серые и не кликабельны.</text>
+</svg>

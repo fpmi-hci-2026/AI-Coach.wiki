@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="Inter, Arial, sans-serif">
+  <rect width="1200" height="820" fill="#E5E7EB"/>
+  <text x="40" y="26" font-size="15" font-weight="700" fill="#6B7280">Wireframe (низкая точность): страница поиска — веб и мобильный</text>
+
+  <!-- WEB SEARCH -->
+  <g transform="translate(40,40)">
+    <text x="0" y="0" font-size="14" font-weight="600" fill="#4B5563">Веб: строка поиска с подсказками</text>
+    <rect x="0" y="12" width="1120" height="380" fill="#F9FAFB" stroke="#9CA3AF" stroke-width="2"/>
+    <rect x="32" y="40" width="700" height="44" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+    <circle cx="60" cy="62" r="9" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+    <line x1="67" y1="69" x2="74" y2="76" stroke="#9CA3AF" stroke-width="2"/>
+    <text x="86" y="69" font-size="14" fill="#9CA3AF">Найти упражнение: название, мышца, инвентарь</text>
+    <text x="700" y="69" font-size="14" fill="#9CA3AF">✕</text>
+    <text x="748" y="60" font-size="12" fill="#9CA3AF">горячая клавиша: / или Ctrl+K</text>
+
+    <!-- autocomplete -->
+    <rect x="32" y="84" width="700" height="150" rx="8" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <text x="48" y="108" font-size="12" fill="#9CA3AF">Упражнения</text>
+    <rect x="48" y="116" width="300" height="12" fill="#E5E7EB"/>
+    <rect x="48" y="138" width="360" height="12" fill="#E5E7EB"/>
+    <text x="48" y="176" font-size="12" fill="#9CA3AF">Мышцы / Инвентарь</text>
+    <rect x="48" y="184" width="220" height="12" fill="#E5E7EB"/>
+    <text x="48" y="218" font-size="13" fill="#6B7280">Тяга штанги в наклоне</text>
+    <text x="330" y="218" font-size="13" fill="#9CA3AF">широчайшие · штанга · опытный</text>
+
+    <!-- results -->
+    <text x="32" y="272" font-size="13" fill="#6B7280">Найдено 47 упражнений · активные фильтры: Спина ✕ · Гантели ✕</text>
+    <rect x="32" y="288" width="700" height="52" rx="8" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <rect x="48" y="304" width="220" height="14" fill="#D1D5DB"/>
+    <rect x="48" y="324" width="150" height="10" fill="#E5E7EB"/>
+    <rect x="600" y="304" width="116" height="26" rx="6" fill="#D1D5DB"/>
+    <rect x="32" y="348" width="700" height="52" rx="8" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <rect x="48" y="364" width="260" height="14" fill="#D1D5DB"/>
+    <rect x="48" y="384" width="170" height="10" fill="#E5E7EB"/>
+
+    <!-- empty state -->
+    <rect x="760" y="12" width="360" height="220" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <text x="940" y="46" font-size="14" fill="#4B5563" text-anchor="middle">Состояние «Ничего не найдено»</text>
+    <rect x="800" y="70" width="280" height="14" fill="#E5E7EB"/>
+    <text x="940" y="118" font-size="13" fill="#6B7280" text-anchor="middle">Попробуйте изменить запрос</text>
+    <rect x="800" y="140" width="130" height="32" rx="8" fill="#F3F4F6" stroke="#9CA3AF"/>
+    <text x="865" y="161" font-size="12" fill="#374151" text-anchor="middle">Сбросить фильтры</text>
+    <rect x="946" y="140" width="140" height="32" rx="8" fill="#F3F4F6" stroke="#9CA3AF"/>
+    <text x="1016" y="161" font-size="12" fill="#374151" text-anchor="middle">Похожие упражнения</text>
+    <text x="800" y="206" font-size="12" fill="#9CA3AF">Возможно, вы имели в виду: «подтягивания»</text>
+
+    <!-- sorting -->
+    <rect x="760" y="248" width="360" height="144" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <text x="780" y="276" font-size="13" fill="#4B5563">Сортировка</text>
+    <rect x="780" y="290" width="140" height="24" rx="6" fill="#F3F4F6" stroke="#9CA3AF"/>
+    <text x="800" y="307" font-size="12" fill="#374151">Релевантность</text>
+    <rect x="780" y="324" width="120" height="24" rx="6" fill="#F3F4F6" stroke="#9CA3AF"/>
+    <text x="800" y="341" font-size="12" fill="#374151">Название А–Я</text>
+    <rect x="780" y="358" width="150" height="24" rx="6" fill="#F3F4F6" stroke="#9CA3AF"/>
+    <text x="800" y="375" font-size="12" fill="#374151">Уровень (простые)</text>
+    <text x="780" y="404" font-size="12" fill="#9CA3AF">← сортировка результатов</text>
+  </g>
+
+  <!-- MOBILE SEARCH -->
+  <g transform="translate(40,470)">
+    <text x="0" y="0" font-size="14" font-weight="600" fill="#4B5563">Мобильный: полноэкранный поиск</text>
+    <rect x="0" y="14" width="375" height="300" rx="20" fill="#F9FAFB" stroke="#6B7280" stroke-width="2"/>
+    <rect x="16" y="32" width="343" height="44" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+    <text x="32" y="60" font-size="14" fill="#9CA3AF">🔍  Поиск упражнения</text>
+    <rect x="16" y="88" width="343" height="120" rx="10" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <rect x="32" y="104" width="200" height="12" fill="#E5E7EB"/>
+    <rect x="32" y="126" width="240" height="12" fill="#E5E7EB"/>
+    <rect x="32" y="148" width="180" height="12" fill="#E5E7EB"/>
+    <rect x="16" y="220" width="343" height="72" rx="10" fill="#FFFFFF" stroke="#9CA3AF"/>
+    <rect x="32" y="236" width="200" height="14" fill="#D1D5DB"/>
+    <rect x="32" y="258" width="120" height="10" fill="#E5E7EB"/>
+    <text x="187" y="338" font-size="12" fill="#6B7280" text-anchor="middle">иконка поиска в шапке → полноэкранный режим</text>
+  </g>
+
+  <text x="470" y="500" font-size="13" fill="#6B7280">Подсказки: 8 элементов, задержка 200 мс, группы «Упражнения / Мышцы / Инвентарь».</text>
+  <text x="470" y="524" font-size="13" fill="#6B7280">Опечатки: нечёткое сравнение (триграммы, порог ~0,7) и блок «Возможно, вы имели в виду».</text>
+  <text x="470" y="548" font-size="13" fill="#6B7280">Результат всегда содержит метки (мышца · инвентарь · уровень) и краткое описание.</text>
+</svg>

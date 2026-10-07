@@ -1,0 +1,219 @@
+{
+  "main": {
+    "id": "4372b592152c44c4",
+    "type": "split",
+    "children": [
+      {
+        "id": "581b02f165857c35",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3203f8b30ba7a52b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Лабораторная-2.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Лабораторная-2"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "c40979bf9e84d232",
+    "type": "split",
+    "children": [
+      {
+        "id": "22c34473f39bb438",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "689d27dacaa1edb0",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Файловый менеджер"
+            }
+          },
+          {
+            "id": "1b6cc6a8b818751f",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Поиск"
+            }
+          },
+          {
+            "id": "2e3c0c934d031c1c",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Закладки"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "367ebff7578752a3",
+    "type": "split",
+    "children": [
+      {
+        "id": "00082513a937fec7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "602c6b2fff29e826",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Лабораторная-2.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Обратные ссылки"
+            }
+          },
+          {
+            "id": "c04e9b845b106f73",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Лабораторная-2.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Исходящие ссылки"
+            }
+          },
+          {
+            "id": "44612864d4b6bc91",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Теги"
+            }
+          },
+          {
+            "id": "d8bb54354c690f04",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Все свойства"
+            }
+          },
+          {
+            "id": "11902c800483795e",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Лабораторная-2.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Структура"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Меню быстрого перехода": false,
+      "graph:Граф": false,
+      "canvas:Создать новый холст": false,
+      "daily-notes:Сегодняшняя заметка": false,
+      "templates:Вставить шаблон": false,
+      "command-palette:Открыть палитру команд": false,
+      "bases:Создать новую базу": false
+    }
+  },
+  "active": "3203f8b30ba7a52b",
+  "lastOpenFiles": [
+    "Переработка разделов ЛР1.md",
+    "Лабораторная-2.md",
+    "ЛР2-макеты/mockup-catalog-mobile.svg",
+    "ЛР2-макеты/mockup-execution-mobile.svg",
+    "ЛР2-макеты/mockup-generator-mobile.svg",
+    "ЛР2-макеты/mockup-admin-web.svg",
+    "ЛР2-макеты/mockup-history-web.svg",
+    "ЛР2-макеты/mockup-generator-web.svg",
+    "ЛР2-макеты/wireframe-filter.svg",
+    "ЛР2-макеты/wireframe-search.svg",
+    "ЛР2-макеты/wireframe-navigation-mobile.svg",
+    "ЛР2-макеты/wireframe-navigation-web.svg",
+    "ЛР2-макеты",
+    "Отчёт о выполнении лабораторной работы.md",
+    "Дизайн-макеты.md",
+    "Совокупная диаграмма взаимодействия.md",
+    "Интерактивные раскадровки.md",
+    "Карта пути клиента.md",
+    "Карта влияния.md",
+    "Общая диаграмма путей.md",
+    "Навигационная модель системы.md",
+    "Система поиска.md",
+    "Система навигации.md",
+    "Система именования.md",
+    "Система организации контента.md"
+  ]
+}

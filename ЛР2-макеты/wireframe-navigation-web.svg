@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="Inter, Arial, sans-serif">
+  <rect width="1200" height="800" fill="#E5E7EB"/>
+  <text x="40" y="26" font-size="15" font-weight="700" fill="#6B7280">Wireframe (низкая точность): навигационные элементы — веб-приложение, 1440 px</text>
+
+  <rect x="40" y="40" width="1120" height="720" fill="#F9FAFB" stroke="#9CA3AF" stroke-width="2"/>
+
+  <!-- HEADER -->
+  <rect x="40" y="40" width="1120" height="64" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <rect x="64" y="58" width="28" height="28" fill="#D1D5DB" stroke="#9CA3AF"/>
+  <text x="102" y="78" font-size="14" fill="#4B5563">Логотип «AI Fitness»</text>
+  <rect x="330" y="58" width="86" height="28" rx="6" fill="#D1D5DB"/>
+  <text x="345" y="77" font-size="13" fill="#374151">Генератор</text>
+  <rect x="428" y="58" width="76" height="28" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="446" y="77" font-size="13" fill="#374151">Каталог</text>
+  <rect x="516" y="58" width="76" height="28" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="534" y="77" font-size="13" fill="#374151">История</text>
+  <rect x="604" y="58" width="96" height="28" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="614" y="77" font-size="13" fill="#374151">Админ (admin)</text>
+  <rect x="980" y="58" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="1000" y="77" font-size="13" fill="#374151">Профиль (имя)</text>
+  <text x="700" y="30" font-size="12" fill="#9CA3AF">← глобальная навигация (4–5 пунктов + профиль)</text>
+
+  <!-- BREADCRUMBS -->
+  <text x="64" y="134" font-size="13" fill="#6B7280">Главная  /  Каталог  /  Спина</text>
+  <text x="1000" y="134" font-size="12" fill="#9CA3AF">← хлебные крошки</text>
+
+  <!-- LOCAL TABS -->
+  <rect x="64" y="150" width="112" height="32" rx="6" fill="#9CA3AF"/>
+  <text x="86" y="171" font-size="13" fill="#FFFFFF">Мышцы</text>
+  <rect x="184" y="150" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="200" y="171" font-size="13" fill="#374151">Оборудование</text>
+  <rect x="332" y="150" width="112" height="32" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="354" y="171" font-size="13" fill="#374151">Уровень</text>
+  <text x="700" y="171" font-size="12" fill="#9CA3AF">← локальная навигация (таб-бар)</text>
+
+  <!-- CONTENT -->
+  <rect x="64" y="198" width="1072" height="420" fill="#FFFFFF" stroke="#9CA3AF" stroke-dasharray="6 4"/>
+  <text x="560" y="420" font-size="16" fill="#9CA3AF" text-anchor="middle">Контент раздела (карточки упражнений / плана / истории)</text>
+
+  <!-- LOCAL CARD SAMPLE -->
+  <rect x="88" y="222" width="480" height="112" rx="10" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <rect x="108" y="244" width="180" height="16" fill="#D1D5DB"/>
+  <rect x="108" y="270" width="280" height="12" fill="#E5E7EB"/>
+  <rect x="108" y="292" width="90" height="20" rx="10" fill="#E5E7EB"/>
+  <rect x="206" y="292" width="90" height="20" rx="10" fill="#E5E7EB"/>
+  <rect x="404" y="296" width="140" height="28" rx="6" fill="#D1D5DB"/>
+
+  <rect x="592" y="222" width="520" height="112" rx="10" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <rect x="612" y="244" width="200" height="16" fill="#D1D5DB"/>
+  <rect x="612" y="270" width="320" height="12" fill="#E5E7EB"/>
+  <rect x="612" y="292" width="90" height="20" rx="10" fill="#E5E7EB"/>
+  <rect x="710" y="292" width="90" height="20" rx="10" fill="#E5E7EB"/>
+
+  <!-- BACK TO TOP -->
+  <rect x="1010" y="636" width="126" height="34" rx="17" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="1032" y="658" font-size="13" fill="#374151">↑ Наверх</text>
+
+  <!-- FOOTER -->
+  <rect x="40" y="690" width="1120" height="70" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="64" y="720" font-size="13" fill="#6B7280">О продукте · Помощь / FAQ · Карта сайта · Политика конфиденциальности · Контакты</text>
+  <text x="64" y="744" font-size="12" fill="#9CA3AF">© 2026 AI Fitness</text>
+  <text x="700" y="720" font-size="12" fill="#9CA3AF">← футер: вспомогательная навигация и карта сайта</text>
+
+  <!-- LEGEND -->
+  <rect x="40" y="770" width="1120" height="24" fill="none"/>
+  <text x="40" y="790" font-size="12" fill="#6B7280">Обозначения: серая заливка — активный элемент; белый с рамкой — доступный; пунктир — область контента; подписи со стрелкой — пояснения к навигации.</text>
+</svg>
