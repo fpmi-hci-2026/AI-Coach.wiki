@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ai-fitness-coach": {
+      "command": "python",
+      "args": ["D:/Code/BSU/P4MI/Lab1/AI-Coach.wiki/lr4/mcp-server/server.py"],
+      "env": {
+        "MCP_DB_PATH": "D:/Code/BSU/P4MI/Lab1/AI-Coach.wiki/lr4/mcp-server/data/fitness.db",
+        "MCP_ACTOR": "claude-desktop"
+      }
+    }
+  }
+}

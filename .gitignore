@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Данные и секреты
+.env
+lr4/mcp-server/data/
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+.next/
+npm-debug.log*
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.obsidian/
