@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="780" viewBox="0 0 520 780" font-family="Inter, Arial, sans-serif">
+  <rect width="520" height="780" fill="#F9FAFB"/>
+  <text x="72" y="30" font-size="14" font-weight="700" fill="#6B7280">Дизайн-макет: Генератор (мобильный, 375 × 670, 8 pt)</text>
+
+  <g transform="translate(72,44)">
+    <rect x="0" y="0" width="375" height="670" rx="28" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+
+    <!-- TOP BAR -->
+    <rect x="0" y="0" width="375" height="88" rx="28" fill="#2563EB"/>
+    <rect x="0" y="60" width="375" height="28" fill="#2563EB"/>
+    <circle cx="36" cy="46" r="9" fill="#FFFFFF"/>
+    <text x="54" y="52" font-size="16" font-weight="700" fill="#FFFFFF">AI Fitness</text>
+    <text x="300" y="52" font-size="13" fill="#DBEAFE">Профиль</text>
+    <text x="24" y="82" font-size="13" fill="#DBEAFE">Новая тренировка · быстрый старт</text>
+
+    <!-- MUSCLES -->
+    <text x="20" y="124" font-size="14" font-weight="600" fill="#111827">💪 Целевые мышцы</text>
+    <rect x="20" y="136" width="86" height="32" rx="16" fill="#2563EB"/>
+    <text x="42" y="157" font-size="12" fill="#FFFFFF">Спина</text>
+    <rect x="114" y="136" width="82" height="32" rx="16" fill="#2563EB"/>
+    <text x="134" y="157" font-size="12" fill="#FFFFFF">Пресс</text>
+    <rect x="204" y="136" width="72" height="32" rx="16" fill="#F3F4F6" stroke="#E5E7EB"/>
+    <text x="222" y="157" font-size="12" fill="#374151">Ноги</text>
+    <rect x="284" y="136" width="72" height="32" rx="16" fill="#F3F4F6" stroke="#E5E7EB"/>
+    <text x="302" y="157" font-size="12" fill="#374151">Плечи</text>
+
+    <!-- EQUIPMENT -->
+    <text x="20" y="202" font-size="14" font-weight="600" fill="#111827">🏋 Оборудование</text>
+    <rect x="20" y="214" width="92" height="32" rx="16" fill="#16A34A"/>
+    <text x="38" y="235" font-size="12" fill="#FFFFFF">Гантели</text>
+    <rect x="120" y="214" width="112" height="32" rx="16" fill="#16A34A"/>
+    <text x="138" y="235" font-size="12" fill="#FFFFFF">Резин. ленты</text>
+    <rect x="240" y="214" width="116" height="32" rx="16" fill="#F3F4F6" stroke="#E5E7EB"/>
+    <text x="262" y="235" font-size="12" fill="#374151">Турник</text>
+
+    <!-- INJURIES -->
+    <text x="20" y="280" font-size="14" font-weight="600" fill="#DC2626">⚠ Ограничения</text>
+    <rect x="20" y="292" width="96" height="32" rx="16" fill="#DC2626"/>
+    <text x="46" y="313" font-size="12" fill="#FFFFFF">Кифоз</text>
+    <rect x="124" y="292" width="128" height="32" rx="16" fill="#F3F4F6" stroke="#E5E7EB"/>
+    <text x="142" y="313" font-size="12" fill="#374151">Боль в колене</text>
+
+    <!-- DURATION -->
+    <text x="20" y="358" font-size="14" font-weight="600" fill="#111827">🕐 Время: 45 мин</text>
+    <rect x="20" y="368" width="335" height="8" rx="4" fill="#E5E7EB"/>
+    <rect x="20" y="368" width="160" height="8" rx="4" fill="#2563EB"/>
+    <circle cx="180" cy="372" r="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+
+    <!-- LEVEL -->
+    <text x="20" y="410" font-size="14" font-weight="600" fill="#111827">Уровень подготовки</text>
+    <rect x="20" y="420" width="335" height="44" rx="10" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="36" y="448" font-size="13" fill="#374151">Опытный (Intermediate)</text>
+    <text x="330" y="448" font-size="12" fill="#6B7280">▾</text>
+
+    <!-- SAFETY NOTE -->
+    <rect x="20" y="478" width="335" height="48" rx="10" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="36" y="498" font-size="12" font-weight="600" fill="#B45309">⚠ Учтено: кифоз — осевые нагрузки</text>
+    <text x="36" y="516" font-size="12" fill="#92400E">исключены</text>
+
+    <!-- CTA -->
+    <rect x="20" y="538" width="335" height="52" rx="12" fill="#2563EB"/>
+    <text x="187" y="570" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle">Создать программу</text>
+
+    <!-- BOTTOM NAV -->
+    <rect x="0" y="600" width="375" height="70" fill="#FFFFFF"/>
+    <line x1="0" y1="600" x2="375" y2="600" stroke="#E5E7EB"/>
+    <rect x="14" y="614" width="72" height="42" rx="10" fill="#DBEAFE"/>
+    <text x="50" y="640" font-size="11" fill="#1D4ED8" text-anchor="middle">Генератор</text>
+    <text x="140" y="640" font-size="11" fill="#9CA3AF" text-anchor="middle">Каталог</text>
+    <text x="228" y="640" font-size="11" fill="#9CA3AF" text-anchor="middle">История</text>
+    <text x="316" y="640" font-size="11" fill="#9CA3AF" text-anchor="middle">Ещё</text>
+  </g>
+
+  <text x="72" y="744" font-size="12" fill="#6B7280">Крупные чипы (зона ≥ 44 px), одна задача на экран.</text>
+  <text x="72" y="764" font-size="12" fill="#6B7280">Базовый текст 16 px, масштабирование до 20 px (55+).</text>
+</svg>

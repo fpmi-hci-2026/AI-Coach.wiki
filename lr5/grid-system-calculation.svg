@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Inter, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="1160" height="680" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+
+  <text x="600" y="58" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">Расчёт 12-колоночной модульной сетки (по методике ЛР5)</text>
+
+  <!-- FORMULA 1: 1140px (as in Lab 5 PDF page 10) -->
+  <g transform="translate(60, 86)">
+    <rect x="0" y="0" width="1080" height="270" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="540" y="30" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">1. Расчёт для разрешения 992–1199 px (ширина контейнера 1140 px, 12 колонок, 11 пробелов по 12 px)</text>
+
+    <text x="540" y="64" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">11 × 12 px = 132 px   <tspan font-size="13" font-weight="400" fill="#6B7280">(суммарная ширина всех межколоночных пробелов — gutters)</tspan></text>
+    <text x="540" y="96" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">1140 px − 132 px = 1008 px   <tspan font-size="13" font-weight="400" fill="#6B7280">(вычитаем ширину пробелов из ширины контейнера)</tspan></text>
+    <text x="540" y="128" font-size="16" font-weight="700" fill="#16A34A" text-anchor="middle">1008 px / 12 = 84 px   <tspan font-size="13" font-weight="400" fill="#6B7280">(делим оставшееся значение на количество колонок)</tspan></text>
+
+    <!-- 12 orange/blue columns visualization -->
+    <g transform="translate(52, 158)">
+      <!-- Gutter labels -->
+      <text x="80" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="162" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="244" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="326" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="408" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="490" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="572" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="654" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="736" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="818" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+      <text x="900" y="-8" font-size="11" fill="#6B7280" text-anchor="middle">12px</text>
+
+      <!-- 12 columns -->
+      <rect x="0" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="35" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="82" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="117" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="164" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="199" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="246" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="281" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="328" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="363" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="410" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="445" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="492" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="527" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="574" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="609" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="656" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="691" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="738" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="773" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="820" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="855" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+      <rect x="902" y="0" width="70" height="48" rx="4" fill="#F97316"/><text x="937" y="66" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">84px</text>
+
+      <line x1="0" y1="88" x2="430" y2="88" stroke="#111827" stroke-width="1.5"/>
+      <text x="486" y="93" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">1140 px</text>
+      <line x1="542" y1="88" x2="972" y2="88" stroke="#111827" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- FORMULA 2: 1440px AND SUMMARY OF ALL 6 BREAKPOINTS -->
+  <g transform="translate(60, 376)">
+    <rect x="0" y="0" width="1080" height="304" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="540" y="30" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">2. Расчёт для основного веб-макета 1440 px и сводка по 6 разрешениям (Задание 2)</text>
+
+    <text x="540" y="58" font-size="14" fill="#111827" text-anchor="middle">Для 1440 px: внешние поля (margin) = 2 × 72 px = 144 px → контейнер = 1296 px; пробелы = 11 × 24 px = 264 px → <tspan font-weight="700" fill="#2563EB">колонка = (1296 − 264) / 12 = 86 px</tspan></text>
+
+    <!-- Layout breakdown on 12 columns -->
+    <g transform="translate(52, 80)">
+      <rect x="0" y="0" width="234" height="44" rx="6" fill="#DBEAFE" stroke="#2563EB"/>
+      <text x="117" y="27" font-size="13" font-weight="700" fill="#1E3A8A" text-anchor="middle">Боковая панель фильтров (3 кол. = 306 px)</text>
+
+      <rect x="246" y="0" width="234" height="44" rx="6" fill="#DCFCE7" stroke="#16A34A"/>
+      <text x="363" y="27" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">Карточка 1 (3 кол. = 306 px)</text>
+
+      <rect x="492" y="0" width="234" height="44" rx="6" fill="#DCFCE7" stroke="#16A34A"/>
+      <text x="609" y="27" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">Карточка 2 (3 кол. = 306 px)</text>
+
+      <rect x="738" y="0" width="234" height="44" rx="6" fill="#DCFCE7" stroke="#16A34A"/>
+      <text x="855" y="27" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">Карточка 3 (3 кол. = 306 px)</text>
+    </g>
+
+    <!-- Table of 6 breakpoints -->
+    <g transform="translate(36, 144)">
+      <rect x="0" y="0" width="1008" height="28" rx="4" fill="#EFF6FF"/>
+      <text x="90" y="19" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">Диапазон (методичка)</text>
+      <text x="230" y="19" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">Фрейм / Контейнер</text>
+      <text x="355" y="19" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">Колонок</text>
+      <text x="465" y="19" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">Ширина кол.</text>
+      <text x="575" y="19" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">Gutter / Margin</text>
+      <text x="790" y="19" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">Перестроение макета «Каталог упражнений»</text>
+
+      <text x="90" y="44" font-size="12" fill="#111827" text-anchor="middle">1) 1440 px</text>
+      <text x="230" y="44" font-size="12" fill="#374151" text-anchor="middle">1440 px / 1296 px</text>
+      <text x="355" y="44" font-size="12" fill="#374151" text-anchor="middle">12</text>
+      <text x="465" y="44" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">86 px</text>
+      <text x="575" y="44" font-size="12" fill="#374151" text-anchor="middle">24 px / 72 px</text>
+      <text x="790" y="44" font-size="12" fill="#374151" text-anchor="middle">Sidebar 3 кол. + 3 карточки в ряд (по 3 кол.)</text>
+
+      <text x="90" y="66" font-size="12" fill="#111827" text-anchor="middle">2) 992–1199 px</text>
+      <text x="230" y="66" font-size="12" fill="#374151" text-anchor="middle">1140 px / 1140 px</text>
+      <text x="355" y="66" font-size="12" fill="#374151" text-anchor="middle">12</text>
+      <text x="465" y="66" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">84 px</text>
+      <text x="575" y="66" font-size="12" fill="#374151" text-anchor="middle">12 px / 0 (24) px</text>
+      <text x="790" y="66" font-size="12" fill="#374151" text-anchor="middle">Sidebar 4 кол. + 2 карточки в ряд (по 4 кол.)</text>
+
+      <text x="90" y="88" font-size="12" fill="#111827" text-anchor="middle">3) 768–991 px</text>
+      <text x="230" y="88" font-size="12" fill="#374151" text-anchor="middle">834 px / 770 px</text>
+      <text x="355" y="88" font-size="12" fill="#374151" text-anchor="middle">8</text>
+      <text x="465" y="88" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">82,25 px</text>
+      <text x="575" y="88" font-size="12" fill="#374151" text-anchor="middle">16 px / 32 px</text>
+      <text x="790" y="88" font-size="12" fill="#374151" text-anchor="middle">Фильтры в top-bar + 2 карточки в ряд (по 4 кол.)</text>
+
+      <text x="90" y="110" font-size="12" fill="#111827" text-anchor="middle">4) 576–767 px</text>
+      <text x="230" y="110" font-size="12" fill="#374151" text-anchor="middle">640 px / 592 px</text>
+      <text x="355" y="110" font-size="12" fill="#374151" text-anchor="middle">6</text>
+      <text x="465" y="110" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">85,33 px</text>
+      <text x="575" y="110" font-size="12" fill="#374151" text-anchor="middle">16 px / 24 px</text>
+      <text x="790" y="110" font-size="12" fill="#374151" text-anchor="middle">Бургер-меню, 2 компактные карточки (по 3 кол.)</text>
+
+      <text x="90" y="132" font-size="12" fill="#111827" text-anchor="middle">5) 400–575 px</text>
+      <text x="230" y="132" font-size="12" fill="#374151" text-anchor="middle">430 px / 398 px</text>
+      <text x="355" y="132" font-size="12" fill="#374151" text-anchor="middle">4</text>
+      <text x="465" y="132" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">87,5 px</text>
+      <text x="575" y="132" font-size="12" fill="#374151" text-anchor="middle">16 px / 16 px</text>
+      <text x="790" y="132" font-size="12" fill="#374151" text-anchor="middle">1 колонка карточек (4 кол.), фильтр bottom-sheet</text>
+
+      <text x="90" y="152" font-size="12" fill="#111827" text-anchor="middle">6) 320–399 px</text>
+      <text x="230" y="152" font-size="12" fill="#374151" text-anchor="middle">360 px / 336 px</text>
+      <text x="355" y="152" font-size="12" fill="#374151" text-anchor="middle">4</text>
+      <text x="465" y="152" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">75 px</text>
+      <text x="575" y="152" font-size="12" fill="#374151" text-anchor="middle">12 px / 12 px</text>
+      <text x="790" y="152" font-size="12" fill="#374151" text-anchor="middle">1 колонка, кнопка «В план» на всю ширину карточки</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fitness Coach — Интерактивный прототип веб-приложения (ЛР5)</title>
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --success: #16A34A;
+      --success-text: #15803D;
+      --success-soft: #DCFCE7;
+      --warning: #F59E0B;
+      --warning-text: #B45309;
+      --warning-soft: #FFFBEB;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --bg: #F9FAFB;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F4F6;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+    }
+
+    body[data-theme="v2"] {
+      --primary: #84CC16;
+      --primary-hover: #A3E635;
+      --primary-soft: #365314;
+      --primary-border: #65A30D;
+      --success: #22C55E;
+      --success-text: #86EFAC;
+      --success-soft: #14532D;
+      --warning: #EAB308;
+      --warning-text: #FDE047;
+      --warning-soft: #422006;
+      --danger: #EF4444;
+      --danger-soft: #450A0A;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-alt: #334155;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #334155;
+    }
+
+    body[data-theme="v3"] {
+      --primary: #EA580C;
+      --primary-hover: #C2410C;
+      --primary-soft: #FFEDD5;
+      --primary-border: #FDBA74;
+      --success: #65A30D;
+      --success-text: #047857;
+      --success-soft: #ECFDF5;
+      --warning: #D97706;
+      --warning-text: #92400E;
+      --warning-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --bg: #FDFBF7;
+      --surface: #FFFFFF;
+      --surface-alt: #F5EFE6;
+      --text: #292524;
+      --text-muted: #78716C;
+      --border: #E7E5E4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #E2E8F0;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Lab Control Toolbar */
+    .lab-toolbar {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #3B82F6;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      font-size: 13px;
+    }
+    .lab-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lab-toolbar label { color: #94A3B8; font-weight: 600; }
+    .lab-toolbar select, .lab-toolbar button {
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .lab-toolbar button.active {
+      background: #2563EB;
+      border-color: #60A5FA;
+      font-weight: 600;
+    }
+
+    /* Viewport Frame */
+    .viewport-wrapper {
+      margin: 20px auto;
+      background: var(--bg);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+      position: relative;
+      transition: width 0.25s ease;
+      width: 1440px;
+      max-width: 98vw;
+      border: 2px solid #94A3B8;
+    }
+    .viewport-meta {
+      background: #1E293B;
+      color: #CBD5E1;
+      font-size: 12px;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Grid Overlay */
+    .grid-overlay {
+      position: absolute;
+      inset: 30px 0 0 0;
+      pointer-events: none;
+      display: none;
+      z-index: 50;
+      padding: 0 var(--grid-margin, 72px);
+    }
+    .grid-overlay.visible { display: grid; }
+    .grid-col {
+      background: rgba(244, 63, 94, 0.12);
+      border-left: 1px dashed rgba(244, 63, 94, 0.35);
+      border-right: 1px dashed rgba(244, 63, 94, 0.35);
+      height: 100%;
+    }
+
+    /* App Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .brand-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .plan-pill {
+      background: var(--success-soft);
+      color: var(--success-text);
+      border: 1px solid var(--success);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Main Content Container */
+    .app-container {
+      padding: 24px 36px 40px;
+    }
+    .breadcrumbs {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .page-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    /* Catalog Layout */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .panel-header {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .filter-group { margin-bottom: 18px; }
+    .filter-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    body[data-theme="v2"] .chip.active { color: #0F172A; }
+    .chip.equip.active {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+    .chip.injury.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .search-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .safety-banner {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning);
+      color: var(--warning-text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .video-thumb {
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary);
+      border-radius: 8px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: var(--success-text); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    body[data-theme="v2"] .btn-primary { color: #0F172A; }
+    .btn-success {
+      background: var(--success);
+      color: #FFFFFF;
+    }
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .context-link {
+      color: var(--primary);
+      font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .context-link:hover { text-decoration: underline; }
+
+    /* Generator two-column layout */
+    .generator-layout {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 24px;
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    /* Responsive simulation classes */
+    .viewport-wrapper[data-bp="1140"] .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .viewport-wrapper[data-bp="834"] .catalog-layout,
+    .viewport-wrapper[data-bp="640"] .catalog-layout,
+    .viewport-wrapper[data-bp="430"] .catalog-layout,
+    .viewport-wrapper[data-bp="360"] .catalog-layout {
+      grid-template-columns: 1fr;
+    }
+    .viewport-wrapper[data-bp="834"] .cards-grid,
+    .viewport-wrapper[data-bp="640"] .cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .viewport-wrapper[data-bp="430"] .cards-grid,
+    .viewport-wrapper[data-bp="360"] .cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .viewport-wrapper[data-bp="834"] .generator-layout,
+    .viewport-wrapper[data-bp="640"] .generator-layout,
+    .viewport-wrapper[data-bp="430"] .generator-layout,
+    .viewport-wrapper[data-bp="360"] .generator-layout {
+      grid-template-columns: 1fr;
+    }
+    .viewport-wrapper[data-bp="430"] .app-container,
+    .viewport-wrapper[data-bp="360"] .app-container {
+      padding: 16px 14px 32px;
+    }
+  </style>
+</head>
+<body data-theme="v1">
+
+  <!-- TOP LAB 5 CONTROL PANEL -->
+  <div class="lab-toolbar">
+    <div class="lab-toolbar-group">
+      <strong>ЛР5 Прототип (Веб):</strong>
+      <label for="themeSelect">Палитра (Задание 1):</label>
+      <select id="themeSelect" onchange="setTheme(this.value)">
+        <option value="v1">Вариант 1: Сине-изумрудная (Целевая)</option>
+        <option value="v2">Вариант 2: Тёмно-лаймовая (Неоновый спорт)</option>
+        <option value="v3">Вариант 3: Терракотово-песочная (Велнес)</option>
+      </select>
+    </div>
+
+    <div class="lab-toolbar-group">
+      <label for="bpSelect">Разрешение (Задание 2):</label>
+      <select id="bpSelect" onchange="setBreakpoint(this.value)">
+        <option value="1440">1) 1440 px (12 кол. × 86px, gutter 24px)</option>
+        <option value="1140">2) 992–1199 px (1140px: 12 кол. × 84px, gutter 12px)</option>
+        <option value="834">3) 768–991 px (834px: 8 колонок)</option>
+        <option value="640">4) 576–767 px (640px: 6 колонок)</option>
+        <option value="430">5) 400–575 px (430px: 4 колонки)</option>
+        <option value="360">6) 320–399 px (360px: 4 узкие колонки)</option>
+      </select>
+      <button id="gridBtn" onclick="toggleGrid()">Показать сетку</button>
+    </div>
+
+    <div class="lab-toolbar-group">
+      <label>Экран:</label>
+      <button onclick="showScreen('auth')" id="tabBtn-auth">Вход</button>
+      <button onclick="showScreen('catalog')" id="tabBtn-catalog" class="active">Каталог</button>
+      <button onclick="showScreen('generator')" id="tabBtn-generator">Генератор и План</button>
+      <button onclick="showScreen('history')" id="tabBtn-history">История</button>
+      <button onclick="showScreen('admin')" id="tabBtn-admin">Админ</button>
+    </div>
+  </div>
+
+  <!-- VIEWPORT CONTAINER -->
+  <div class="viewport-wrapper" id="viewport" data-bp="1440">
+    <div class="viewport-meta">
+      <span id="vpLabel">Активный фрейм: 1440 px · Сетка: 12 колонок (ширина колонки 86 px, пробел 24 px, поля 72 px)</span>
+      <span id="userStatusLabel">Пользователь: Дарья Облонская (П1) · Ограничение: Позвоночник (Кифоз)</span>
+    </div>
+
+    <!-- Modular Grid Overlay -->
+    <div class="grid-overlay" id="gridOverlay"></div>
+
+    <!-- APPLICATION HEADER -->
+    <header class="app-header">
+      <div class="brand" onclick="showScreen('catalog')">
+        <span class="brand-dot"></span>
+        <span>AI Fitness</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn" id="nav-generator" onclick="showScreen('generator')">Генератор</button>
+        <button class="nav-btn active" id="nav-catalog" onclick="showScreen('catalog')">Каталог</button>
+        <button class="nav-btn" id="nav-history" onclick="showScreen('history')">История</button>
+        <button class="nav-btn" id="nav-admin" onclick="showScreen('admin')">Администрирование</button>
+      </nav>
+      <div class="header-right">
+        <span class="plan-pill" onclick="showScreen('generator')" id="planCounterPill">В плане: 3 упр. →</span>
+        <div class="user-badge">
+          <span class="avatar" id="userAvatar">Д</span>
+          <span id="userNameText">Дарья</span>
+          <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" onclick="showScreen('auth')">Сменить</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= SCREEN 1: AUTH ================= -->
+    <main class="app-container" id="screen-auth" style="display:none;">
+      <div class="panel" style="max-width:460px; margin:24px auto;">
+        <div class="panel-header">
+          <span>Авторизация и выбор профиля персонажа</span>
+          <span>JWT Auth</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+          Выберите профиль персонажа (из ЛР1–ЛР2) или войдите по email и паролю для загрузки индивидуальных ограничений и инвентаря:
+        </p>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:18px;">
+          <input class="search-input" id="loginEmail" value="daria@fitness.by" placeholder="Email" />
+          <input class="search-input" type="password" value="password123" placeholder="Пароль (не менее 6 символов)" />
+          <button class="btn btn-primary" onclick="loginAs('Дарья (П1)', 'Позвоночник (Кифоз)', true)">Войти в систему → Каталог</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <div style="font-size:12px; font-weight:600; margin-bottom:10px;">Быстрое переключение персонажей проекта:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-outline" onclick="loginAs('Дарья (П1)', 'Позвоночник (Кифоз)', true)">Дарья (П1 · Кифоз)</button>
+          <button class="btn btn-outline" onclick="loginAs('Евгений (П2)', 'Без ограничений', false)">Евгений (П2 · Зал)</button>
+          <button class="btn btn-outline" onclick="loginAs('Савельич (П4, 62 г.)', 'Суставы и спина', true)">Савельич (П4 · 55+)</button>
+          <button class="btn btn-outline" onclick="loginAs('Марья Дм. (Admin)', 'Позвоночник (Кифоз)', true); showScreen('admin');">Марья Дм. (Админ)</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 2: CATALOG (BASE SCREEN) ================= -->
+    <main class="app-container" id="screen-catalog">
+      <div class="breadcrumbs">Главная / Каталог упражнений / Фасетный поиск и фильтрация</div>
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Каталог упражнений</h1>
+          <p style="font-size:14px; color:var(--text-muted);">База безопасных упражнений с детерминированной фильтрацией противопоказаний и добавлением в план</p>
+        </div>
+        <div class="safety-banner" id="catalogSafetyBanner">
+          ⚠ Фильтр безопасности активен: исключены осевые нагрузки (Spine_Load = True)
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <!-- Left Facet Sidebar -->
+        <aside class="panel">
+          <div class="panel-header">
+            <span>Фильтры каталога</span>
+            <span class="context-link" onclick="resetCatalogFilters()">Сбросить</span>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title">💪 Целевая группа мышц</span>
+            <div class="chips" id="muscleFilterChips">
+              <span class="chip active" onclick="toggleMuscleFilter('Спина', this)">Спина ✓</span>
+              <span class="chip active" onclick="toggleMuscleFilter('Пресс', this)">Пресс ✓</span>
+              <span class="chip" onclick="toggleMuscleFilter('Ноги', this)">Ноги</span>
+              <span class="chip" onclick="toggleMuscleFilter('Плечи', this)">Плечи</span>
+              <span class="chip" onclick="toggleMuscleFilter('Грудь', this)">Грудь</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title">🏋 Доступный инвентарь</span>
+            <div class="chips">
+              <span class="chip equip active" onclick="this.classList.toggle('active'); renderCatalog();">Гантели ✓</span>
+              <span class="chip equip active" onclick="this.classList.toggle('active'); renderCatalog();">Вес тела ✓</span>
+              <span class="chip equip active" onclick="this.classList.toggle('active'); renderCatalog();">Резин. ленты ✓</span>
+              <span class="chip equip" onclick="this.classList.toggle('active'); renderCatalog();">Турник</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title">📊 Уровень подготовки</span>
+            <select class="search-input" style="width:100%;" id="levelFilterSelect" onchange="renderCatalog()">
+              <option value="all">Все уровни</option>
+              <option value="Новичок">Новичок (Beginner)</option>
+              <option value="Опытный">Опытный (Intermediate)</option>
+              <option value="Эксперт">Эксперт (Advanced)</option>
+            </select>
+          </div>
+
+          <div class="filter-group" style="background:var(--success-soft); padding:12px; border-radius:8px; border:1px solid var(--success);">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--success-text); cursor:pointer;">
+              <input type="checkbox" id="safeOnlyCheckbox" checked onchange="renderCatalog()" />
+              Щит безопасности (Кифоз)
+            </label>
+            <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+              Скрывает упражнения с осевой нагрузкой на позвоночник (Spine_Load).
+            </p>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" onclick="showScreen('generator')">
+            Перейти к плану тренировки (<span id="sidebarPlanCount">3</span>) →
+          </button>
+        </aside>
+
+        <!-- Right Catalog Results -->
+        <section>
+          <div class="search-bar-row">
+            <input
+              type="text"
+              id="catalogSearchInput"
+              class="search-input"
+              placeholder="🔍 Найти упражнение: название, мышца, инвентарь (например: тяга, планка, присед)…"
+              oninput="renderCatalog()"
+            />
+            <span style="font-size:13px; color:var(--text-muted);" id="catalogCountText">Найдено упражнений: 6</span>
+          </div>
+
+          <div class="cards-grid" id="catalogCardsContainer"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 3: GENERATOR & CURRENT PLAN ================= -->
+    <main class="app-container" id="screen-generator" style="display:none;">
+      <div class="breadcrumbs">Главная / AI Фитнес-Тренер / Персональный план</div>
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">AI Фитнес-Тренер</h1>
+          <p style="font-size:14px; color:var(--text-muted);">Генерация и настройка безопасной программы тренировок методом k ближайших соседей (k-NN)</p>
+        </div>
+      </div>
+
+      <div class="generator-layout">
+        <!-- Left Panel: Questionnaire -->
+        <div class="panel">
+          <div class="panel-header">
+            <span>Параметры тренировки</span>
+            <span>Анкета</span>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title">💪 Целевые мышцы</span>
+            <div class="chips">
+              <span class="chip active" onclick="this.classList.toggle('active')">Спина</span>
+              <span class="chip active" onclick="this.classList.toggle('active')">Пресс</span>
+              <span class="chip" onclick="this.classList.toggle('active')">Ноги</span>
+              <span class="chip" onclick="this.classList.toggle('active')">Плечи</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title">🏋 Оборудование</span>
+            <div class="chips">
+              <span class="chip equip active" onclick="this.classList.toggle('active')">Гантели</span>
+              <span class="chip equip active" onclick="this.classList.toggle('active')">Резин. ленты</span>
+              <span class="chip equip" onclick="this.classList.toggle('active')">Турник</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title" style="color:var(--danger);">⚠ Ограничения (травмы)</span>
+            <div class="chips">
+              <span class="chip injury active" onclick="this.classList.toggle('active')">Позвоночник (Кифоз)</span>
+              <span class="chip" onclick="this.classList.toggle('active')">Боль в колене</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title">🕐 Время тренировки: <strong id="durationVal">45</strong> мин</span>
+            <input type="range" min="30" max="120" step="15" value="45" style="width:100%;" oninput="document.getElementById('durationVal').textContent=this.value" />
+          </div>
+
+          <div class="safety-banner" style="margin-bottom:16px;">
+            ⚠ Учтено ваше ограничение — Позвоночник. Осевые нагрузки исключены из плана (0% противопоказанных).
+          </div>
+
+          <button class="btn btn-primary" style="width:100%; padding:14px; font-size:15px;" onclick="regeneratePlan()">
+            Создать / Обновить программу
+          </button>
+        </div>
+
+        <!-- Right Panel: Active Plan -->
+        <div class="panel">
+          <div class="panel-header">
+            <span>Ваш план тренировки</span>
+            <span id="planSubtitle">Разминка · Основная часть · Заминка · 45 минут</span>
+          </div>
+
+          <div id="planItemsContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
+
+          <div style="margin-top:16px; background:var(--success-soft); border:1px solid var(--success); border-radius:10px; padding:14px;">
+            <strong style="color:var(--success-text); font-size:14px;">Заминка (растяжка)</strong>
+            <p style="font-size:13px; color:var(--success-text); margin-top:4px;">
+              Растяжка широчайших — 2 × 30 сек · Плавный наклон с опорой — 2 × 30 сек
+            </p>
+          </div>
+
+          <div style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <span class="context-link" onclick="showScreen('catalog')">+ Добавить ещё упражнения из каталога</span>
+            <button class="btn btn-success" onclick="saveWorkoutToHistory()">✓ Завершить и сохранить в Историю</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 4: HISTORY ================= -->
+    <main class="app-container" id="screen-history" style="display:none;">
+      <div class="breadcrumbs">Главная / Мой профиль / История тренировок</div>
+      <div class="page-title-row">
+        <h1 class="page-title">Мой профиль — История тренировок</h1>
+      </div>
+
+      <div id="historyListContainer" style="display:flex; flex-direction:column; gap:14px; margin-bottom:24px;"></div>
+
+      <div class="panel">
+        <h3 style="font-size:16px; margin-bottom:12px;">Сводка за месяц</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px;">
+          <div style="background:var(--primary-soft); padding:14px; border-radius:10px;">
+            <div style="font-size:12px; color:var(--primary);">Тренировок</div>
+            <div style="font-size:22px; font-weight:700;" id="statWorkoutsCount">12</div>
+          </div>
+          <div style="background:var(--success-soft); padding:14px; border-radius:10px;">
+            <div style="font-size:12px; color:var(--success-text);">Средняя оценка</div>
+            <div style="font-size:22px; font-weight:700; color:var(--success-text);">8,2 / 10</div>
+          </div>
+          <div style="background:var(--danger-soft); padding:14px; border-radius:10px;">
+            <div style="font-size:12px; color:var(--danger);">Замен упражнений</div>
+            <div style="font-size:22px; font-weight:700; color:var(--danger);" id="statSkipsCount">3</div>
+          </div>
+          <div style="background:var(--surface-alt); padding:14px; border-radius:10px;">
+            <div style="font-size:12px; color:var(--text-muted);">Противопоказанных упр.</div>
+            <div style="font-size:22px; font-weight:700;">0 (100% безопасно)</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 5: ADMIN ================= -->
+    <main class="app-container" id="screen-admin" style="display:none;">
+      <div class="breadcrumbs">Администрирование / Справочник ограничений и весов k-NN</div>
+      <div class="page-title-row">
+        <h1 class="page-title">Панель администратора — Ограничения и веса</h1>
+        <span class="plan-pill">✔ Конфигурация активна (v3)</span>
+      </div>
+
+      <div class="panel" style="margin-bottom:20px;">
+        <div class="panel-header">
+          <span>Справочник медицинских ограничений и флагов безопасности</span>
+          <button class="btn btn-primary" onclick="addAdminInjury()">+ Добавить ограничение</button>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:13px;" id="adminTable">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border); text-align:left; color:var(--text-muted);">
+              <th style="padding:10px;">НАЗВАНИЕ</th>
+              <th style="padding:10px;">МОДИФИКАТОР</th>
+              <th style="padding:10px;">KNEE_LOAD</th>
+              <th style="padding:10px;">SPINE_LOAD</th>
+              <th style="padding:10px;">OVERHEAD</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px; font-weight:600;">Позвоночник (Кифоз)</td>
+              <td style="padding:10px; color:var(--text-muted);">spine_restrict</td>
+              <td style="padding:10px;"><input type="checkbox" /></td>
+              <td style="padding:10px;"><input type="checkbox" checked /></td>
+              <td style="padding:10px;"><input type="checkbox" /></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px; font-weight:600;">Боль в колене</td>
+              <td style="padding:10px; color:var(--text-muted);">knee_restrict</td>
+              <td style="padding:10px;"><input type="checkbox" checked /></td>
+              <td style="padding:10px;"><input type="checkbox" /></td>
+              <td style="padding:10px;"><input type="checkbox" /></td>
+            </tr>
+            <tr>
+              <td style="padding:10px; font-weight:600;">Ограничение подвижности плеча</td>
+              <td style="padding:10px; color:var(--text-muted);">shoulder_restrict</td>
+              <td style="padding:10px;"><input type="checkbox" /></td>
+              <td style="padding:10px;"><input type="checkbox" /></td>
+              <td style="padding:10px;"><input type="checkbox" checked /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: WHY RECOMMENDED & VIDEO -->
+  <div class="modal-backdrop" id="xaiModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="modalTitle" style="font-size:18px;">Почему рекомендовано упражнение?</h3>
+        <button class="btn btn-outline" onclick="closeModal()">✕</button>
+      </div>
+      <div class="video-thumb" style="height:130px; margin-bottom:14px;">
+        ▶ Демонстрация техники выполнения (медленный темп, контроль спины)
+      </div>
+      <div id="modalBody" style="font-size:13px; line-height:1.55; margin-bottom:16px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal()">Закрыть</button>
+        <button class="btn btn-primary" id="modalAddBtn">Добавить в план</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EXERCISES = [
+      {
+        id: 1,
+        title: 'Тяга гантели в наклоне с упором',
+        muscle: 'Спина',
+        equipment: 'Гантели',
+        level: 'Опытный',
+        type: 'Базовое',
+        spineLoad: false,
+        desc: 'Укрепляет широчайшие мышцы спины с опорой о скамью без осевой нагрузки на позвоночник.',
+        xai: 'Флаг Spine_Load = False (безопасно при кифозе). Косинусная близость k-NN к вашему профилю: 0,94 (совпадение по мышце «Спина» и инвентарю «Гантели»).',
+        inPlan: true,
+        rating: 8
+      },
+      {
+        id: 2,
+        title: 'Разгибание спины из упора (Bird-Dog)',
+        muscle: 'Спина',
+        equipment: 'Вес тела',
+        level: 'Новичок',
+        type: 'Щадящее',
+        spineLoad: false,
+        desc: 'Плавная стабилизация разгибателей спины и глубоких мышц кора стоя на четвереньках.',
+        xai: 'Флаг Spine_Load = False. Рекомендовано как безопасный стабилизатор позвоночника (средняя оценка пользователей с кифозом: 9,1/10).',
+        inPlan: true,
+        rating: 9
+      },
+      {
+        id: 3,
+        title: 'Планка на предплечьях',
+        muscle: 'Пресс',
+        equipment: 'Вес тела',
+        level: 'Новичок',
+        type: 'Базовое',
+        spineLoad: false,
+        desc: 'Изометрическое удержание корпуса для укрепления мышечного корсета без сгибания позвоночника.',
+        xai: 'Заменяет опасные скручивания. Исключает компрессию межпозвонковых дисков.',
+        inPlan: true,
+        rating: 10
+      },
+      {
+        id: 4,
+        title: 'Горизонтальная тяга резиновой ленты сидя',
+        muscle: 'Спина',
+        equipment: 'Резин. ленты',
+        level: 'Новичок',
+        type: 'Изолирующее',
+        spineLoad: false,
+        desc: 'Приведение лопаток с эспандером для коррекции сутулости и укрепления ромбовидных мышц.',
+        xai: 'Идеально для домашнего инвентаря («Резиновые ленты»), целевое воздействие на грудной отдел спины.',
+        inPlan: false,
+        rating: 9
+      },
+      {
+        id: 5,
+        title: 'Жим гантелей лёжа на полу (Floor Press)',
+        muscle: 'Грудь',
+        equipment: 'Гантели',
+        level: 'Опытный',
+        type: 'Базовое',
+        spineLoad: false,
+        desc: 'Безопасный жим с ограничением амплитуды плечевого сустава и разгруженной спиной.',
+        xai: 'Полная разгрузка позвоночника и защита плечевых суставов от переразгибания.',
+        inPlan: false,
+        rating: 8
+      },
+      {
+        id: 6,
+        title: 'Отведение рук с лентой перед собой (Band Pull-Apart)',
+        muscle: 'Плечи',
+        equipment: 'Резин. ленты',
+        level: 'Новичок',
+        type: 'Щадящее',
+        spineLoad: false,
+        desc: 'Укрепляет заднюю дельту и трапецию, раскрывает грудную клетку при сидячей работе.',
+        xai: 'Корректирующее упражнение при кифозе: укрепляет антагонисты грудных мышц.',
+        inPlan: false,
+        rating: 8
+      },
+      {
+        id: 7,
+        title: 'Становая тяга со штангой (Осевая нагрузка)',
+        muscle: 'Спина',
+        equipment: 'Штанга',
+        level: 'Эксперт',
+        type: 'Базовое',
+        spineLoad: true,
+        desc: 'Тяжёлое базовое упражнение с высокой компрессионной нагрузкой на позвоночник.',
+        xai: 'ВНИМАНИЕ: Флаг Spine_Load = True. Автоматически блокируется слоем безопасности при ограничении «Позвоночник / Кифоз».',
+        inPlan: false,
+        rating: 5
+      }
+    ];
+
+    const HISTORY_ITEMS = [
+      {
+        date: '12 октября, 20:15',
+        title: 'Тренировка: Спина, Пресс',
+        duration: '45 мин',
+        level: 'Опытный',
+        exercises: ['1. Тяга гантели в наклоне (оценка 8/10)', '2. Разгибание спины из упора (оценка 9/10)', '3. Планка на предплечьях (оценка 10/10)']
+      },
+      {
+        date: '10 октября, 19:40',
+        title: 'Тренировка: Спина, Плечи',
+        duration: '30 мин',
+        level: 'Опытный',
+        exercises: ['1. Горизонтальная тяга ленты (оценка 9/10)', '2. Отведение рук с лентой (оценка 8/10)']
+      }
+    ];
+
+    let activeMuscles = new Set(['Спина', 'Пресс']);
+    let skipsCounter = 3;
+
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+    }
+
+    function setBreakpoint(bp) {
+      const vp = document.getElementById('viewport');
+      vp.setAttribute('data-bp', bp);
+      vp.style.width = bp + 'px';
+      const metaMap = {
+        '1440': 'Активный фрейм: 1440 px · Сетка: 12 колонок (колонка 86 px, пробел 24 px, поля 72 px)',
+        '1140': 'Активный фрейм: 1140 px (992–1199 px) · Сетка: 12 колонок (колонка 84 px, пробел 12 px)',
+        '834': 'Активный фрейм: 834 px (768–991 px) · Сетка: 8 колонок (фильтры сверху, карточки в 2 колонки)',
+        '640': 'Активный фрейм: 640 px (576–767 px) · Сетка: 6 колонок (компактные карточки)',
+        '430': 'Активный фрейм: 430 px (400–575 px) · Сетка: 4 колонки (мобильный стек в 1 колонку)',
+        '360': 'Активный фрейм: 360 px (320–399 px) · Сетка: 4 узкие колонки (кнопки на 100% ширины)'
+      };
+      document.getElementById('vpLabel').textContent = metaMap[bp];
+      buildGridOverlay(bp);
+    }
+
+    function buildGridOverlay(bp) {
+      const overlay = document.getElementById('gridOverlay');
+      let cols = 12, gap = 24, margin = 36;
+      if (bp === '1140') { cols = 12; gap = 12; margin = 24; }
+      else if (bp === '834') { cols = 8; gap = 16; margin = 24; }
+      else if (bp === '640') { cols = 6; gap = 16; margin = 20; }
+      else if (bp === '430') { cols = 4; gap = 12; margin = 16; }
+      else if (bp === '360') { cols = 4; gap = 10; margin = 12; }
+      overlay.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      overlay.style.gap = gap + 'px';
+      overlay.style.padding = `0 ${margin}px`;
+      overlay.innerHTML = Array.from({ length: cols }, () => '<div class="grid-col"></div>').join('');
+    }
+
+    function toggleGrid() {
+      const overlay = document.getElementById('gridOverlay');
+      const btn = document.getElementById('gridBtn');
+      overlay.classList.toggle('visible');
+      btn.classList.toggle('active');
+    }
+
+    function showScreen(name) {
+      ['auth', 'catalog', 'generator', 'history', 'admin'].forEach(s => {
+        document.getElementById('screen-' + s).style.display = (s === name) ? 'block' : 'none';
+        const navBtn = document.getElementById('nav-' + s);
+        if (navBtn) navBtn.classList.toggle('active', s === name);
+        const tabBtn = document.getElementById('tabBtn-' + s);
+        if (tabBtn) tabBtn.classList.toggle('active', s === name);
+      });
+      if (name === 'catalog') renderCatalog();
+      if (name === 'generator') renderPlan();
+      if (name === 'history') renderHistory();
+    }
+
+    function toggleMuscleFilter(muscle, el) {
+      if (activeMuscles.has(muscle)) {
+        activeMuscles.delete(muscle);
+        el.classList.remove('active');
+        el.textContent = muscle;
+      } else {
+        activeMuscles.add(muscle);
+        el.classList.add('active');
+        el.textContent = muscle + ' ✓';
+      }
+      renderCatalog();
+    }
+
+    function resetCatalogFilters() {
+      activeMuscles = new Set(['Спина', 'Пресс', 'Ноги', 'Плечи', 'Грудь']);
+      document.querySelectorAll('#muscleFilterChips .chip').forEach(c => {
+        const name = c.textContent.replace(' ✓', '');
+        c.classList.add('active');
+        c.textContent = name + ' ✓';
+      });
+      document.getElementById('catalogSearchInput').value = '';
+      document.getElementById('levelFilterSelect').value = 'all';
+      renderCatalog();
+    }
+
+    function updateCounters() {
+      const count = EXERCISES.filter(e => e.inPlan).length;
+      document.getElementById('planCounterPill').textContent = `В плане: ${count} упр. →`;
+      document.getElementById('sidebarPlanCount').textContent = count;
+    }
+
+    function togglePlanItem(id) {
+      const ex = EXERCISES.find(e => e.id === id);
+      if (!ex) return;
+      if (ex.spineLoad) {
+        alert('Упражнение заблокировано детерминированным слоем безопасности (противопоказано при ограничении «Позвоночник / Кифоз»).');
+        return;
+      }
+      ex.inPlan = !ex.inPlan;
+      updateCounters();
+      renderCatalog();
+      renderPlan();
+    }
+
+    function openXaiModal(id) {
+      const ex = EXERCISES.find(e => e.id === id);
+      if (!ex) return;
+      document.getElementById('modalTitle').textContent = ex.title;
+      document.getElementById('modalBody').innerHTML = `
+        <p style="margin-bottom:8px;"><strong>Категория:</strong> ${ex.muscle} · ${ex.equipment} · ${ex.level} (${ex.type})</p>
+        <p style="margin-bottom:8px;"><strong>Техника:</strong> ${ex.desc}</p>
+        <div style="background:var(--success-soft); color:var(--success-text); padding:10px; border-radius:8px; font-weight:600;">
+          🔗 Объяснение рекомендательной модели (XAI):<br/>${ex.xai}
+        </div>
+      `;
+      const btn = document.getElementById('modalAddBtn');
+      btn.textContent = ex.inPlan ? '✓ Уже в плане (Убрать)' : '+ Добавить в план';
+      btn.onclick = () => { togglePlanItem(ex.id); closeModal(); };
+      document.getElementById('xaiModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('xaiModal').classList.remove('open');
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('catalogSearchInput').value.trim().toLowerCase();
+      const lvl = document.getElementById('levelFilterSelect').value;
+      const safeOnly = document.getElementById('safeOnlyCheckbox').checked;
+
+      const filtered = EXERCISES.filter(e => {
+        if (safeOnly && e.spineLoad) return false;
+        if (activeMuscles.size > 0 && !activeMuscles.has(e.muscle)) return false;
+        if (lvl !== 'all' && e.level !== lvl) return false;
+        if (q && !(e.title.toLowerCase().includes(q) || e.muscle.toLowerCase().includes(q) || e.equipment.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('catalogCountText').textContent = `Найдено упражнений: ${filtered.length}`;
+      const container = document.getElementById('catalogCardsContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="panel" style="grid-column: 1 / -1; text-align:center; padding:32px;">
+            <h3 style="margin-bottom:8px;">Ничего не найдено</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Попробуйте сбросить фильтры или изменить поисковый запрос.</p>
+            <button class="btn btn-primary" onclick="resetCatalogFilters()">Сбросить все фильтры</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ex => `
+        <article class="exercise-card">
+          <div>
+            <div class="video-thumb" onclick="openXaiModal(${ex.id})">▶ Видео техники · Смотреть</div>
+            <h3 style="font-size:16px; margin-top:10px;">${ex.title}</h3>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${ex.muscle} · ${ex.equipment} · ${ex.level}</div>
+            <div class="badge-row">
+              <span class="badge badge-blue">${ex.type}</span>
+              ${ex.spineLoad
+                ? '<span class="badge badge-red">⚠ Осевая нагрузка</span>'
+                : '<span class="badge badge-green">Безопасно ✓</span>'}
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:10px; line-height:1.45;">${ex.desc}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
+            <span class="context-link" onclick="openXaiModal(${ex.id})">🔗 Почему рекомендовано?</span>
+            <button class="btn ${ex.inPlan ? 'btn-success' : 'btn-primary'}" onclick="togglePlanItem(${ex.id})">
+              ${ex.inPlan ? '✓ В плане' : '+ В план'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPlan() {
+      const planExercises = EXERCISES.filter(e => e.inPlan);
+      const container = document.getElementById('planItemsContainer');
+      if (planExercises.length === 0) {
+        container.innerHTML = `<div style="padding:24px; text-align:center; color:var(--text-muted);">В плане пока нет упражнений. Добавьте их из Каталога!</div>`;
+        return;
+      }
+      container.innerHTML = planExercises.map((ex, idx) => `
+        <div style="border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="font-weight:700; font-size:15px;">${idx + 1}. ${ex.title}</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${ex.muscle} · ${ex.equipment} · Основная часть · 3 подхода × 12</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-danger-soft" onclick="replaceExercise(${ex.id})">Заменить (Скип)</button>
+            <span style="font-size:12px; color:var(--text-muted);">Оценка:</span>
+            <select class="search-input" style="padding:5px 8px; width:64px;" onchange="rateExercise(${ex.id}, this.value)">
+              ${[10,9,8,7,6,5,4,3,2,1].map(v => `<option value="${v}" ${ex.rating===v?'selected':''}>${v} ★</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function rateExercise(id, val) {
+      const ex = EXERCISES.find(e => e.id === id);
+      if (ex) ex.rating = Number(val);
+    }
+
+    function replaceExercise(id) {
+      const current = EXERCISES.find(e => e.id === id);
+      const candidate = EXERCISES.find(e => !e.inPlan && !e.spineLoad && e.id !== id);
+      if (current && candidate) {
+        current.inPlan = false;
+        candidate.inPlan = true;
+        skipsCounter++;
+        document.getElementById('statSkipsCount').textContent = skipsCounter;
+        updateCounters();
+        renderPlan();
+      } else {
+        alert('Все доступные безопасные аналоги уже добавлены в ваш план.');
+      }
+    }
+
+    function regeneratePlan() {
+      EXERCISES.forEach(e => e.inPlan = false);
+      EXERCISES.filter(e => !e.spineLoad).slice(0, 3).forEach(e => e.inPlan = true);
+      updateCounters();
+      renderPlan();
+    }
+
+    function saveWorkoutToHistory() {
+      const planExercises = EXERCISES.filter(e => e.inPlan);
+      if (planExercises.length === 0) return;
+      HISTORY_ITEMS.unshift({
+        date: 'Сегодня, ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+        title: 'Тренировка: ' + [...new Set(planExercises.map(e => e.muscle))].join(', '),
+        duration: document.getElementById('durationVal').textContent + ' мин',
+        level: 'Опытный',
+        exercises: planExercises.map((e, i) => `${i + 1}. ${e.title} (оценка ${e.rating}/10)`)
+      });
+      document.getElementById('statWorkoutsCount').textContent = 10 + HISTORY_ITEMS.length;
+      showScreen('history');
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyListContainer');
+      container.innerHTML = HISTORY_ITEMS.map(item => `
+        <div class="panel" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:12px; color:var(--text-muted);">📅 ${item.date}</div>
+            <div style="font-size:18px; font-weight:700; margin:4px 0 8px;">${item.title}</div>
+            <div class="badge-row">
+              <span class="badge badge-blue">🕐 ${item.duration}</span>
+              <span class="badge badge-green">🏋 ${item.exercises.length} упр.</span>
+              <span class="badge badge-blue">Уровень: ${item.level}</span>
+            </div>
+          </div>
+          <div style="background:var(--surface-alt); padding:10px 14px; border-radius:8px; font-size:12px; min-width:260px;">
+            <div style="font-weight:700; margin-bottom:4px;">Выполненные упражнения:</div>
+            ${item.exercises.map(line => `<div>• ${line}</div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loginAs(name, injury, safeMode) {
+      document.getElementById('userNameText').textContent = name.split(' ')[0];
+      document.getElementById('userAvatar').textContent = name[0];
+      document.getElementById('userStatusLabel').textContent = `Пользователь: ${name} · Ограничение: ${injury}`;
+      document.getElementById('safeOnlyCheckbox').checked = safeMode;
+      showScreen('catalog');
+    }
+
+    function addAdminInjury() {
+      const tbody = document.getElementById('adminTableBody');
+      const tr = document.createElement('tr');
+      tr.style.borderTop = '1px solid var(--border)';
+      tr.innerHTML = `
+        <td style="padding:10px; font-weight:600;">После операции на колене (новое)</td>
+        <td style="padding:10px; color:var(--text-muted);">knee_post_op</td>
+        <td style="padding:10px;"><input type="checkbox" checked /></td>
+        <td style="padding:10px;"><input type="checkbox" /></td>
+        <td style="padding:10px;"><input type="checkbox" checked /></td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    // Initialize
+    buildGridOverlay('1440');
+    updateCounters();
+    renderCatalog();
+  </script>
+</body>
+</html>

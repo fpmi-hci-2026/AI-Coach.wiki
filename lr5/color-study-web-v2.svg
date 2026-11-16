@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" font-family="Inter, Arial, sans-serif">
+  <rect width="1200" height="1060" fill="#FFFFFF"/>
+  <text x="40" y="32" font-size="18" font-weight="700" fill="#111827">Рисунок 2. Исследование визуального языка (Веб — Каталог упражнений). Вариант 2: «Неоновый спорт» (Тёмно-лаймовая)</text>
+
+  <!-- ================= TOP SECTION: COLOR SCHEME SAMPLES ================= -->
+  <g transform="translate(60, 52)">
+    <!-- Панели -->
+    <text x="90" y="18" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Панели</text>
+    <text x="42" y="52" font-size="13" fill="#4B5563" text-anchor="end">фон</text>
+    <rect x="54" y="30" width="96" height="36" fill="#0F172A" stroke="#334155"/>
+    <text x="102" y="53" font-size="11" fill="#E2E8F0" text-anchor="middle">#0F172A</text>
+
+    <text x="42" y="98" font-size="13" fill="#4B5563" text-anchor="end">граница</text>
+    <rect x="54" y="76" width="96" height="36" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+    <text x="102" y="99" font-size="11" fill="#94A3B8" text-anchor="middle">#334155</text>
+
+    <!-- Заголовок панели -->
+    <text x="310" y="18" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Заголовок панели</text>
+    <text x="250" y="52" font-size="13" fill="#4B5563" text-anchor="end">фон</text>
+    <rect x="262" y="30" width="110" height="36" fill="#84CC16"/>
+    <text x="317" y="53" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">#84CC16</text>
+
+    <text x="250" y="98" font-size="13" fill="#4B5563" text-anchor="end">граница</text>
+    <rect x="262" y="76" width="110" height="36" fill="#365314" stroke="#84CC16" stroke-width="2"/>
+    <text x="317" y="99" font-size="11" fill="#D9F99D" text-anchor="middle">#365314</text>
+
+    <text x="250" y="142" font-size="13" fill="#4B5563" text-anchor="end">текст</text>
+    <rect x="262" y="122" width="170" height="34" fill="#0F172A" stroke="#334155"/>
+    <text x="347" y="144" font-size="13" font-weight="700" fill="#F8FAFC" text-anchor="middle">Каталог упражнений</text>
+
+    <!-- Текст -->
+    <text x="620" y="18" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Текст и ссылки</text>
+    <text x="560" y="44" font-size="12" fill="#4B5563" text-anchor="end">обычный</text>
+    <text x="560" y="64" font-size="12" fill="#4B5563" text-anchor="end">подзаголовок</text>
+    <text x="560" y="86" font-size="12" fill="#4B5563" text-anchor="end">ссылка</text>
+    <text x="560" y="106" font-size="12" fill="#4B5563" text-anchor="end">ссылка (visited)</text>
+    <text x="560" y="126" font-size="12" fill="#4B5563" text-anchor="end">ссылка (hover)</text>
+    <text x="560" y="146" font-size="12" fill="#4B5563" text-anchor="end">ссылка (active)</text>
+
+    <rect x="572" y="28" width="190" height="128" fill="#1E293B" stroke="#334155"/>
+    <text x="584" y="44" font-size="13" fill="#F8FAFC">Тяга гантели в наклоне</text>
+    <text x="584" y="64" font-size="13" font-weight="700" fill="#94A3B8">Спина · Гантели · Опытный</text>
+    <text x="584" y="86" font-size="13" fill="#A3E635">Почему рекомендовано?</text>
+    <text x="584" y="106" font-size="13" fill="#38BDF8">Почему рекомендовано?</text>
+    <text x="584" y="126" font-size="13" fill="#BEF264" text-decoration="underline">Почему рекомендовано?</text>
+    <text x="584" y="146" font-size="13" font-weight="600" fill="#84CC16">Почему рекомендовано?</text>
+
+    <!-- Меню -->
+    <text x="200" y="182" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Меню и фильтры</text>
+    <text x="42" y="212" font-size="12" fill="#4B5563" text-anchor="end">фон</text>
+    <rect x="54" y="192" width="96" height="32" fill="#1E293B" stroke="#334155"/>
+    <text x="42" y="252" font-size="12" fill="#4B5563" text-anchor="end">граница</text>
+    <rect x="54" y="232" width="96" height="32" fill="#0F172A" stroke="#84CC16" stroke-width="2"/>
+    <text x="42" y="292" font-size="12" fill="#4B5563" text-anchor="end">разделители</text>
+    <rect x="54" y="272" width="96" height="32" fill="#1E293B" stroke="#334155"/>
+    <line x1="86" y1="276" x2="86" y2="300" stroke="#475569" stroke-width="2"/>
+    <line x1="118" y1="276" x2="118" y2="300" stroke="#475569" stroke-width="2"/>
+
+    <text x="250" y="206" font-size="12" fill="#4B5563" text-anchor="end">активный чип</text>
+    <rect x="262" y="190" width="110" height="30" rx="6" fill="#84CC16"/>
+    <text x="317" y="210" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Спина ✓</text>
+
+    <text x="250" y="246" font-size="12" fill="#4B5563" text-anchor="end">безопасность</text>
+    <rect x="262" y="230" width="150" height="30" rx="6" fill="#14532D" stroke="#22C55E"/>
+    <text x="337" y="250" font-size="12" font-weight="600" fill="#86EFAC" text-anchor="middle">Безопасно ✓ (#22C55E)</text>
+
+    <text x="250" y="284" font-size="12" fill="#4B5563" text-anchor="end">пункт меню</text>
+    <rect x="262" y="268" width="150" height="36" fill="#1E293B" stroke="#84CC16"/>
+    <text x="274" y="284" font-size="12" font-weight="700" fill="#A3E635">Каталог (активный)</text>
+    <text x="274" y="298" font-size="11" fill="#94A3B8">Генератор (обычный)</text>
+
+    <!-- Изображения и Кнопки -->
+    <text x="890" y="18" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Изображения и Кнопки</text>
+    <text x="820" y="58" font-size="12" fill="#4B5563" text-anchor="end">превью</text>
+    <rect x="832" y="30" width="120" height="68" rx="8" fill="#0F172A" stroke="#84CC16" stroke-width="2"/>
+    <text x="892" y="68" font-size="11" fill="#A3E635" text-anchor="middle">Видео / Схема</text>
+
+    <text x="820" y="128" font-size="12" fill="#4B5563" text-anchor="end">кнопка CTA</text>
+    <rect x="832" y="110" width="140" height="36" rx="8" fill="#84CC16"/>
+    <text x="902" y="133" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">+ В план (#84CC16)</text>
+
+    <text x="820" y="176" font-size="12" fill="#4B5563" text-anchor="end">ограничение</text>
+    <rect x="832" y="158" width="180" height="36" rx="8" fill="#422006" stroke="#EAB308"/>
+    <text x="922" y="181" font-size="12" font-weight="600" fill="#FDE047" text-anchor="middle">⚠ Учтено: Позвоночник</text>
+
+    <text x="820" y="224" font-size="12" fill="#4B5563" text-anchor="end">исключение</text>
+    <rect x="832" y="206" width="140" height="34" rx="8" fill="#450A0A" stroke="#EF4444"/>
+    <text x="902" y="228" font-size="12" font-weight="600" fill="#FCA5A5" text-anchor="middle">Заменить (#EF4444)</text>
+  </g>
+
+  <!-- ================= BOTTOM SECTION: WEB PAGE MOCKUP IN VARIANT 2 PALETTE ================= -->
+  <g transform="translate(40, 376)">
+    <rect x="0" y="0" width="1120" height="650" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+
+    <!-- HEADER -->
+    <rect x="0" y="0" width="1120" height="56" rx="12" fill="#1E293B"/>
+    <rect x="0" y="28" width="1120" height="28" fill="#1E293B"/>
+    <line x1="0" y1="56" x2="1120" y2="56" stroke="#334155"/>
+    <circle cx="36" cy="28" r="10" fill="#84CC16"/>
+    <text x="54" y="34" font-size="16" font-weight="700" fill="#A3E635">AI Fitness</text>
+
+    <!-- Nav items -->
+    <text x="210" y="34" font-size="14" fill="#94A3B8">Генератор</text>
+    <rect x="296" y="12" width="84" height="32" rx="6" fill="#365314"/>
+    <text x="338" y="33" font-size="14" font-weight="700" fill="#A3E635" text-anchor="middle">Каталог</text>
+    <line x1="304" y1="55" x2="372" y2="55" stroke="#84CC16" stroke-width="2"/>
+    <text x="404" y="34" font-size="14" fill="#94A3B8">История</text>
+    <text x="484" y="34" font-size="14" fill="#94A3B8">Администрирование</text>
+
+    <rect x="830" y="14" width="136" height="28" rx="14" fill="#365314"/>
+    <text x="898" y="32" font-size="12" font-weight="600" fill="#D9F99D" text-anchor="middle">В плане: 3 упр.</text>
+    <circle cx="994" cy="28" r="12" fill="#334155"/>
+    <text x="1012" y="33" font-size="13" fill="#F8FAFC">Дарья</text>
+    <text x="1070" y="33" font-size="13" fill="#F87171">Выйти</text>
+
+    <!-- SUBHEADER & SEARCH BAR -->
+    <text x="28" y="88" font-size="12" fill="#94A3B8">Главная / Каталог упражнений / Спина и кор</text>
+    <text x="28" y="118" font-size="24" font-weight="700" fill="#F8FAFC">Каталог упражнений</text>
+
+    <rect x="320" y="92" width="520" height="38" rx="8" fill="#1E293B" stroke="#475569"/>
+    <text x="338" y="116" font-size="13" fill="#94A3B8">🔍 Найти упражнение: название, мышца, инвентарь…</text>
+    <text x="818" y="116" font-size="12" fill="#64748B">Ctrl+K</text>
+
+    <rect x="856" y="92" width="236" height="38" rx="8" fill="#422006" stroke="#EAB308"/>
+    <text x="974" y="116" font-size="12" font-weight="600" fill="#FDE047" text-anchor="middle">⚠ Фильтр безопасности: Кифоз</text>
+
+    <!-- LEFT SIDEBAR: FACET FILTERS -->
+    <rect x="28" y="144" width="250" height="480" rx="10" fill="#1E293B" stroke="#334155"/>
+    <rect x="28" y="144" width="250" height="40" rx="10" fill="#365314"/>
+    <text x="44" y="169" font-size="14" font-weight="700" fill="#ECFCCB">Фильтры каталога</text>
+    <text x="218" y="169" font-size="12" fill="#A3E635">Сбросить</text>
+
+    <text x="44" y="208" font-size="13" font-weight="600" fill="#F8FAFC">💪 Целевая группа мышц</text>
+    <rect x="44" y="218" width="96" height="26" rx="13" fill="#84CC16"/>
+    <text x="92" y="235" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Спина ✓</text>
+    <rect x="148" y="218" width="96" height="26" rx="13" fill="#84CC16"/>
+    <text x="196" y="235" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Пресс ✓</text>
+    <rect x="44" y="250" width="96" height="26" rx="13" fill="#0F172A" stroke="#334155"/>
+    <text x="92" y="267" font-size="12" fill="#CBD5E1" text-anchor="middle">Ноги</text>
+    <rect x="148" y="250" width="96" height="26" rx="13" fill="#0F172A" stroke="#334155"/>
+    <text x="196" y="267" font-size="12" fill="#CBD5E1" text-anchor="middle">Плечи</text>
+
+    <text x="44" y="304" font-size="13" font-weight="600" fill="#F8FAFC">🏋 Оборудование</text>
+    <rect x="44" y="314" width="104" height="26" rx="13" fill="#22C55E"/>
+    <text x="96" y="331" font-size="12" font-weight="700" fill="#052E16" text-anchor="middle">Гантели ✓</text>
+    <rect x="154" y="314" width="108" height="26" rx="13" fill="#22C55E"/>
+    <text x="208" y="331" font-size="12" font-weight="700" fill="#052E16" text-anchor="middle">Вес тела ✓</text>
+    <rect x="44" y="346" width="104" height="26" rx="13" fill="#0F172A" stroke="#334155"/>
+    <text x="96" y="363" font-size="12" fill="#CBD5E1" text-anchor="middle">Резин. ленты</text>
+    <rect x="154" y="346" width="108" height="26" rx="13" fill="#0F172A" stroke="#334155"/>
+    <text x="208" y="363" font-size="12" fill="#CBD5E1" text-anchor="middle">Турник</text>
+
+    <text x="44" y="400" font-size="13" font-weight="600" fill="#F8FAFC">📊 Уровень подготовки</text>
+    <rect x="44" y="410" width="218" height="32" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="58" y="431" font-size="12" fill="#E2E8F0">Опытный (Intermediate) ▾</text>
+
+    <rect x="44" y="458" width="218" height="54" rx="8" fill="#14532D" stroke="#22C55E"/>
+    <text x="56" y="478" font-size="12" font-weight="600" fill="#86EFAC">Щит безопасности включён</text>
+    <text x="56" y="496" font-size="11" fill="#BBF7D0">Скрыто 18 осевых упражнений</text>
+
+    <rect x="44" y="530" width="218" height="38" rx="8" fill="#84CC16"/>
+    <text x="153" y="554" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Перейти к плану (3)</text>
+
+    <!-- RIGHT CONTENT: ACTIVE CHIPS & EXERCISE CARDS -->
+    <rect x="298" y="144" width="794" height="36" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="314" y="167" font-size="12" fill="#94A3B8">Найдено 47 упражнений · Активные фильтры:</text>
+    <rect x="576" y="150" width="68" height="24" rx="12" fill="#365314"/>
+    <text x="610" y="166" font-size="11" fill="#D9F99D" text-anchor="middle">Спина ✕</text>
+    <rect x="650" y="150" width="80" height="24" rx="12" fill="#365314"/>
+    <text x="690" y="166" font-size="11" fill="#D9F99D" text-anchor="middle">Гантели ✕</text>
+    <text x="930" y="167" font-size="12" fill="#94A3B8">Сортировка: релевантность ▾</text>
+
+    <!-- CARD 1 -->
+    <rect x="298" y="194" width="388" height="196" rx="10" fill="#1E293B" stroke="#334155"/>
+    <rect x="314" y="210" width="110" height="72" rx="8" fill="#0F172A" stroke="#84CC16"/>
+    <text x="369" y="250" font-size="11" fill="#A3E635" text-anchor="middle">▶ Видео техники</text>
+    <text x="438" y="226" font-size="16" font-weight="700" fill="#F8FAFC">Тяга гантели в наклоне</text>
+    <text x="438" y="246" font-size="12" fill="#94A3B8">Спина · Гантели · Опытный</text>
+    <rect x="438" y="256" width="72" height="22" rx="11" fill="#365314"/>
+    <text x="474" y="271" font-size="11" fill="#D9F99D" text-anchor="middle">Базовое</text>
+    <rect x="518" y="256" width="112" height="22" rx="11" fill="#14532D"/>
+    <text x="574" y="271" font-size="11" fill="#86EFAC" text-anchor="middle">Безопасно ✓</text>
+    <text x="314" y="306" font-size="12" fill="#CBD5E1">Укрепляет широчайшие мышцы спины с опорой</text>
+    <text x="314" y="324" font-size="12" fill="#CBD5E1">о скамью без осевой нагрузки на позвоночник.</text>
+    <text x="314" y="362" font-size="12" fill="#A3E635">🔗 Почему рекомендовано?</text>
+    <rect x="564" y="342" width="106" height="32" rx="8" fill="#84CC16"/>
+    <text x="617" y="362" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">+ В план</text>
+
+    <!-- CARD 2 -->
+    <rect x="704" y="194" width="388" height="196" rx="10" fill="#1E293B" stroke="#334155"/>
+    <rect x="720" y="210" width="110" height="72" rx="8" fill="#0F172A" stroke="#84CC16"/>
+    <text x="775" y="250" font-size="11" fill="#A3E635" text-anchor="middle">▶ Видео техники</text>
+    <text x="844" y="226" font-size="16" font-weight="700" fill="#F8FAFC">Разгибание спины из упора</text>
+    <text x="844" y="246" font-size="12" fill="#94A3B8">Спина · Вес тела · Новичок</text>
+    <rect x="844" y="256" width="76" height="22" rx="11" fill="#14532D"/>
+    <text x="882" y="271" font-size="11" fill="#86EFAC" text-anchor="middle">Щадящее</text>
+    <rect x="928" y="256" width="112" height="22" rx="11" fill="#14532D"/>
+    <text x="984" y="271" font-size="11" fill="#86EFAC" text-anchor="middle">Безопасно ✓</text>
+    <text x="720" y="306" font-size="12" fill="#CBD5E1">Плавная стабилизация разгибателей спины в</text>
+    <text x="720" y="324" font-size="12" fill="#CBD5E1">положении стоя на четвереньках (Bird-Dog).</text>
+    <text x="720" y="362" font-size="12" fill="#A3E635">🔗 Почему рекомендовано?</text>
+    <rect x="970" y="342" width="106" height="32" rx="8" fill="#22C55E"/>
+    <text x="1023" y="362" font-size="12" font-weight="700" fill="#052E16" text-anchor="middle">✓ В плане</text>
+
+    <!-- CARD 3 -->
+    <rect x="298" y="404" width="388" height="196" rx="10" fill="#1E293B" stroke="#334155"/>
+    <rect x="314" y="420" width="110" height="72" rx="8" fill="#0F172A" stroke="#84CC16"/>
+    <text x="369" y="460" font-size="11" fill="#A3E635" text-anchor="middle">▶ Видео техники</text>
+    <text x="438" y="436" font-size="16" font-weight="700" fill="#F8FAFC">Планка на предплечьях</text>
+    <text x="438" y="456" font-size="12" fill="#94A3B8">Пресс · Вес тела · Новичок</text>
+    <rect x="438" y="466" width="72" height="22" rx="11" fill="#365314"/>
+    <text x="474" y="481" font-size="11" fill="#D9F99D" text-anchor="middle">Базовое</text>
+    <rect x="518" y="466" width="112" height="22" rx="11" fill="#14532D"/>
+    <text x="574" y="481" font-size="11" fill="#86EFAC" text-anchor="middle">Безопасно ✓</text>
+    <text x="314" y="516" font-size="12" fill="#CBD5E1">Изометрическое удержание корпуса для развития</text>
+    <text x="314" y="534" font-size="12" fill="#CBD5E1">глубоких мышц кора без сгибания позвоночника.</text>
+    <text x="314" y="572" font-size="12" fill="#A3E635">🔗 Почему рекомендовано?</text>
+    <rect x="564" y="552" width="106" height="32" rx="8" fill="#84CC16"/>
+    <text x="617" y="572" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">+ В план</text>
+
+    <!-- CARD 4 -->
+    <rect x="704" y="404" width="388" height="196" rx="10" fill="#1E293B" stroke="#334155"/>
+    <rect x="720" y="420" width="110" height="72" rx="8" fill="#0F172A" stroke="#84CC16"/>
+    <text x="775" y="460" font-size="11" fill="#A3E635" text-anchor="middle">▶ Видео техники</text>
+    <text x="844" y="436" font-size="16" font-weight="700" fill="#F8FAFC">Горизонтальная тяга ленты</text>
+    <text x="844" y="456" font-size="12" fill="#94A3B8">Спина · Резин. ленты · Опытный</text>
+    <rect x="844" y="466" width="90" height="22" rx="11" fill="#365314"/>
+    <text x="889" y="481" font-size="11" fill="#D9F99D" text-anchor="middle">Изолирующее</text>
+    <rect x="942" y="466" width="112" height="22" rx="11" fill="#14532D"/>
+    <text x="998" y="481" font-size="11" fill="#86EFAC" text-anchor="middle">Безопасно ✓</text>
+    <text x="720" y="516" font-size="12" fill="#CBD5E1">Приведение лопаток с эспандером для коррекции</text>
+    <text x="720" y="534" font-size="12" fill="#CBD5E1">осанки и укрепления ромбовидных мышц.</text>
+    <text x="720" y="572" font-size="12" fill="#A3E635">🔗 Почему рекомендовано?</text>
+    <rect x="970" y="552" width="106" height="32" rx="8" fill="#84CC16"/>
+    <text x="1023" y="572" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">+ В план</text>
+  </g>
+</svg>

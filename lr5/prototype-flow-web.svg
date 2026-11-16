@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="860" fill="#EFF6FF"/>
+  <text x="36" y="34" font-size="18" font-weight="700" fill="#111827">Концептуальный макет: Интерактивный прототип веб-приложения (Figma Prototype Wireflow)</text>
+  <text x="36" y="56" font-size="13" fill="#4B5563">Показаны 6 экранов и 1 оверлей с горячими точками (hotspots) и связями переходов: Авторизация → Каталог → Добавление в план → Генератор → История / Админ.</text>
+
+  <!-- ================= SCREEN 1: AUTH / LOGIN ================= -->
+  <g transform="translate(36, 92)">
+    <rect x="0" y="0" width="280" height="310" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+    <rect x="0" y="0" width="280" height="36" rx="12" fill="#1E3A8A"/>
+    <text x="140" y="23" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Экран 1: Авторизация (/login)</text>
+
+    <circle cx="140" cy="68" r="14" fill="#2563EB"/>
+    <text x="140" y="98" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Вход в AI Fitness</text>
+
+    <rect x="24" y="114" width="232" height="32" rx="6" fill="#F9FAFB" stroke="#D1D5DB"/>
+    <text x="36" y="134" font-size="11" fill="#374151">✉ daria@fitness.by</text>
+
+    <rect x="24" y="156" width="232" height="32" rx="6" fill="#F9FAFB" stroke="#D1D5DB"/>
+    <text x="36" y="176" font-size="11" fill="#374151">🔒 ••••••••</text>
+
+    <rect x="24" y="202" width="232" height="38" rx="8" fill="#2563EB"/>
+    <text x="140" y="226" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Войти в систему</text>
+    <!-- Hotspot 1 -->
+    <circle cx="246" cy="221" r="8" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
+
+    <text x="140" y="264" font-size="10" fill="#2563EB" text-anchor="middle">Нет аккаунта? Зарегистрироваться</text>
+    <text x="140" y="286" font-size="10" fill="#6B7280" text-anchor="middle">Гостевой демо-режим →</text>
+  </g>
+
+  <!-- ================= SCREEN 2: CATALOG & FILTERS ================= -->
+  <g transform="translate(390, 92)">
+    <rect x="0" y="0" width="440" height="310" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+    <rect x="0" y="0" width="440" height="36" rx="12" fill="#2563EB"/>
+    <text x="220" y="23" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Экран 2: Каталог упражнений (/catalog)</text>
+
+    <!-- Header mini -->
+    <rect x="12" y="46" width="416" height="28" rx="6" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="24" y="64" font-size="10" font-weight="700" fill="#2563EB">AI Fitness</text>
+    <text x="100" y="64" font-size="10" fill="#6B7280">Генератор</text>
+    <text x="166" y="64" font-size="10" font-weight="700" fill="#2563EB">Каталог</text>
+    <text x="220" y="64" font-size="10" fill="#6B7280">История</text>
+    <text x="275" y="64" font-size="10" fill="#6B7280">Админ</text>
+    <rect x="342" y="50" width="78" height="20" rx="10" fill="#DCFCE7"/>
+    <text x="381" y="64" font-size="9" font-weight="700" fill="#15803D" text-anchor="middle">В плане: 3 →</text>
+    <circle cx="418" cy="60" r="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+
+    <!-- Sidebar filters -->
+    <rect x="12" y="84" width="124" height="212" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="22" y="102" font-size="10" font-weight="700" fill="#111827">Фасетные фильтры</text>
+    <rect x="22" y="110" width="50" height="18" rx="9" fill="#2563EB"/><text x="47" y="122" font-size="8" fill="#FFFFFF" text-anchor="middle">Спина ✓</text>
+    <rect x="76" y="110" width="50" height="18" rx="9" fill="#2563EB"/><text x="101" y="122" font-size="8" fill="#FFFFFF" text-anchor="middle">Пресс ✓</text>
+    <rect x="22" y="136" width="60" height="18" rx="9" fill="#16A34A"/><text x="52" y="148" font-size="8" fill="#FFFFFF" text-anchor="middle">Гантели ✓</text>
+    <rect x="22" y="164" width="104" height="32" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="74" y="184" font-size="8" font-weight="600" fill="#B45309" text-anchor="middle">⚠ Кифоз: фильтр ВКЛ</text>
+
+    <!-- Search + Cards -->
+    <rect x="146" y="84" width="282" height="26" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+    <text x="156" y="101" font-size="9" fill="#9CA3AF">🔍 Тяга гантели… (Найдено 47)</text>
+
+    <!-- Card 1 -->
+    <rect x="146" y="118" width="282" height="84" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="158" y="138" font-size="11" font-weight="700" fill="#111827">1. Тяга гантели в наклоне</text>
+    <text x="158" y="152" font-size="9" fill="#6B7280">Спина · Гантели · Опытный · Базовое</text>
+    <text x="158" y="186" font-size="9" fill="#2563EB">🔗 Почему рекомендовано?</text>
+    <circle cx="284" cy="183" r="7" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="336" y="166" width="82" height="26" rx="6" fill="#2563EB"/>
+    <text x="377" y="183" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ В план</text>
+    <circle cx="418" cy="179" r="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+
+    <!-- Card 2 -->
+    <rect x="146" y="210" width="282" height="84" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="158" y="230" font-size="11" font-weight="700" fill="#111827">2. Разгибание спины из упора</text>
+    <text x="158" y="244" font-size="9" fill="#6B7280">Спина · Вес тела · Новичок · Щадящее</text>
+    <rect x="336" y="258" width="82" height="26" rx="6" fill="#16A34A"/>
+    <text x="377" y="275" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">✓ В плане</text>
+  </g>
+
+  <!-- ================= OVERLAY: XAI EXPLANATION & TECHNIQUE ================= -->
+  <g transform="translate(450, 464)">
+    <rect x="0" y="0" width="340" height="190" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.5"/>
+    <rect x="0" y="0" width="340" height="34" rx="12" fill="#16A34A"/>
+    <text x="170" y="22" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Оверлей: Объяснение ИИ и техника (Open Overlay)</text>
+    <text x="16" y="56" font-size="12" font-weight="700" fill="#111827">Тяга гантели в наклоне с упором</text>
+    <text x="16" y="76" font-size="10" fill="#15803D">✔ Безопасность: Spine_Load = False (разрешено при кифозе)</text>
+    <text x="16" y="94" font-size="10" fill="#1D4ED8">✔ Близость k-NN: 0,94 (соответствует инвентарю «Гантели»)</text>
+    <text x="16" y="112" font-size="10" fill="#374151">✔ Мышца: Широчайшие мышцы спины (вес 0,6)</text>
+    <rect x="16" y="132" width="144" height="34" rx="6" fill="#2563EB"/>
+    <text x="88" y="153" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ Добавить в план</text>
+    <rect x="174" y="132" width="148" height="34" rx="6" fill="#F3F4F6" stroke="#D1D5DB"/>
+    <text x="248" y="153" font-size="10" fill="#374151" text-anchor="middle">Похожие аналоги (3)</text>
+  </g>
+
+  <!-- ================= SCREEN 3: GENERATOR & WORKOUT PLAN ================= -->
+  <g transform="translate(920, 92)">
+    <rect x="0" y="0" width="480" height="310" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+    <rect x="0" y="0" width="480" height="36" rx="12" fill="#1E3A8A"/>
+    <text x="240" y="23" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Экран 3: Генератор и план тренировки (/generator)</text>
+
+    <!-- Left generator form -->
+    <rect x="14" y="48" width="180" height="248" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="24" y="68" font-size="11" font-weight="700" fill="#111827">Анкета генератора</text>
+    <text x="24" y="88" font-size="9" fill="#6B7280">Мышцы: Спина, Пресс</text>
+    <text x="24" y="106" font-size="9" fill="#6B7280">Инвентарь: Гантели, Ленты</text>
+    <text x="24" y="124" font-size="9" fill="#DC2626">Ограничение: Позвоночник</text>
+    <text x="24" y="142" font-size="9" fill="#6B7280">Время: 45 мин · Опытный</text>
+    <rect x="24" y="162" width="160" height="32" rx="6" fill="#2563EB"/>
+    <text x="104" y="182" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">Пересобрать план</text>
+    <rect x="24" y="206" width="160" height="32" rx="6" fill="#16A34A"/>
+    <text x="104" y="226" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">Завершить и сохранить</text>
+    <circle cx="184" cy="222" r="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+
+    <!-- Right plan items -->
+    <rect x="206" y="48" width="260" height="248" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="218" y="68" font-size="11" font-weight="700" fill="#111827">Ваш план тренировки (3 упр.)</text>
+
+    <rect x="218" y="80" width="236" height="58" rx="6" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="228" y="98" font-size="10" font-weight="700" fill="#111827">1. Тяга гантели в наклоне</text>
+    <rect x="228" y="108" width="56" height="20" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="256" y="121" font-size="8" fill="#DC2626" text-anchor="middle">Заменить</text>
+    <rect x="378" y="108" width="64" height="20" rx="4" fill="#2563EB"/>
+    <text x="410" y="121" font-size="8" fill="#FFFFFF" text-anchor="middle">Оценка: 8 ★</text>
+
+    <rect x="218" y="146" width="236" height="58" rx="6" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="228" y="164" font-size="10" font-weight="700" fill="#111827">2. Разгибание спины из упора</text>
+    <rect x="228" y="174" width="56" height="20" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="256" y="187" font-size="8" fill="#DC2626" text-anchor="middle">Заменить</text>
+    <rect x="378" y="174" width="64" height="20" rx="4" fill="#2563EB"/>
+    <text x="410" y="187" font-size="8" fill="#FFFFFF" text-anchor="middle">Оценка: 9 ★</text>
+
+    <rect x="218" y="212" width="236" height="44" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="228" y="232" font-size="9" font-weight="600" fill="#166534">Заминка: Растяжка широчайших 2×30с</text>
+  </g>
+
+  <!-- ================= SCREEN 4: HISTORY ================= -->
+  <g transform="translate(920, 464)">
+    <rect x="0" y="0" width="230" height="190" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+    <rect x="0" y="0" width="230" height="34" rx="12" fill="#1E3A8A"/>
+    <text x="115" y="22" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Экран 4: История (/history)</text>
+    <text x="16" y="56" font-size="11" font-weight="700" fill="#111827">Мой профиль · История</text>
+    <rect x="16" y="68" width="198" height="52" rx="6" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="24" y="86" font-size="9" font-weight="700" fill="#111827">📅 12 окт · Спина, Пресс (45 мин)</text>
+    <text x="24" y="104" font-size="8" fill="#2563EB">Повторить тренировку →</text>
+    <rect x="16" y="128" width="198" height="44" rx="6" fill="#EFF6FF"/>
+    <text x="115" y="154" font-size="10" font-weight="700" fill="#1E3A8A" text-anchor="middle">Тренировок: 12 · Оценка: 7,8/10</text>
+  </g>
+
+  <!-- ================= SCREEN 5: ADMIN PANEL ================= -->
+  <g transform="translate(1170, 464)">
+    <rect x="0" y="0" width="230" height="190" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+    <rect x="0" y="0" width="230" height="34" rx="12" fill="#1E3A8A"/>
+    <text x="115" y="22" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Экран 5: Админ (/admin)</text>
+    <text x="16" y="56" font-size="11" font-weight="700" fill="#111827">Справочник ограничений</text>
+    <rect x="16" y="68" width="198" height="26" rx="4" fill="#DCFCE7"/>
+    <text x="115" y="85" font-size="9" font-weight="600" fill="#15803D" text-anchor="middle">✔ Конфигурация активна (v3)</text>
+    <text x="16" y="114" font-size="9" fill="#374151">• Кифоз: Spine_Load = ON</text>
+    <text x="16" y="132" font-size="9" fill="#374151">• Колено: Knee_Load = ON</text>
+    <text x="16" y="154" font-size="9" fill="#2563EB">Веса: Мышцы 0,6 · Инвентарь 0,3</text>
+  </g>
+
+  <!-- ================= PROTOTYPE CONNECTIONS (ARROWS) ================= -->
+  <!-- 1 -> 2: Login to Catalog -->
+  <path d="M 290 313 L 386 240" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <rect x="308" y="254" width="76" height="20" rx="4" fill="#DBEAFE"/>
+  <text x="346" y="268" font-size="9" font-weight="600" fill="#1E3A8A" text-anchor="middle">On Click: Вход</text>
+
+  <!-- 2 -> Overlay: Why recommended -->
+  <path d="M 674 282 L 620 460" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowBlue)"/>
+  <rect x="580" y="416" width="120" height="20" rx="4" fill="#DBEAFE"/>
+  <text x="640" y="430" font-size="9" font-weight="600" fill="#1E3A8A" text-anchor="middle">Open Overlay: Почему?</text>
+
+  <!-- 2 -> 3: Add to plan / Go to plan -->
+  <path d="M 812 152 L 916 152" fill="none" stroke="#16A34A" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <rect x="832" y="122" width="84" height="22" rx="4" fill="#DCFCE7"/>
+  <text x="874" y="137" font-size="9" font-weight="600" fill="#15803D" text-anchor="middle">+ В план (3)</text>
+
+  <!-- 3 -> 4: Save workout to History -->
+  <path d="M 1104 320 L 1035 460" fill="none" stroke="#16A34A" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <rect x="1010" y="416" width="106" height="20" rx="4" fill="#DCFCE7"/>
+  <text x="1063" y="430" font-size="9" font-weight="600" fill="#15803D" text-anchor="middle">Сохранить в историю</text>
+
+  <!-- Legend -->
+  <rect x="36" y="704" width="1364" height="120" rx="10" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="56" y="732" font-size="14" font-weight="700" fill="#1E3A8A">Сценарии, реализованные в интерактивном прототипе (lr5/prototype-web.html):</text>
+  <text x="56" y="756" font-size="12" fill="#374151">1. Авторизация и регистрация пользователя (с автоматической подстановкой профиля ограничений «Кифоз» и инвентаря «Гантели, Ленты»).</text>
+  <text x="56" y="778" font-size="12" fill="#374151">2. Работа с каталогом упражнений: полнотекстовый поиск, фасетная фильтрация по мышцам/инвентарю/безопасности, модальное окно «Почему рекомендовано».</text>
+  <text x="56" y="800" font-size="12" fill="#374151">3. Добавление/удаление упражнений в план тренировки («+ В план» → счётчик «В плане: N»), оценка упражнения (1–10), замена на щадящий аналог и сохранение в «Историю».</text>
+</svg>

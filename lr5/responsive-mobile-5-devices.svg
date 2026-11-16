@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="920" viewBox="0 0 1480 920" font-family="Inter, Arial, sans-serif">
+  <rect width="1480" height="920" fill="#F3F4F6"/>
+  <text x="36" y="34" font-size="18" font-weight="700" fill="#111827">Макеты экрана «Каталог упражнений» (после авторизации) мобильного приложения для 5 вариантов устройств (Задание 2, п. 3)</text>
+  <text x="36" y="56" font-size="13" fill="#4B5563">3 смартфона (iPhone SE, iPhone 15 Pro, Samsung Galaxy S24) и 2 планшета (iPad mini Portrait, iPad Pro 11" Landscape с Master-Detail Split View).</text>
+
+  <!-- ================= DEVICE 1: iPhone SE (375 x 667) ================= -->
+  <g transform="translate(36, 82)">
+    <text x="110" y="16" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">1. iPhone SE (375 × 667 px)</text>
+    <text x="110" y="32" font-size="11" fill="#6B7280" text-anchor="middle">4 колонки · 8pt сетка · компактный экран</text>
+    <rect x="0" y="44" width="220" height="392" rx="22" fill="#F9FAFB" stroke="#111827" stroke-width="3"/>
+
+    <!-- Top bar -->
+    <rect x="0" y="44" width="220" height="38" rx="22" fill="#FFFFFF"/>
+    <text x="14" y="68" font-size="10" fill="#6B7280">← Назад</text>
+    <text x="110" y="68" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">Каталог</text>
+    <text x="206" y="68" font-size="10" fill="#2563EB" text-anchor="end">Дарья</text>
+    <line x1="0" y1="82" x2="220" y2="82" stroke="#E5E7EB"/>
+
+    <!-- Search + Filter -->
+    <rect x="10" y="90" width="200" height="28" rx="8" fill="#FFFFFF" stroke="#D1D5DB"/>
+    <text x="20" y="108" font-size="9" fill="#9CA3AF">🔍 Найти упражнение…</text>
+    <rect x="164" y="94" width="42" height="20" rx="5" fill="#EFF6FF"/>
+    <text x="185" y="107" font-size="8" fill="#1D4ED8" text-anchor="middle">Фильтр</text>
+
+    <!-- Chips -->
+    <rect x="10" y="124" width="54" height="18" rx="9" fill="#DBEAFE"/><text x="37" y="136" font-size="8" fill="#1D4ED8" text-anchor="middle">Спина ✕</text>
+    <rect x="68" y="124" width="62" height="18" rx="9" fill="#DBEAFE"/><text x="99" y="136" font-size="8" fill="#1D4ED8" text-anchor="middle">Гантели ✕</text>
+
+    <!-- 2.5 Cards visible -->
+    <rect x="10" y="150" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="20" y="170" font-size="11" font-weight="700" fill="#111827">Тяга гантели в наклоне</text>
+    <text x="20" y="184" font-size="9" fill="#6B7280">Спина · Гантели · Опытный</text>
+    <rect x="20" y="196" width="66" height="18" rx="9" fill="#DCFCE7"/><text x="53" y="208" font-size="8" fill="#15803D" text-anchor="middle">Безопасно ✓</text>
+    <rect x="144" y="194" width="56" height="24" rx="6" fill="#2563EB"/><text x="172" y="209" font-size="9" fill="#FFFFFF" text-anchor="middle">В план</text>
+
+    <rect x="10" y="250" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="20" y="270" font-size="11" font-weight="700" fill="#111827">Разгибание спины</text>
+    <text x="20" y="284" font-size="9" fill="#6B7280">Спина · Вес тела · Новичок</text>
+    <rect x="20" y="296" width="66" height="18" rx="9" fill="#DCFCE7"/><text x="53" y="308" font-size="8" fill="#15803D" text-anchor="middle">Безопасно ✓</text>
+    <rect x="144" y="294" width="56" height="24" rx="6" fill="#16A34A"/><text x="172" y="309" font-size="9" fill="#FFFFFF" text-anchor="middle">В плане</text>
+
+    <rect x="10" y="350" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="20" y="372" font-size="10" font-weight="700" fill="#111827">Планка на предплечьях…</text>
+
+    <!-- Bottom Nav -->
+    <rect x="0" y="394" width="220" height="42" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="32" y="419" font-size="8" fill="#9CA3AF" text-anchor="middle">Генератор</text>
+    <rect x="64" y="402" width="44" height="26" rx="6" fill="#DBEAFE"/>
+    <text x="86" y="419" font-size="8" font-weight="700" fill="#1D4ED8" text-anchor="middle">Каталог</text>
+    <text x="140" y="419" font-size="8" fill="#9CA3AF" text-anchor="middle">История</text>
+    <text x="190" y="419" font-size="8" fill="#9CA3AF" text-anchor="middle">Ещё</text>
+  </g>
+
+  <!-- ================= DEVICE 2: iPhone 15 Pro (393 x 852) ================= -->
+  <g transform="translate(282, 82)">
+    <text x="118" y="16" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">2. iPhone 15 Pro (393 × 852 px)</text>
+    <text x="118" y="32" font-size="11" fill="#6B7280" text-anchor="middle">4 кол. · Dynamic Island · баннер безопасности</text>
+    <rect x="0" y="44" width="236" height="496" rx="28" fill="#F9FAFB" stroke="#111827" stroke-width="3"/>
+
+    <!-- Dynamic Island -->
+    <rect x="84" y="52" width="68" height="16" rx="8" fill="#111827"/>
+
+    <!-- Top bar -->
+    <text x="16" y="88" font-size="10" fill="#6B7280">← Назад</text>
+    <text x="118" y="88" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">Каталог</text>
+    <text x="220" y="88" font-size="10" fill="#2563EB" text-anchor="end">Дарья</text>
+    <line x1="0" y1="98" x2="236" y2="98" stroke="#E5E7EB"/>
+
+    <!-- Safety Banner visible on tall screen -->
+    <rect x="12" y="106" width="212" height="32" rx="8" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="118" y="126" font-size="9" font-weight="600" fill="#B45309" text-anchor="middle">⚠ Учтено: Позвоночник (осевые скрыты)</text>
+
+    <!-- Search -->
+    <rect x="12" y="146" width="212" height="30" rx="8" fill="#FFFFFF" stroke="#D1D5DB"/>
+    <text x="22" y="165" font-size="9" fill="#9CA3AF">🔍 Найти упражнение…</text>
+    <rect x="174" y="150" width="44" height="22" rx="6" fill="#EFF6FF"/>
+    <text x="196" y="164" font-size="8" fill="#1D4ED8" text-anchor="middle">Фильтр</text>
+
+    <!-- 3 Full Cards -->
+    <rect x="12" y="186" width="212" height="94" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="22" y="206" font-size="11" font-weight="700" fill="#111827">Тяга гантели в наклоне</text>
+    <text x="22" y="220" font-size="9" fill="#6B7280">Спина · Гантели · Опытный</text>
+    <rect x="22" y="232" width="66" height="18" rx="9" fill="#DCFCE7"/><text x="55" y="244" font-size="8" fill="#15803D" text-anchor="middle">Безопасно ✓</text>
+    <rect x="156" y="230" width="58" height="24" rx="6" fill="#2563EB"/><text x="185" y="245" font-size="9" fill="#FFFFFF" text-anchor="middle">В план</text>
+
+    <rect x="12" y="288" width="212" height="94" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="22" y="308" font-size="11" font-weight="700" fill="#111827">Разгибание спины из упора</text>
+    <text x="22" y="322" font-size="9" fill="#6B7280">Спина · Вес тела · Новичок</text>
+    <rect x="22" y="334" width="66" height="18" rx="9" fill="#DCFCE7"/><text x="55" y="346" font-size="8" fill="#15803D" text-anchor="middle">Безопасно ✓</text>
+    <rect x="156" y="332" width="58" height="24" rx="6" fill="#16A34A"/><text x="185" y="347" font-size="9" fill="#FFFFFF" text-anchor="middle">В плане</text>
+
+    <rect x="12" y="390" width="212" height="94" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="22" y="410" font-size="11" font-weight="700" fill="#111827">Планка на предплечьях</text>
+    <text x="22" y="424" font-size="9" fill="#6B7280">Пресс · Вес тела · Новичок</text>
+    <rect x="22" y="436" width="66" height="18" rx="9" fill="#DCFCE7"/><text x="55" y="448" font-size="8" fill="#15803D" text-anchor="middle">Безопасно ✓</text>
+    <rect x="156" y="434" width="58" height="24" rx="6" fill="#2563EB"/><text x="185" y="449" font-size="9" fill="#FFFFFF" text-anchor="middle">В план</text>
+
+    <!-- Bottom Nav + Home Indicator -->
+    <rect x="0" y="492" width="236" height="48" rx="20" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="118" y="514" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="middle">Генератор · [Каталог] · История · Ещё</text>
+    <rect x="78" y="530" width="80" height="4" rx="2" fill="#111827"/>
+  </g>
+
+  <!-- ================= DEVICE 3: Samsung Galaxy S24 (360 x 800) ================= -->
+  <g transform="translate(544, 82)">
+    <text x="108" y="16" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">3. Galaxy S24 (360 × 800 px)</text>
+    <text x="108" y="32" font-size="11" fill="#6B7280" text-anchor="middle">Android · 4 кол. · FAB-кнопка плана</text>
+    <rect x="0" y="44" width="216" height="468" rx="18" fill="#F9FAFB" stroke="#111827" stroke-width="3"/>
+
+    <!-- Punch hole camera -->
+    <circle cx="108" cy="54" r="4" fill="#111827"/>
+
+    <text x="14" y="78" font-size="11" font-weight="700" fill="#111827">Каталог упражнений</text>
+    <text x="202" y="78" font-size="9" fill="#15803D" text-anchor="end">Безопасно ✓</text>
+
+    <rect x="10" y="88" width="196" height="28" rx="14" fill="#FFFFFF" stroke="#D1D5DB"/>
+    <text x="22" y="106" font-size="9" fill="#9CA3AF">🔍 Поиск · Фильтры (2)</text>
+
+    <!-- Cards -->
+    <rect x="10" y="126" width="196" height="98" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="20" y="146" font-size="11" font-weight="700" fill="#111827">Тяга гантели в наклоне</text>
+    <text x="20" y="160" font-size="9" fill="#6B7280">Спина · Гантели · Опытный</text>
+    <rect x="20" y="190" width="176" height="24" rx="6" fill="#2563EB"/><text x="108" y="206" font-size="9" fill="#FFFFFF" text-anchor="middle">+ В план</text>
+
+    <rect x="10" y="232" width="196" height="98" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="20" y="252" font-size="11" font-weight="700" fill="#111827">Разгибание спины</text>
+    <text x="20" y="266" font-size="9" fill="#6B7280">Спина · Вес тела · Новичок</text>
+    <rect x="20" y="296" width="176" height="24" rx="6" fill="#16A34A"/><text x="108" y="312" font-size="9" fill="#FFFFFF" text-anchor="middle">✓ В плане</text>
+
+    <rect x="10" y="338" width="196" height="98" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="20" y="358" font-size="11" font-weight="700" fill="#111827">Планка на предплечьях</text>
+    <rect x="20" y="402" width="176" height="24" rx="6" fill="#2563EB"/><text x="108" y="418" font-size="9" fill="#FFFFFF" text-anchor="middle">+ В план</text>
+
+    <!-- Floating Action Pill -->
+    <rect x="116" y="440" width="90" height="24" rx="12" fill="#1D4ED8"/>
+    <text x="161" y="456" font-size="8" font-weight="700" fill="#FFFFFF" text-anchor="middle">К плану (3) →</text>
+
+    <!-- Bottom Nav + Android system bar -->
+    <rect x="0" y="470" width="216" height="42" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="108" y="492" font-size="8" font-weight="600" fill="#1D4ED8" text-anchor="middle">Генератор · [Каталог] · История · Ещё</text>
+    <text x="108" y="506" font-size="8" fill="#9CA3AF" text-anchor="middle">◁      ○      ▢</text>
+  </g>
+
+  <!-- ================= DEVICE 4: iPad mini Portrait (768 x 1024) ================= -->
+  <g transform="translate(786, 82)">
+    <text x="160" y="16" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">4. Планшет iPad mini Portrait (768 × 1024 px)</text>
+    <text x="160" y="32" font-size="11" fill="#6B7280" text-anchor="middle">8 колонок · боковой Navigation Rail + сетка в 2 колонки</text>
+    <rect x="0" y="44" width="320" height="420" rx="18" fill="#F9FAFB" stroke="#111827" stroke-width="3"/>
+
+    <!-- Left Navigation Rail -->
+    <rect x="0" y="44" width="52" height="420" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <circle cx="26" cy="68" r="8" fill="#2563EB"/>
+    <text x="26" y="106" font-size="7" fill="#6B7280" text-anchor="middle">Генер.</text>
+    <rect x="6" y="118" width="40" height="32" rx="8" fill="#DBEAFE"/>
+    <text x="26" y="138" font-size="7" font-weight="700" fill="#1D4ED8" text-anchor="middle">Каталог</text>
+    <text x="26" y="172" font-size="7" fill="#6B7280" text-anchor="middle">История</text>
+    <text x="26" y="204" font-size="7" fill="#6B7280" text-anchor="middle">Профиль</text>
+
+    <!-- Main area -->
+    <text x="64" y="72" font-size="13" font-weight="700" fill="#111827">Каталог упражнений</text>
+    <rect x="232" y="56" width="76" height="22" rx="11" fill="#DCFCE7"/>
+    <text x="270" y="70" font-size="8" font-weight="600" fill="#15803D" text-anchor="middle">В плане: 3 упр.</text>
+
+    <rect x="64" y="84" width="184" height="26" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+    <text x="74" y="101" font-size="9" fill="#9CA3AF">🔍 Найти упражнение…</text>
+    <rect x="254" y="84" width="54" height="26" rx="6" fill="#EFF6FF"/>
+    <text x="281" y="101" font-size="9" fill="#1D4ED8" text-anchor="middle">Фильтр</text>
+
+    <!-- Filter chips -->
+    <rect x="64" y="118" width="52" height="18" rx="9" fill="#DBEAFE"/><text x="90" y="130" font-size="8" fill="#1D4ED8" text-anchor="middle">Спина ✕</text>
+    <rect x="120" y="118" width="58" height="18" rx="9" fill="#DBEAFE"/><text x="149" y="130" font-size="8" fill="#1D4ED8" text-anchor="middle">Гантели ✕</text>
+    <rect x="182" y="118" width="76" height="18" rx="9" fill="#DCFCE7"/><text x="220" y="130" font-size="8" fill="#15803D" text-anchor="middle">Кифоз учтён ✓</text>
+
+    <!-- 2x2 Grid of Exercise Cards -->
+    <rect x="64" y="146" width="118" height="142" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <rect x="72" y="154" width="102" height="40" rx="4" fill="#EFF6FF"/><text x="123" y="178" font-size="8" fill="#1D4ED8" text-anchor="middle">▶ Видео</text>
+    <text x="72" y="210" font-size="10" font-weight="700" fill="#111827">Тяга гантели</text>
+    <text x="72" y="224" font-size="8" fill="#6B7280">Спина · Гантели</text>
+    <rect x="72" y="256" width="102" height="22" rx="5" fill="#2563EB"/><text x="123" y="270" font-size="9" fill="#FFFFFF" text-anchor="middle">+ В план</text>
+
+    <rect x="190" y="146" width="118" height="142" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <rect x="198" y="154" width="102" height="40" rx="4" fill="#EFF6FF"/><text x="249" y="178" font-size="8" fill="#1D4ED8" text-anchor="middle">▶ Видео</text>
+    <text x="198" y="210" font-size="10" font-weight="700" fill="#111827">Разгибание спины</text>
+    <text x="198" y="224" font-size="8" fill="#6B7280">Спина · Вес тела</text>
+    <rect x="198" y="256" width="102" height="22" rx="5" fill="#16A34A"/><text x="249" y="270" font-size="9" fill="#FFFFFF" text-anchor="middle">✓ В плане</text>
+
+    <rect x="64" y="298" width="118" height="142" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="123" y="370" font-size="9" fill="#6B7280" text-anchor="middle">Планка на предпл.</text>
+    <rect x="190" y="298" width="118" height="142" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="249" y="370" font-size="9" fill="#6B7280" text-anchor="middle">Тяга резин. ленты</text>
+  </g>
+
+  <!-- ================= DEVICE 5: iPad Pro 11" Landscape (1194 x 834) ================= -->
+  <g transform="translate(786, 526)">
+    <text x="328" y="16" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">5. Планшет iPad Pro 11" Landscape (1194 × 834 px) — Master-Detail Split View (12 колонок)</text>
+    <rect x="0" y="28" width="656" height="356" rx="18" fill="#F9FAFB" stroke="#111827" stroke-width="3"/>
+
+    <!-- Left Navigation Rail -->
+    <rect x="0" y="28" width="48" height="356" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <circle cx="24" cy="52" r="7" fill="#2563EB"/>
+    <text x="24" y="86" font-size="7" fill="#6B7280" text-anchor="middle">Генер.</text>
+    <rect x="4" y="98" width="40" height="28" rx="6" fill="#DBEAFE"/>
+    <text x="24" y="115" font-size="7" font-weight="700" fill="#1D4ED8" text-anchor="middle">Каталог</text>
+    <text x="24" y="146" font-size="7" fill="#6B7280" text-anchor="middle">История</text>
+
+    <!-- Master Column: Search + Filters + Exercise List -->
+    <rect x="58" y="40" width="290" height="332" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="72" y="62" font-size="12" font-weight="700" fill="#111827">Каталог (47 упр.)</text>
+    <rect x="72" y="72" width="262" height="24" rx="6" fill="#F9FAFB" stroke="#D1D5DB"/>
+    <text x="82" y="88" font-size="9" fill="#9CA3AF">🔍 Спина · Гантели · Без осевой ✓</text>
+
+    <!-- Selected Item 1 -->
+    <rect x="72" y="106" width="262" height="72" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="84" y="126" font-size="11" font-weight="700" fill="#1E3A8A">1. Тяга гантели в наклоне</text>
+    <text x="84" y="142" font-size="9" fill="#3B82F6">Спина · Гантели · Опытный · Базовое</text>
+    <rect x="84" y="150" width="70" height="18" rx="9" fill="#DCFCE7"/><text x="119" y="162" font-size="8" fill="#15803D" text-anchor="middle">Безопасно ✓</text>
+
+    <!-- Item 2 -->
+    <rect x="72" y="186" width="262" height="68" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="84" y="206" font-size="11" font-weight="700" fill="#111827">2. Разгибание спины из упора</text>
+    <text x="84" y="222" font-size="9" fill="#6B7280">Спина · Вес тела · Новичок</text>
+
+    <!-- Item 3 -->
+    <rect x="72" y="262" width="262" height="68" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="84" y="282" font-size="11" font-weight="700" fill="#111827">3. Планка на предплечьях</text>
+    <text x="84" y="298" font-size="9" fill="#6B7280">Пресс · Вес тела · Новичок</text>
+
+    <!-- Detail Column: Open Exercise Card + Video + XAI Explanation -->
+    <rect x="358" y="40" width="286" height="332" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <rect x="372" y="54" width="258" height="112" rx="8" fill="#1F2937"/>
+    <circle cx="501" cy="110" r="18" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M496 102 L510 110 L496 118 Z" fill="#1F2937"/>
+    <text x="501" y="154" font-size="9" fill="#D1D5DB" text-anchor="middle">Видео техники · 3 подхода × 12 повт.</text>
+
+    <text x="372" y="188" font-size="13" font-weight="700" fill="#111827">Тяга гантели в наклоне с упором</text>
+    <rect x="372" y="198" width="258" height="58" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="384" y="216" font-size="10" font-weight="700" fill="#166534">🔗 Почему рекомендовано ИИ (k-NN):</text>
+    <text x="384" y="232" font-size="9" fill="#15803D">• Флаг Spine_Load = False (безопасно при кифозе)</text>
+    <text x="384" y="246" font-size="9" fill="#15803D">• Близость к профилю: 0,94 (гантели + широчайшие)</text>
+
+    <rect x="372" y="268" width="258" height="36" rx="8" fill="#2563EB"/>
+    <text x="501" y="291" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ Добавить упражнение в план</text>
+    <text x="501" y="324" font-size="9" fill="#2563EB" text-anchor="middle">Показать похожие аналоги (3) →</text>
+  </g>
+</svg>

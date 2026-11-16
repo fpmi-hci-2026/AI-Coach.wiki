@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fitness Coach — Интерактивный прототип мобильного приложения (ЛР5)</title>
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --primary-chip: #DBEAFE;
+      --success: #16A34A;
+      --success-text: #15803D;
+      --success-soft: #DCFCE7;
+      --warning: #F59E0B;
+      --warning-text: #B45309;
+      --warning-soft: #FFFBEB;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --bg: #F9FAFB;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --scale: 1;
+    }
+
+    body.a11y-large {
+      --scale: 1.16;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1E293B;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 40px;
+    }
+
+    /* Lab Toolbar */
+    .lab-toolbar {
+      width: 100%;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #3B82F6;
+      font-size: 13px;
+    }
+    .lab-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lab-toolbar select, .lab-toolbar button {
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .lab-toolbar button.active {
+      background: #2563EB;
+      border-color: #60A5FA;
+      font-weight: 600;
+    }
+
+    /* Device Frame */
+    .device-stage {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .device-caption {
+      color: #CBD5E1;
+      font-size: 13px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .device-frame {
+      width: 375px;
+      height: 670px;
+      background: var(--bg);
+      border-radius: 34px;
+      border: 8px solid #0F172A;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 2px #475569;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    /* Top bar inside device */
+    .mob-topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .mob-topbar-title {
+      font-size: calc(16px * var(--scale));
+      font-weight: 700;
+    }
+    .mob-link {
+      font-size: calc(13px * var(--scale));
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+      background: none;
+      border: none;
+    }
+
+    /* Scrollable content */
+    .mob-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 20px;
+      position: relative;
+    }
+
+    /* Tablet Split View support */
+    .device-frame[data-device="ipad-pro"] .catalog-split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .device-frame[data-device="ipad-mini"] .catalog-cards-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .detail-pane { display: none; }
+    .device-frame[data-device="ipad-pro"] .detail-pane {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+    }
+
+    /* Cards & Controls */
+    .mob-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mob-search {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: calc(14px * var(--scale));
+      background: var(--surface);
+    }
+    .mob-filter-btn {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #BFDBFE;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: calc(12px * var(--scale));
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .m-chip {
+      background: var(--primary-chip);
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: calc(12px * var(--scale));
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .m-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .m-card-title {
+      font-size: calc(16px * var(--scale));
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .m-card-sub {
+      font-size: calc(12px * var(--scale));
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .m-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .m-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: calc(11px * var(--scale));
+      font-weight: 600;
+    }
+    .m-badge-blue { background: var(--primary-chip); color: var(--primary-dark); }
+    .m-badge-green { background: var(--success-soft); color: var(--success-text); }
+
+    .m-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: calc(13px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .m-btn-primary { background: var(--primary); color: #FFFFFF; }
+    .m-btn-success { background: var(--success); color: #FFFFFF; }
+
+    /* Bottom Navigation */
+    .mob-bottomnav {
+      height: 68px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 6px 8px;
+      flex-shrink: 0;
+    }
+    .mob-tab {
+      background: none;
+      border: none;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mob-tab.active {
+      background: var(--primary-chip);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Bottom Sheet */
+    .bottom-sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: flex-end;
+      z-index: 40;
+    }
+    .bottom-sheet-backdrop.open { display: flex; }
+    .bottom-sheet {
+      width: 100%;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      box-shadow: 0 -10px 25px rgba(0,0,0,0.15);
+    }
+    .sheet-handle {
+      width: 48px;
+      height: 5px;
+      background: #D1D5DB;
+      border-radius: 3px;
+      margin: 0 auto 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAB 5 MOBILE CONTROL PANEL -->
+  <div class="lab-toolbar">
+    <div class="lab-toolbar-group">
+      <strong>ЛР5 Прототип (Мобайл):</strong>
+      <label for="deviceSelect">Устройство (Задание 2 — 5 вариантов):</label>
+      <select id="deviceSelect" onchange="setDevice(this.value)">
+        <option value="iphone-se">1) iPhone SE (375 × 667 px · 4 кол.)</option>
+        <option value="iphone-15">2) iPhone 15 Pro (393 × 852 px · 4 кол.)</option>
+        <option value="galaxy-s24">3) Samsung Galaxy S24 (360 × 800 px · Android)</option>
+        <option value="ipad-mini">4) iPad mini Portrait (768 × 1024 px · 8 кол.)</option>
+        <option value="ipad-pro">5) iPad Pro 11" Landscape (1194 × 834 px · Split View)</option>
+      </select>
+      <button id="a11yBtn" onclick="toggleA11y()">Режим 55+ (Крупный шрифт)</button>
+    </div>
+
+    <div class="lab-toolbar-group">
+      <button onclick="switchMobScreen('login')" id="mBtn-login">Вход</button>
+      <button onclick="switchMobScreen('generator')" id="mBtn-generator">Генератор</button>
+      <button onclick="switchMobScreen('catalog')" id="mBtn-catalog" class="active">Каталог</button>
+      <button onclick="switchMobScreen('execution')" id="mBtn-execution">Выполнение (Таймер)</button>
+      <button onclick="switchMobScreen('history')" id="mBtn-history">История</button>
+    </div>
+  </div>
+
+  <!-- DEVICE STAGE -->
+  <div class="device-stage">
+    <div class="device-caption" id="deviceCaption">
+      Устройство 1 из 5: iPhone SE (375 × 667 px) · Сетка 8pt (4 колонки, поля 16 px, зоны нажатия ≥ 44×44 px)
+    </div>
+
+    <div class="device-frame" id="deviceFrame" data-device="iphone-se">
+      <!-- TOP BAR -->
+      <div class="mob-topbar" id="mobTopbar">
+        <button class="mob-link" onclick="switchMobScreen('generator')">← Назад</button>
+        <span class="mob-topbar-title" id="mobTopTitle">Каталог</span>
+        <button class="mob-link" onclick="switchMobScreen('generator')" id="mobTopRight">План (3)</button>
+      </div>
+
+      <!-- SCREEN M1: LOGIN -->
+      <div class="mob-content" id="mob-login" style="display:none;">
+        <div style="text-align:center; padding:20px 0;">
+          <div style="width:48px; height:48px; border-radius:50%; background:var(--primary); margin:0 auto 10px;"></div>
+          <h2 style="font-size:20px;">AI Fitness Coach</h2>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Безопасные персональные тренировки</p>
+        </div>
+        <div class="m-card">
+          <label style="font-size:12px; font-weight:600; display:block; margin-bottom:6px;">Email</label>
+          <input class="mob-search" style="width:100%; margin-bottom:12px;" value="daria@fitness.by" />
+          <label style="font-size:12px; font-weight:600; display:block; margin-bottom:6px;">Пароль</label>
+          <input class="mob-search" type="password" style="width:100%; margin-bottom:16px;" value="12345678" />
+          <button class="m-btn m-btn-primary" style="width:100%;" onclick="switchMobScreen('catalog')">Войти в приложение</button>
+        </div>
+      </div>
+
+      <!-- SCREEN M2: GENERATOR -->
+      <div class="mob-content" id="mob-generator" style="display:none;">
+        <div style="background:var(--primary); color:#FFF; padding:14px; border-radius:12px; margin-bottom:12px;">
+          <div style="font-size:16px; font-weight:700;">Новая тренировка · быстрый старт</div>
+          <div style="font-size:12px; opacity:0.9;">Параметры анкеты сохранены для Дарьи (П1)</div>
+        </div>
+
+        <div class="m-card">
+          <div style="font-weight:700; font-size:14px; margin-bottom:8px;">💪 Целевые мышцы</div>
+          <div class="chip-row">
+            <span class="m-chip" style="background:var(--primary); color:#FFF;">Спина ✓</span>
+            <span class="m-chip" style="background:var(--primary); color:#FFF;">Пресс ✓</span>
+            <span class="m-chip">Ноги</span>
+          </div>
+
+          <div style="font-weight:700; font-size:14px; margin:12px 0 8px;">🏋 Оборудование</div>
+          <div class="chip-row">
+            <span class="m-chip" style="background:var(--success); color:#FFF;">Гантели ✓</span>
+            <span class="m-chip" style="background:var(--success); color:#FFF;">Резин. ленты ✓</span>
+          </div>
+
+          <div style="background:var(--warning-soft); border:1px solid var(--warning); color:var(--warning-text); padding:10px; border-radius:8px; font-size:12px; font-weight:600; margin:12px 0;">
+            ⚠ Учтено: позвоночник (кифоз) — осевые нагрузки исключены
+          </div>
+
+          <button class="m-btn m-btn-primary" style="width:100%;" onclick="switchMobScreen('execution')">
+            ▶ Начать выполнение плана
+          </button>
+        </div>
+      </div>
+
+      <!-- SCREEN M3: CATALOG (DEFAULT) -->
+      <div class="mob-content" id="mob-catalog">
+        <div class="catalog-split">
+          <div>
+            <div class="mob-search-row">
+              <input class="mob-search" id="mobSearchInput" placeholder="🔍 Найти упражнение…" oninput="renderMobCatalog()" />
+              <button class="mob-filter-btn" onclick="toggleSheet(true)">Фильтр</button>
+            </div>
+
+            <div class="chip-row" id="mobActiveChips">
+              <span class="m-chip">Спина ✕</span>
+              <span class="m-chip">Гантели ✕</span>
+              <span class="m-chip" style="background:var(--success-soft); color:var(--success-text);">Без осевой ✓</span>
+            </div>
+
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;" id="mobCountLabel">
+              Найдено 47 упражнений · сортировка: релевантность ▾
+            </div>
+
+            <div class="catalog-cards-list" id="mobCardsList"></div>
+          </div>
+
+          <!-- Tablet Landscape Detail Pane -->
+          <aside class="detail-pane" id="tabletDetailPane">
+            <div style="background:#1F2937; color:#FFF; height:140px; border-radius:10px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-weight:600;">
+              ▶ Видео техники (3 подхода × 12)
+            </div>
+            <h3 style="font-size:17px; margin-bottom:6px;" id="detailTitle">Тяга гантели в наклоне</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="detailSub">
+              Укрепляет широчайшие мышцы спины с опорой о скамью без осевой нагрузки на позвоночник.
+            </p>
+            <div style="background:var(--success-soft); color:var(--success-text); padding:10px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:12px;">
+              🔗 Почему рекомендовано ИИ (k-NN = 0,94):<br/>
+              Флаг Spine_Load = False (разрешено при кифозе). Подходит под инвентарь «Гантели».
+            </div>
+            <button class="m-btn m-btn-primary" style="width:100%;" onclick="switchMobScreen('execution')">
+              Перейти к выполнению →
+            </button>
+          </aside>
+        </div>
+      </div>
+
+      <!-- SCREEN M4: EXECUTION (MONOPOLY MODE) -->
+      <div class="mob-content" id="mob-execution" style="display:none;">
+        <div style="height:8px; background:#E5E7EB; border-radius:4px; margin-bottom:14px; overflow:hidden;">
+          <div id="execProgressBar" style="width:33%; height:100%; background:var(--primary);"></div>
+        </div>
+
+        <div class="m-card" style="text-align:center;">
+          <div style="background:#1F2937; color:#FFF; height:148px; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-bottom:10px;">
+            <div style="width:44px; height:44px; border-radius:50%; background:#FFF; color:#1F2937; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700;">▶</div>
+            <span style="font-size:11px; color:#9CA3AF; margin-top:8px;">Видео техники · медленный темп</span>
+          </div>
+          <h3 style="font-size:18px;" id="execExTitle">Тяга гантели в наклоне</h3>
+          <div style="font-size:13px; color:var(--text-muted); margin:4px 0 10px;">Спина · Гантели · 3 подхода × 12</div>
+          <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px;">
+            <span class="m-badge m-badge-green">Составное</span>
+            <span class="m-badge m-badge-blue">Без осевой</span>
+          </div>
+        </div>
+
+        <div style="background:var(--primary-soft); padding:12px 16px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; cursor:pointer;" onclick="toggleTimer()">
+          <span style="font-size:13px; color:var(--primary-dark); font-weight:600;">Отдых (нажмите для старта)</span>
+          <span style="font-size:22px; font-weight:700; color:#1E3A8A;" id="timerDisplay">00:45</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+          <button class="m-btn" style="background:var(--primary-soft); color:var(--primary-dark); border:1px solid #BFDBFE;" onclick="cycleRating()" id="execRateBtn">
+            Оценка: ★ 8 / 10
+          </button>
+          <button class="m-btn" style="background:var(--danger-soft); color:var(--danger); border:1px solid #FECACA;" onclick="swapExecExercise()">
+            Заменить аналогом
+          </button>
+        </div>
+
+        <button class="m-btn m-btn-success" style="width:100%; font-size:15px;" onclick="completeSlot()">
+          Упражнение выполнено ✓
+        </button>
+      </div>
+
+      <!-- SCREEN M5: HISTORY -->
+      <div class="mob-content" id="mob-history" style="display:none;">
+        <div class="m-card">
+          <div style="font-size:12px; color:var(--text-muted);">📅 Сегодня · Завершено</div>
+          <div class="m-card-title">Тренировка: Спина, Пресс</div>
+          <div class="m-card-sub">🕐 45 мин · 🏋 3 упражнения · Оценка 8,7 / 10</div>
+          <span class="m-badge m-badge-green">Сохранено в профиле ✓</span>
+        </div>
+        <div class="m-card">
+          <div style="font-size:12px; color:var(--text-muted);">📅 10 октября, 19:40</div>
+          <div class="m-card-title">Тренировка: Спина, Плечи</div>
+          <div class="m-card-sub">🕐 30 мин · 🏋 3 упражнения · Опытный</div>
+        </div>
+      </div>
+
+      <!-- BOTTOM SHEET FILTERS -->
+      <div class="bottom-sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this) toggleSheet(false)">
+        <div class="bottom-sheet">
+          <div class="sheet-handle"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:15px;">Фильтры каталога</strong>
+            <button class="mob-link" onclick="toggleSheet(false)">✕</button>
+          </div>
+          <div style="font-size:13px; font-weight:600; margin-bottom:6px;">Группа мышц</div>
+          <div class="chip-row" style="margin-bottom:14px;">
+            <span class="m-chip" onclick="this.classList.toggle('active')">Спина ✓</span>
+            <span class="m-chip" onclick="this.classList.toggle('active')">Пресс ✓</span>
+            <span class="m-chip" onclick="this.classList.toggle('active')">Ноги</span>
+          </div>
+          <div style="background:var(--success-soft); padding:10px; border-radius:10px; margin-bottom:14px; font-size:12px; font-weight:600; color:var(--success-text);">
+            ✔ Только безопасные при моих ограничениях (Кифоз)
+          </div>
+          <button class="m-btn m-btn-primary" style="width:100%;" onclick="toggleSheet(false)">
+            Применить фильтры
+          </button>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAVIGATION (HIDDEN IN EXECUTION MODE) -->
+      <nav class="mob-bottomnav" id="mobBottomNav">
+        <button class="mob-tab" id="bTab-generator" onclick="switchMobScreen('generator')">Генератор</button>
+        <button class="mob-tab active" id="bTab-catalog" onclick="switchMobScreen('catalog')">Каталог</button>
+        <button class="mob-tab" id="bTab-history" onclick="switchMobScreen('history')">История</button>
+        <button class="mob-tab" id="bTab-login" onclick="switchMobScreen('login')">Профиль</button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    const MOB_EXERCISES = [
+      { id: 1, title: 'Тяга гантели в наклоне', sub: 'Спина · Гантели · Опытный', badge: 'Базовое', inPlan: false },
+      { id: 2, title: 'Разгибание спины из упора', sub: 'Спина · Вес тела · Новичок', badge: 'Щадящее', inPlan: true },
+      { id: 3, title: 'Планка на предплечьях', sub: 'Пресс · Вес тела · Новичок', badge: 'Базовое', inPlan: true },
+      { id: 4, title: 'Горизонтальная тяга ленты', sub: 'Спина · Резин. ленты · Новичок', badge: 'Изолирующее', inPlan: true }
+    ];
+
+    let timerSec = 45;
+    let timerInterval = null;
+    let currentRating = 8;
+    let slotIndex = 1;
+
+    function setDevice(dev) {
+      const frame = document.getElementById('deviceFrame');
+      frame.setAttribute('data-device', dev);
+      const specs = {
+        'iphone-se': { w: 375, h: 667, label: 'Устройство 1 из 5: iPhone SE (375 × 667 px) · Сетка: 4 колонки, 8pt' },
+        'iphone-15': { w: 393, h: 780, label: 'Устройство 2 из 5: iPhone 15 Pro (393 × 852 px) · Сетка: 4 колонки, увеличенный экран' },
+        'galaxy-s24': { w: 360, h: 740, label: 'Устройство 3 из 5: Samsung Galaxy S24 (360 × 800 px) · Android Material 3, 4 колонки' },
+        'ipad-mini': { w: 680, h: 760, label: 'Устройство 4 из 5: iPad mini Portrait (768 × 1024 px) · Сетка: 8 колонок (2 карточки в ряд)' },
+        'ipad-pro': { w: 980, h: 660, label: 'Устройство 5 из 5: iPad Pro 11" Landscape (1194 × 834 px) · 12 колонок (Master-Detail Split View)' }
+      };
+      frame.style.width = specs[dev].w + 'px';
+      frame.style.height = specs[dev].h + 'px';
+      document.getElementById('deviceCaption').textContent = specs[dev].label;
+    }
+
+    function toggleA11y() {
+      document.body.classList.toggle('a11y-large');
+      document.getElementById('a11yBtn').classList.toggle('active');
+    }
+
+    function switchMobScreen(screen) {
+      ['login', 'generator', 'catalog', 'execution', 'history'].forEach(s => {
+        document.getElementById('mob-' + s).style.display = (s === screen) ? 'block' : 'none';
+        const tBtn = document.getElementById('mBtn-' + s);
+        if (tBtn) tBtn.classList.toggle('active', s === screen);
+        const bTab = document.getElementById('bTab-' + s);
+        if (bTab) bTab.classList.toggle('active', s === screen);
+      });
+      // Monopoly mode hides bottom nav during execution!
+      document.getElementById('mobBottomNav').style.display = (screen === 'execution') ? 'none' : 'grid';
+      const titles = {
+        login: 'Вход',
+        generator: 'AI Fitness',
+        catalog: 'Каталог',
+        execution: `Слот ${slotIndex} / 3`,
+        history: 'История тренировок'
+      };
+      document.getElementById('mobTopTitle').textContent = titles[screen];
+    }
+
+    function renderMobCatalog() {
+      const q = document.getElementById('mobSearchInput').value.trim().toLowerCase();
+      const list = MOB_EXERCISES.filter(e => !q || e.title.toLowerCase().includes(q) || e.sub.toLowerCase().includes(q));
+      const countInPlan = MOB_EXERCISES.filter(e => e.inPlan).length;
+      document.getElementById('mobTopRight').textContent = `План (${countInPlan})`;
+
+      document.getElementById('mobCardsList').innerHTML = list.map(ex => `
+        <div class="m-card" onclick="selectDetail(${ex.id})">
+          <div class="m-card-title">${ex.title}</div>
+          <div class="m-card-sub">${ex.sub}</div>
+          <div class="m-card-footer">
+            <div style="display:flex; gap:6px;">
+              <span class="m-badge m-badge-blue">${ex.badge}</span>
+              <span class="m-badge m-badge-green">Безопасно ✓</span>
+            </div>
+            <button class="m-btn ${ex.inPlan ? 'm-btn-success' : 'm-btn-primary'}" onclick="event.stopPropagation(); toggleMobPlan(${ex.id})">
+              ${ex.inPlan ? '✓ В плане' : 'В план'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectDetail(id) {
+      const ex = MOB_EXERCISES.find(e => e.id === id);
+      if (!ex) return;
+      document.getElementById('detailTitle').textContent = ex.title;
+      document.getElementById('detailSub').textContent = ex.sub + ' — упражнение проверено фильтром безопасности.';
+    }
+
+    function toggleMobPlan(id) {
+      const ex = MOB_EXERCISES.find(e => e.id === id);
+      if (ex) ex.inPlan = !ex.inPlan;
+      renderMobCatalog();
+    }
+
+    function toggleSheet(open) {
+      document.getElementById('sheetBackdrop').classList.toggle('open', open);
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        return;
+      }
+      timerInterval = setInterval(() => {
+        timerSec = timerSec > 0 ? timerSec - 1 : 45;
+        document.getElementById('timerDisplay').textContent = '00:' + String(timerSec).padStart(2, '0');
+      }, 1000);
+    }
+
+    function cycleRating() {
+      currentRating = currentRating >= 10 ? 6 : currentRating + 1;
+      document.getElementById('execRateBtn').textContent = `Оценка: ★ ${currentRating} / 10`;
+    }
+
+    function swapExecExercise() {
+      document.getElementById('execExTitle').textContent = 'Горизонтальная тяга ленты (Аналог)';
+    }
+
+    function completeSlot() {
+      if (slotIndex < 3) {
+        slotIndex++;
+        document.getElementById('mobTopTitle').textContent = `Слот ${slotIndex} / 3`;
+        document.getElementById('execProgressBar').style.width = (slotIndex * 33.3) + '%';
+        document.getElementById('execExTitle').textContent = MOB_EXERCISES[slotIndex - 1].title;
+      } else {
+        slotIndex = 1;
+        switchMobScreen('history');
+      }
+    }
+
+    renderMobCatalog();
+  </script>
+</body>
+</html>

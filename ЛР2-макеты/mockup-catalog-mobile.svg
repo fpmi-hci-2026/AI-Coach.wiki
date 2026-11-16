@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="780" viewBox="0 0 520 780" font-family="Inter, Arial, sans-serif">
+  <rect width="520" height="780" fill="#F9FAFB"/>
+  <text x="72" y="30" font-size="14" font-weight="700" fill="#6B7280">Дизайн-макет: Каталог и поиск упражнений (мобильный, 375 × 670)</text>
+
+  <g transform="translate(72,44)">
+    <rect x="0" y="0" width="375" height="670" rx="28" fill="#F9FAFB" stroke="#111827" stroke-width="2"/>
+
+    <!-- TOP BAR -->
+    <rect x="0" y="0" width="375" height="56" rx="28" fill="#FFFFFF"/>
+    <rect x="0" y="28" width="375" height="28" fill="#FFFFFF"/>
+    <text x="20" y="36" font-size="14" fill="#6B7280">← Назад</text>
+    <text x="187" y="36" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Каталог</text>
+    <text x="355" y="36" font-size="14" fill="#6B7280" text-anchor="end">Профиль</text>
+    <line x1="0" y1="56" x2="375" y2="56" stroke="#E5E7EB"/>
+
+    <!-- SEARCH -->
+    <rect x="16" y="72" width="343" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <circle cx="42" cy="94" r="8" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+    <line x1="48" y1="100" x2="54" y2="106" stroke="#9CA3AF" stroke-width="2"/>
+    <text x="64" y="99" font-size="14" fill="#9CA3AF">Найти упражнение…</text>
+    <rect x="290" y="80" width="60" height="28" rx="8" fill="#EFF6FF"/>
+    <text x="320" y="99" font-size="12" fill="#1D4ED8" text-anchor="middle">Фильтр</text>
+
+    <!-- ACTIVE FILTER CHIPS -->
+    <rect x="16" y="126" width="86" height="28" rx="14" fill="#DBEAFE"/>
+    <text x="42" y="145" font-size="12" fill="#1D4ED8">Спина ✕</text>
+    <rect x="110" y="126" width="98" height="28" rx="14" fill="#DBEAFE"/>
+    <text x="136" y="145" font-size="12" fill="#1D4ED8">Гантели ✕</text>
+    <text x="220" y="145" font-size="12" fill="#2563EB">Сбросить всё</text>
+
+    <!-- COUNT -->
+    <text x="16" y="182" font-size="13" fill="#6B7280">Найдено 47 упражнений · сортировка: релевантность ▾</text>
+
+    <!-- RESULT CARD 1 -->
+    <rect x="16" y="196" width="343" height="118" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="34" y="226" font-size="16" font-weight="700" fill="#111827">Тяга гантели в наклоне</text>
+    <text x="34" y="248" font-size="12" fill="#6B7280">Спина · Гантели · Опытный</text>
+    <rect x="34" y="258" width="76" height="24" rx="12" fill="#DBEAFE"/>
+    <text x="72" y="274" font-size="11" fill="#1D4ED8" text-anchor="middle">Базовое</text>
+    <rect x="118" y="258" width="118" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="177" y="274" font-size="11" fill="#15803D" text-anchor="middle">Безопасно ✓</text>
+    <rect x="252" y="256" width="90" height="30" rx="8" fill="#2563EB"/>
+    <text x="297" y="276" font-size="12" fill="#FFFFFF" text-anchor="middle">В план</text>
+
+    <!-- RESULT CARD 2 -->
+    <rect x="16" y="324" width="343" height="118" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="34" y="354" font-size="16" font-weight="700" fill="#111827">Разгибание спины из упора</text>
+    <text x="34" y="376" font-size="12" fill="#6B7280">Спина · Вес тела · Новичок</text>
+    <rect x="34" y="386" width="76" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="72" y="402" font-size="11" fill="#15803D" text-anchor="middle">Щадящее</text>
+    <rect x="118" y="386" width="118" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="177" y="402" font-size="11" fill="#15803D" text-anchor="middle">Безопасно ✓</text>
+    <rect x="252" y="384" width="90" height="30" rx="8" fill="#2563EB"/>
+    <text x="297" y="404" font-size="12" fill="#FFFFFF" text-anchor="middle">В план</text>
+
+    <!-- RESULT CARD 3 -->
+    <rect x="16" y="452" width="343" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="34" y="482" font-size="16" font-weight="700" fill="#111827">Планка на предплечьях</text>
+    <text x="34" y="504" font-size="12" fill="#6B7280">Пресс · Вес тела · Новичок</text>
+    <rect x="34" y="514" width="76" height="24" rx="12" fill="#DBEAFE"/>
+    <text x="72" y="530" font-size="11" fill="#1D4ED8" text-anchor="middle">Базовое</text>
+    <rect x="252" y="484" width="90" height="30" rx="8" fill="#2563EB"/>
+    <text x="297" y="504" font-size="12" fill="#FFFFFF" text-anchor="middle">В план</text>
+
+    <text x="187" y="582" font-size="13" fill="#2563EB" text-anchor="middle">Показать ещё</text>
+
+    <!-- BOTTOM NAV -->
+    <rect x="0" y="600" width="375" height="70" fill="#FFFFFF"/>
+    <line x1="0" y1="600" x2="375" y2="600" stroke="#E5E7EB"/>
+    <text x="50" y="640" font-size="11" fill="#9CA3AF" text-anchor="middle">Генератор</text>
+    <rect x="92" y="614" width="72" height="42" rx="10" fill="#DBEAFE"/>
+    <text x="128" y="640" font-size="11" fill="#1D4ED8" text-anchor="middle">Каталог</text>
+    <text x="228" y="640" font-size="11" fill="#9CA3AF" text-anchor="middle">История</text>
+    <text x="316" y="640" font-size="11" fill="#9CA3AF" text-anchor="middle">Ещё</text>
+  </g>
+
+  <text x="72" y="744" font-size="12" fill="#6B7280">Карточка содержит метки, тип и индикатор безопасности.</text>
+  <text x="72" y="764" font-size="12" fill="#6B7280">Фильтры — в bottom sheet; счётчик и чипы — над списком.</text>
+</svg>
