@@ -134,8 +134,11 @@
       font-size: 12px;
       padding: 6px 16px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
+      gap: 4px 12px;
     }
+    .viewport-meta span { min-width: 0; }
 
     /* Grid Overlay */
     .grid-overlay {
@@ -164,6 +167,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: relative;
     }
     .brand {
       display: flex;
@@ -179,6 +183,7 @@
       height: 18px;
       border-radius: 50%;
       background: var(--primary);
+      flex-shrink: 0;
     }
     .nav-links {
       display: flex;
@@ -233,6 +238,42 @@
       justify-content: center;
       font-weight: 700;
       font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Mobile header: burger button + dropdown navigation */
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1;
+      padding: 6px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+      z-index: 70;
+    }
+    .mobile-menu .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
     }
 
     /* Main Content Container */
@@ -364,6 +405,13 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
     .video-thumb {
       background: var(--primary-soft);
       border: 1px dashed var(--primary);
@@ -486,6 +534,128 @@
     .viewport-wrapper[data-bp="360"] .app-container {
       padding: 16px 14px 32px;
     }
+
+    /* ---- Responsive header: 834 px (nav stays, but compact) ---- */
+    .viewport-wrapper[data-bp="834"] .app-header {
+      padding: 0 18px;
+      gap: 10px;
+    }
+    .viewport-wrapper[data-bp="834"] .brand { font-size: 15px; }
+    .viewport-wrapper[data-bp="834"] .nav-links {
+      gap: 4px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .viewport-wrapper[data-bp="834"] .nav-btn {
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+    .viewport-wrapper[data-bp="834"] .header-right { gap: 8px; }
+    .viewport-wrapper[data-bp="834"] .plan-pill {
+      padding: 4px 8px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .viewport-wrapper[data-bp="834"] .user-badge {
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    /* ---- Responsive header: 640 / 430 / 360 px (burger menu) ---- */
+    .viewport-wrapper[data-bp="640"] .app-header,
+    .viewport-wrapper[data-bp="430"] .app-header,
+    .viewport-wrapper[data-bp="360"] .app-header {
+      padding: 0 12px;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+    .viewport-wrapper[data-bp="640"] .nav-links,
+    .viewport-wrapper[data-bp="430"] .nav-links,
+    .viewport-wrapper[data-bp="360"] .nav-links { display: none; }
+
+    .viewport-wrapper[data-bp="640"] .mobile-menu-btn,
+    .viewport-wrapper[data-bp="430"] .mobile-menu-btn,
+    .viewport-wrapper[data-bp="360"] .mobile-menu-btn { display: inline-flex; }
+
+    .viewport-wrapper[data-bp="640"] .mobile-menu.open,
+    .viewport-wrapper[data-bp="430"] .mobile-menu.open,
+    .viewport-wrapper[data-bp="360"] .mobile-menu.open { display: flex; }
+
+    .viewport-wrapper[data-bp="640"] .brand,
+    .viewport-wrapper[data-bp="430"] .brand,
+    .viewport-wrapper[data-bp="360"] .brand {
+      white-space: nowrap;
+      min-width: 0;
+      font-size: 16px;
+      gap: 8px;
+    }
+    .viewport-wrapper[data-bp="640"] .brand-name,
+    .viewport-wrapper[data-bp="430"] .brand-name,
+    .viewport-wrapper[data-bp="360"] .brand-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .viewport-wrapper[data-bp="640"] .header-right,
+    .viewport-wrapper[data-bp="430"] .header-right,
+    .viewport-wrapper[data-bp="360"] .header-right {
+      margin-left: auto;
+      gap: 8px;
+      min-width: 0;
+    }
+    .viewport-wrapper[data-bp="640"] .plan-pill,
+    .viewport-wrapper[data-bp="430"] .plan-pill,
+    .viewport-wrapper[data-bp="360"] .plan-pill {
+      padding: 5px 9px;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .viewport-wrapper[data-bp="640"] .user-badge,
+    .viewport-wrapper[data-bp="430"] .user-badge,
+    .viewport-wrapper[data-bp="360"] .user-badge {
+      gap: 6px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Compact header: 430 / 360 px — avatar only */
+    .viewport-wrapper[data-bp="430"] #userNameText,
+    .viewport-wrapper[data-bp="430"] .user-badge .btn,
+    .viewport-wrapper[data-bp="360"] #userNameText,
+    .viewport-wrapper[data-bp="360"] .user-badge .btn { display: none; }
+
+    .viewport-wrapper[data-bp="430"] .avatar,
+    .viewport-wrapper[data-bp="360"] .avatar {
+      width: 26px;
+      height: 26px;
+    }
+    .viewport-wrapper[data-bp="430"] .plan-pill,
+    .viewport-wrapper[data-bp="360"] .plan-pill {
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    .viewport-wrapper[data-bp="360"] .plan-pill {
+      padding: 4px 7px;
+      font-size: 10px;
+    }
+    /* 360 px: brand collapses to the dot only */
+    .viewport-wrapper[data-bp="360"] .brand { gap: 0; }
+    .viewport-wrapper[data-bp="360"] .brand-name { display: none; }
+
+    .viewport-wrapper[data-bp="430"] .viewport-meta,
+    .viewport-wrapper[data-bp="360"] .viewport-meta {
+      font-size: 11px;
+      padding: 6px 12px;
+    }
+
+    /* 360 px: card action row stacks, action button goes full width */
+    .viewport-wrapper[data-bp="360"] .card-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .viewport-wrapper[data-bp="360"] .card-actions .btn { width: 100%; }
   </style>
 </head>
 <body data-theme="v1">
@@ -537,15 +707,22 @@
 
     <!-- APPLICATION HEADER -->
     <header class="app-header">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Открыть навигационное меню" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu(event)">☰</button>
       <div class="brand" onclick="showScreen('catalog')">
         <span class="brand-dot"></span>
-        <span>AI Fitness</span>
+        <span class="brand-name">AI Fitness</span>
       </div>
       <nav class="nav-links">
         <button class="nav-btn" id="nav-generator" onclick="showScreen('generator')">Генератор</button>
         <button class="nav-btn active" id="nav-catalog" onclick="showScreen('catalog')">Каталог</button>
         <button class="nav-btn" id="nav-history" onclick="showScreen('history')">История</button>
         <button class="nav-btn" id="nav-admin" onclick="showScreen('admin')">Администрирование</button>
+      </nav>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация">
+        <button class="nav-btn" data-screen="generator" onclick="showScreen('generator')">Генератор</button>
+        <button class="nav-btn" data-screen="catalog" onclick="showScreen('catalog')">Каталог</button>
+        <button class="nav-btn" data-screen="history" onclick="showScreen('history')">История</button>
+        <button class="nav-btn" data-screen="admin" onclick="showScreen('admin')">Администрирование</button>
       </nav>
       <div class="header-right">
         <span class="plan-pill" onclick="showScreen('generator')" id="planCounterPill">В плане: 3 упр. →</span>
@@ -989,15 +1166,18 @@
 
     function buildGridOverlay(bp) {
       const overlay = document.getElementById('gridOverlay');
-      let cols = 12, gap = 24, margin = 36;
+      let cols = 12, gap = 24, margin = 72;
       if (bp === '1140') { cols = 12; gap = 12; margin = 24; }
-      else if (bp === '834') { cols = 8; gap = 16; margin = 24; }
-      else if (bp === '640') { cols = 6; gap = 16; margin = 20; }
-      else if (bp === '430') { cols = 4; gap = 12; margin = 16; }
-      else if (bp === '360') { cols = 4; gap = 10; margin = 12; }
+      else if (bp === '834') { cols = 8; gap = 16; margin = 32; }
+      else if (bp === '640') { cols = 6; gap = 16; margin = 24; }
+      else if (bp === '430') { cols = 4; gap = 16; margin = 16; }
+      else if (bp === '360') { cols = 4; gap = 12; margin = 12; }
       overlay.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
       overlay.style.gap = gap + 'px';
       overlay.style.padding = `0 ${margin}px`;
+      // Keep the overlay aligned with the bottom edge of the (possibly wrapped) viewport meta row.
+      const meta = document.querySelector('.viewport-meta');
+      overlay.style.top = Math.max(30, meta ? meta.offsetHeight : 30) + 'px';
       overlay.innerHTML = Array.from({ length: cols }, () => '<div class="grid-col"></div>').join('');
     }
 
@@ -1009,6 +1189,7 @@
     }
 
     function showScreen(name) {
+      closeMobileMenu();
       ['auth', 'catalog', 'generator', 'history', 'admin'].forEach(s => {
         document.getElementById('screen-' + s).style.display = (s === name) ? 'block' : 'none';
         const navBtn = document.getElementById('nav-' + s);
@@ -1016,9 +1197,28 @@
         const tabBtn = document.getElementById('tabBtn-' + s);
         if (tabBtn) tabBtn.classList.toggle('active', s === name);
       });
+      document.querySelectorAll('#mobileMenu .nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-screen') === name);
+      });
       if (name === 'catalog') renderCatalog();
       if (name === 'generator') renderPlan();
       if (name === 'history') renderHistory();
+    }
+
+    function toggleMobileMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!menu) return;
+      const isOpen = menu.classList.toggle('open');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (menu) menu.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     }
 
     function toggleMuscleFilter(muscle, el) {
@@ -1126,7 +1326,7 @@
             </div>
             <p style="font-size:12px; color:var(--text-muted); margin-top:10px; line-height:1.45;">${ex.desc}</p>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
+          <div class="card-actions">
             <span class="context-link" onclick="openXaiModal(${ex.id})">🔗 Почему рекомендовано?</span>
             <button class="btn ${ex.inPlan ? 'btn-success' : 'btn-primary'}" onclick="togglePlanItem(${ex.id})">
               ${ex.inPlan ? '✓ В плане' : '+ В план'}
@@ -1243,6 +1443,17 @@
       `;
       tbody.appendChild(tr);
     }
+
+    // Close the mobile dropdown on outside click / Escape
+    document.addEventListener('click', function (event) {
+      const menu = document.getElementById('mobileMenu');
+      if (!menu || !menu.classList.contains('open')) return;
+      if (menu.contains(event.target)) return;
+      closeMobileMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMobileMenu();
+    });
 
     // Initialize
     buildGridOverlay('1440');

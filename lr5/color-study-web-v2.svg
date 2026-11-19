@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" font-family="Inter, Arial, sans-serif">
   <rect width="1200" height="1060" fill="#FFFFFF"/>
-  <text x="40" y="32" font-size="18" font-weight="700" fill="#111827">Рисунок 2. Исследование визуального языка (Веб — Каталог упражнений). Вариант 2: «Неоновый спорт» (Тёмно-лаймовая)</text>
+  <text x="40" y="28" font-size="18" font-weight="700" fill="#111827">Рисунок 2. Исследование визуального языка (Веб — Каталог упражнений)<tspan x="40" dy="21">Вариант 2: «Неоновый спорт» (Тёмно-лаймовая)</tspan></text>
 
   <!-- ================= TOP SECTION: COLOR SCHEME SAMPLES ================= -->
   <g transform="translate(60, 52)">
     <!-- Панели -->
     <text x="90" y="18" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Панели</text>
     <text x="42" y="52" font-size="13" fill="#4B5563" text-anchor="end">фон</text>
-    <rect x="54" y="30" width="96" height="36" fill="#0F172A" stroke="#334155"/>
+    <rect x="54" y="30" width="96" height="36" fill="#0F172A" stroke="#334155" stroke-dasharray="3 2"/>
     <text x="102" y="53" font-size="11" fill="#E2E8F0" text-anchor="middle">#0F172A</text>
 
     <text x="42" y="98" font-size="13" fill="#4B5563" text-anchor="end">граница</text>
@@ -18,7 +18,7 @@
     <text x="310" y="18" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Заголовок панели</text>
     <text x="250" y="52" font-size="13" fill="#4B5563" text-anchor="end">фон</text>
     <rect x="262" y="30" width="110" height="36" fill="#84CC16"/>
-    <text x="317" y="53" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">#84CC16</text>
+    <text x="317" y="53" font-size="11" fill="#0F172A" text-anchor="middle">#84CC16</text>
 
     <text x="250" y="98" font-size="13" fill="#4B5563" text-anchor="end">граница</text>
     <rect x="262" y="76" width="110" height="36" fill="#365314" stroke="#84CC16" stroke-width="2"/>
@@ -58,7 +58,7 @@
 
     <text x="250" y="206" font-size="12" fill="#4B5563" text-anchor="end">активный чип</text>
     <rect x="262" y="190" width="110" height="30" rx="6" fill="#84CC16"/>
-    <text x="317" y="210" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Спина ✓</text>
+    <text x="317" y="210" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Спина ✓</text>
 
     <text x="250" y="246" font-size="12" fill="#4B5563" text-anchor="end">безопасность</text>
     <rect x="262" y="230" width="150" height="30" rx="6" fill="#14532D" stroke="#22C55E"/>
@@ -66,18 +66,18 @@
 
     <text x="250" y="284" font-size="12" fill="#4B5563" text-anchor="end">пункт меню</text>
     <rect x="262" y="268" width="150" height="36" fill="#1E293B" stroke="#84CC16"/>
-    <text x="274" y="284" font-size="12" font-weight="700" fill="#A3E635">Каталог (активный)</text>
-    <text x="274" y="298" font-size="11" fill="#94A3B8">Генератор (обычный)</text>
+    <text x="274" y="284" font-size="12" font-weight="600" fill="#A3E635">Каталог (активный)</text>
+    <text x="274" y="298" font-size="11" fill="#94A3B8">Генератор (hover)</text>
 
     <!-- Изображения и Кнопки -->
     <text x="890" y="18" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Изображения и Кнопки</text>
     <text x="820" y="58" font-size="12" fill="#4B5563" text-anchor="end">превью</text>
-    <rect x="832" y="30" width="120" height="68" rx="8" fill="#0F172A" stroke="#84CC16" stroke-width="2"/>
+    <rect x="832" y="30" width="120" height="68" rx="8" fill="#0F172A" stroke="#84CC16" stroke-width="2" stroke-dasharray="4 2"/>
     <text x="892" y="68" font-size="11" fill="#A3E635" text-anchor="middle">Видео / Схема</text>
 
     <text x="820" y="128" font-size="12" fill="#4B5563" text-anchor="end">кнопка CTA</text>
     <rect x="832" y="110" width="140" height="36" rx="8" fill="#84CC16"/>
-    <text x="902" y="133" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">+ В план (#84CC16)</text>
+    <text x="902" y="133" font-size="13" font-weight="600" fill="#0F172A" text-anchor="middle">+ В план (#84CC16)</text>
 
     <text x="820" y="176" font-size="12" fill="#4B5563" text-anchor="end">ограничение</text>
     <rect x="832" y="158" width="180" height="36" rx="8" fill="#422006" stroke="#EAB308"/>
@@ -132,9 +132,9 @@
 
     <text x="44" y="208" font-size="13" font-weight="600" fill="#F8FAFC">💪 Целевая группа мышц</text>
     <rect x="44" y="218" width="96" height="26" rx="13" fill="#84CC16"/>
-    <text x="92" y="235" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Спина ✓</text>
+    <text x="92" y="235" font-size="12" fill="#0F172A" text-anchor="middle">Спина ✓</text>
     <rect x="148" y="218" width="96" height="26" rx="13" fill="#84CC16"/>
-    <text x="196" y="235" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Пресс ✓</text>
+    <text x="196" y="235" font-size="12" fill="#0F172A" text-anchor="middle">Пресс ✓</text>
     <rect x="44" y="250" width="96" height="26" rx="13" fill="#0F172A" stroke="#334155"/>
     <text x="92" y="267" font-size="12" fill="#CBD5E1" text-anchor="middle">Ноги</text>
     <rect x="148" y="250" width="96" height="26" rx="13" fill="#0F172A" stroke="#334155"/>
@@ -142,9 +142,9 @@
 
     <text x="44" y="304" font-size="13" font-weight="600" fill="#F8FAFC">🏋 Оборудование</text>
     <rect x="44" y="314" width="104" height="26" rx="13" fill="#22C55E"/>
-    <text x="96" y="331" font-size="12" font-weight="700" fill="#052E16" text-anchor="middle">Гантели ✓</text>
+    <text x="96" y="331" font-size="12" fill="#052E16" text-anchor="middle">Гантели ✓</text>
     <rect x="154" y="314" width="108" height="26" rx="13" fill="#22C55E"/>
-    <text x="208" y="331" font-size="12" font-weight="700" fill="#052E16" text-anchor="middle">Вес тела ✓</text>
+    <text x="208" y="331" font-size="12" fill="#052E16" text-anchor="middle">Вес тела ✓</text>
     <rect x="44" y="346" width="104" height="26" rx="13" fill="#0F172A" stroke="#334155"/>
     <text x="96" y="363" font-size="12" fill="#CBD5E1" text-anchor="middle">Резин. ленты</text>
     <rect x="154" y="346" width="108" height="26" rx="13" fill="#0F172A" stroke="#334155"/>
@@ -159,7 +159,7 @@
     <text x="56" y="496" font-size="11" fill="#BBF7D0">Скрыто 18 осевых упражнений</text>
 
     <rect x="44" y="530" width="218" height="38" rx="8" fill="#84CC16"/>
-    <text x="153" y="554" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Перейти к плану (3)</text>
+    <text x="153" y="554" font-size="13" font-weight="600" fill="#0F172A" text-anchor="middle">Перейти к плану (3)</text>
 
     <!-- RIGHT CONTENT: ACTIVE CHIPS & EXERCISE CARDS -->
     <rect x="298" y="144" width="794" height="36" rx="8" fill="#1E293B" stroke="#334155"/>
@@ -184,7 +184,7 @@
     <text x="314" y="324" font-size="12" fill="#CBD5E1">о скамью без осевой нагрузки на позвоночник.</text>
     <text x="314" y="362" font-size="12" fill="#A3E635">🔗 Почему рекомендовано?</text>
     <rect x="564" y="342" width="106" height="32" rx="8" fill="#84CC16"/>
-    <text x="617" y="362" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">+ В план</text>
+    <text x="617" y="362" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">+ В план</text>
 
     <!-- CARD 2 -->
     <rect x="704" y="194" width="388" height="196" rx="10" fill="#1E293B" stroke="#334155"/>
@@ -200,7 +200,7 @@
     <text x="720" y="324" font-size="12" fill="#CBD5E1">положении стоя на четвереньках (Bird-Dog).</text>
     <text x="720" y="362" font-size="12" fill="#A3E635">🔗 Почему рекомендовано?</text>
     <rect x="970" y="342" width="106" height="32" rx="8" fill="#22C55E"/>
-    <text x="1023" y="362" font-size="12" font-weight="700" fill="#052E16" text-anchor="middle">✓ В плане</text>
+    <text x="1023" y="362" font-size="12" font-weight="600" fill="#052E16" text-anchor="middle">✓ В плане</text>
 
     <!-- CARD 3 -->
     <rect x="298" y="404" width="388" height="196" rx="10" fill="#1E293B" stroke="#334155"/>
@@ -216,7 +216,7 @@
     <text x="314" y="534" font-size="12" fill="#CBD5E1">глубоких мышц кора без сгибания позвоночника.</text>
     <text x="314" y="572" font-size="12" fill="#A3E635">🔗 Почему рекомендовано?</text>
     <rect x="564" y="552" width="106" height="32" rx="8" fill="#84CC16"/>
-    <text x="617" y="572" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">+ В план</text>
+    <text x="617" y="572" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">+ В план</text>
 
     <!-- CARD 4 -->
     <rect x="704" y="404" width="388" height="196" rx="10" fill="#1E293B" stroke="#334155"/>
@@ -232,6 +232,6 @@
     <text x="720" y="534" font-size="12" fill="#CBD5E1">осанки и укрепления ромбовидных мышц.</text>
     <text x="720" y="572" font-size="12" fill="#A3E635">🔗 Почему рекомендовано?</text>
     <rect x="970" y="552" width="106" height="32" rx="8" fill="#84CC16"/>
-    <text x="1023" y="572" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">+ В план</text>
+    <text x="1023" y="572" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">+ В план</text>
   </g>
 </svg>

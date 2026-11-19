@@ -58,7 +58,7 @@
     <!-- Layout breakdown on 12 columns -->
     <g transform="translate(52, 80)">
       <rect x="0" y="0" width="234" height="44" rx="6" fill="#DBEAFE" stroke="#2563EB"/>
-      <text x="117" y="27" font-size="13" font-weight="700" fill="#1E3A8A" text-anchor="middle">Боковая панель фильтров (3 кол. = 306 px)</text>
+      <text x="117" y="27" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">Боковая панель (3 кол. = 306 px)</text>
 
       <rect x="246" y="0" width="234" height="44" rx="6" fill="#DCFCE7" stroke="#16A34A"/>
       <text x="363" y="27" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">Карточка 1 (3 кол. = 306 px)</text>

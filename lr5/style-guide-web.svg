@@ -82,14 +82,13 @@
 
     <!-- Right: Body Text & Lists -->
     <text x="540" y="52" font-size="12" font-weight="600" fill="#9CA3AF">ОСНОВНОЙ ТЕКСТ И СПИСКИ (BODY TEXT)</text>
-    <text x="540" y="78" font-size="16" fill="#111827">Body Regular (16px / 24px): Система подбирает безопасные упражнения</text>
-    <text x="540" y="102" font-size="16" fill="#111827">методом k ближайших соседей с учётом ваших ограничений.</text>
-    <text x="540" y="128" font-size="14" fill="#374151"><tspan font-weight="700">Жирный акцент</tspan> · <tspan font-style="italic">Курсив</tspan> · <tspan fill="#2563EB" text-decoration="underline">Контекстная гиперссылка (#2563EB)</tspan></text>
+    <text x="540" y="78" font-size="16" fill="#111827">Body Regular (16px / 24px): Система подбирает<tspan x="540" dy="1.5em">безопасные упражнения методом k ближайших соседей</tspan><tspan x="540" dy="1.5em">с учётом ваших ограничений.</tspan></text>
+    <text x="540" y="150" font-size="14" fill="#374151"><tspan font-weight="700">Жирный акцент</tspan> · <tspan font-style="italic">Курсив</tspan> · <tspan fill="#2563EB" text-decoration="underline">Контекстная гиперссылка (#2563EB)</tspan></text>
 
-    <text x="556" y="158" font-size="14" fill="#4B5563">• Маркированный пункт: контроль флага Spine_Load</text>
-    <text x="556" y="178" font-size="14" fill="#4B5563">• Маркированный пункт: контроль флага Knee_Load</text>
-    <text x="556" y="204" font-size="14" fill="#4B5563">1. Нумерованный шаг: Разминка (5–7 минут)</text>
-    <text x="556" y="224" font-size="14" fill="#4B5563">2. Нумерованный шаг: Основная часть (35 минут)</text>
+    <text x="556" y="178" font-size="14" fill="#4B5563">• Маркированный пункт: контроль флага Spine_Load</text>
+    <text x="556" y="198" font-size="14" fill="#4B5563">• Маркированный пункт: контроль флага Knee_Load</text>
+    <text x="556" y="224" font-size="14" fill="#4B5563">1. Нумерованный шаг: Разминка (5–7 минут)</text>
+    <text x="556" y="244" font-size="14" fill="#4B5563">2. Нумерованный шаг: Основная часть (35 минут)</text>
   </g>
 
   <line x1="80" y1="608" x2="1020" y2="608" stroke="#F3F4F6" stroke-width="2"/>

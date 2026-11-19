@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" font-family="Inter, Arial, sans-serif">
   <rect width="1200" height="1060" fill="#FFFFFF"/>
-  <text x="40" y="32" font-size="18" font-weight="700" fill="#111827">Рисунок 1. Исследование визуального языка (Веб — Каталог упражнений). Вариант 1: «Доверие и безопасность» (Сине-изумрудная)</text>
+  <text x="40" y="28" font-size="18" font-weight="700" fill="#111827">Рисунок 1. Исследование визуального языка (Веб — Каталог упражнений)<tspan x="40" dy="21">Вариант 1: «Доверие и безопасность» (Сине-изумрудная)</tspan></text>
 
   <!-- ================= TOP SECTION: COLOR SCHEME SAMPLES (LIKE FIG 1-3 IN MANUAL) ================= -->
   <g transform="translate(60, 52)">

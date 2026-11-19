@@ -40,6 +40,7 @@
       flex-direction: column;
       align-items: center;
       padding-bottom: 40px;
+      overflow-x: hidden;
     }
 
     /* Lab Toolbar */
@@ -89,19 +90,31 @@
       font-size: 13px;
       margin-bottom: 10px;
       text-align: center;
+      padding: 0 16px;
+      max-width: 760px;
+    }
+    /* Wrapper reserves the SCALED footprint so the page never jumps */
+    .device-wrap {
+      position: relative;
+      flex: none;
+      width: 375px;
+      height: 667px;
     }
     .device-frame {
       width: 375px;
-      height: 670px;
+      height: 667px;
       background: var(--bg);
       border-radius: 34px;
       border: 8px solid #0F172A;
       box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 2px #475569;
-      position: relative;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) scale(1);
+      transform-origin: top center;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: width 0.25s ease, height 0.25s ease;
     }
 
     /* Top bar inside device */
@@ -198,6 +211,13 @@
       font-size: calc(12px * var(--scale));
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+    .m-chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
     }
 
     .m-card {
@@ -272,6 +292,116 @@
       font-weight: 700;
     }
 
+    /* iPad mini — left Navigation Rail (per SVG artboard) */
+    .mob-rail { display: none; }
+    .device-frame[data-device="ipad-mini"] {
+      padding-left: 64px;
+    }
+    .device-frame[data-device="ipad-mini"] .mob-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 64px;
+      padding: 12px 6px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 20;
+    }
+    .mob-rail-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .mob-rail-item {
+      width: 100%;
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 9px;
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .mob-rail-item .mob-rail-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+    .mob-rail-item.active {
+      background: var(--primary-chip);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* iPhone 15 Pro — Dynamic Island */
+    .mob-island { display: none; }
+    .device-frame[data-device="iphone-15"] .mob-topbar {
+      padding-top: 42px;
+    }
+    .device-frame[data-device="iphone-15"] .mob-island {
+      display: block;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 28px;
+      border-radius: 999px;
+      background: #000000;
+      z-index: 25;
+    }
+
+    /* Galaxy S24 — floating action pill above the bottom navigation */
+    .mob-fab { display: none; }
+    .device-frame[data-device="galaxy-s24"] .mob-fab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      right: 16px;
+      bottom: 84px;
+      z-index: 30;
+      min-height: 44px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: calc(13px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+    }
+    .device-frame[data-device="galaxy-s24"][data-screen="execution"] .mob-fab {
+      display: none;
+    }
+    /* keep the last card reachable above the floating pill */
+    .device-frame[data-device="galaxy-s24"] .mob-content {
+      padding-bottom: 76px;
+    }
+
     /* Bottom Sheet */
     .bottom-sheet-backdrop {
       position: absolute;
@@ -330,13 +460,34 @@
       Устройство 1 из 5: iPhone SE (375 × 667 px) · Сетка 8pt (4 колонки, поля 16 px, зоны нажатия ≥ 44×44 px)
     </div>
 
-    <div class="device-frame" id="deviceFrame" data-device="iphone-se">
-      <!-- TOP BAR -->
-      <div class="mob-topbar" id="mobTopbar">
-        <button class="mob-link" onclick="switchMobScreen('generator')">← Назад</button>
-        <span class="mob-topbar-title" id="mobTopTitle">Каталог</span>
-        <button class="mob-link" onclick="switchMobScreen('generator')" id="mobTopRight">План (3)</button>
-      </div>
+    <div class="device-wrap" id="deviceWrap">
+      <div class="device-frame" id="deviceFrame" data-device="iphone-se">
+        <!-- DYNAMIC ISLAND (iPhone 15 Pro only) -->
+        <div class="mob-island" id="mobIsland" aria-hidden="true"></div>
+
+        <!-- NAVIGATION RAIL (iPad mini only) -->
+        <nav class="mob-rail" id="mobRail" aria-label="Основная навигация">
+          <div class="mob-rail-logo">AI</div>
+          <button class="mob-rail-item" data-rail="generator" onclick="switchMobScreen('generator')">
+            <span class="mob-rail-icon">✦</span><span>Генератор</span>
+          </button>
+          <button class="mob-rail-item active" data-rail="catalog" onclick="switchMobScreen('catalog')">
+            <span class="mob-rail-icon">▤</span><span>Каталог</span>
+          </button>
+          <button class="mob-rail-item" data-rail="history" onclick="switchMobScreen('history')">
+            <span class="mob-rail-icon">◷</span><span>История</span>
+          </button>
+          <button class="mob-rail-item" data-rail="login" onclick="switchMobScreen('login')">
+            <span class="mob-rail-icon">◉</span><span>Профиль</span>
+          </button>
+        </nav>
+
+        <!-- TOP BAR -->
+        <div class="mob-topbar" id="mobTopbar">
+          <button class="mob-link" onclick="switchMobScreen('generator')">← Назад</button>
+          <span class="mob-topbar-title" id="mobTopTitle">Каталог</span>
+          <button class="mob-link" onclick="switchMobScreen('generator')" id="mobTopRight">План (3)</button>
+        </div>
 
       <!-- SCREEN M1: LOGIN -->
       <div class="mob-content" id="mob-login" style="display:none;">
@@ -401,7 +552,7 @@
             </div>
 
             <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;" id="mobCountLabel">
-              Найдено 47 упражнений · сортировка: релевантность ▾
+              Найдено 4 из 4 упражнений · сортировка: релевантность ▾
             </div>
 
             <div class="catalog-cards-list" id="mobCardsList"></div>
@@ -503,6 +654,9 @@
         </div>
       </div>
 
+      <!-- FLOATING ACTION PILL (Galaxy S24 only) -->
+      <button class="mob-fab" id="mobFab" type="button" onclick="switchMobScreen('generator')">К плану (3) →</button>
+
       <!-- BOTTOM NAVIGATION (HIDDEN IN EXECUTION MODE) -->
       <nav class="mob-bottomnav" id="mobBottomNav">
         <button class="mob-tab" id="bTab-generator" onclick="switchMobScreen('generator')">Генератор</button>
@@ -510,7 +664,8 @@
         <button class="mob-tab" id="bTab-history" onclick="switchMobScreen('history')">История</button>
         <button class="mob-tab" id="bTab-login" onclick="switchMobScreen('login')">Профиль</button>
       </nav>
-    </div>
+      </div><!-- /device-frame -->
+    </div><!-- /device-wrap -->
   </div>
 
   <script>
@@ -526,19 +681,47 @@
     let currentRating = 8;
     let slotIndex = 1;
 
-    function setDevice(dev) {
+    /* TRUE logical sizes of the five target devices */
+    const DEVICE_SPECS = {
+      'iphone-se': { w: 375, h: 667, label: 'Устройство 1 из 5: iPhone SE (375 × 667 px) · Сетка: 4 колонки, 8pt' },
+      'iphone-15': { w: 393, h: 852, label: 'Устройство 2 из 5: iPhone 15 Pro (393 × 852 px) · Сетка: 4 колонки, Dynamic Island' },
+      'galaxy-s24': { w: 360, h: 800, label: 'Устройство 3 из 5: Samsung Galaxy S24 (360 × 800 px) · Android Material 3, FAB «К плану»' },
+      'ipad-mini': { w: 768, h: 1024, label: 'Устройство 4 из 5: iPad mini Portrait (768 × 1024 px) · Сетка: 8 колонок, Navigation Rail' },
+      'ipad-pro': { w: 1194, h: 834, label: 'Устройство 5 из 5: iPad Pro 11" Landscape (1194 × 834 px) · 12 колонок (Master-Detail Split View)' }
+    };
+    let currentDevice = 'iphone-se';
+    let currentScreen = 'catalog';
+
+    /* Scale the frame down so the true-size device fits the browser window */
+    function applyFrameScale() {
+      const spec = DEVICE_SPECS[currentDevice] || DEVICE_SPECS['iphone-se'];
+      const wrap = document.getElementById('deviceWrap');
       const frame = document.getElementById('deviceFrame');
-      frame.setAttribute('data-device', dev);
-      const specs = {
-        'iphone-se': { w: 375, h: 667, label: 'Устройство 1 из 5: iPhone SE (375 × 667 px) · Сетка: 4 колонки, 8pt' },
-        'iphone-15': { w: 393, h: 780, label: 'Устройство 2 из 5: iPhone 15 Pro (393 × 852 px) · Сетка: 4 колонки, увеличенный экран' },
-        'galaxy-s24': { w: 360, h: 740, label: 'Устройство 3 из 5: Samsung Galaxy S24 (360 × 800 px) · Android Material 3, 4 колонки' },
-        'ipad-mini': { w: 680, h: 760, label: 'Устройство 4 из 5: iPad mini Portrait (768 × 1024 px) · Сетка: 8 колонок (2 карточки в ряд)' },
-        'ipad-pro': { w: 980, h: 660, label: 'Устройство 5 из 5: iPad Pro 11" Landscape (1194 × 834 px) · 12 колонок (Master-Detail Split View)' }
-      };
-      frame.style.width = specs[dev].w + 'px';
-      frame.style.height = specs[dev].h + 'px';
-      document.getElementById('deviceCaption').textContent = specs[dev].label;
+      const s = Math.max(0.35, Math.min(
+        1,
+        (window.innerWidth - 60) / (spec.w + 16),
+        (window.innerHeight - 220) / (spec.h + 16)
+      ));
+      frame.style.transform = `translateX(-50%) scale(${s})`;
+      // reserve the SCALED footprint so the layout never jumps
+      wrap.style.width = Math.round(spec.w * s) + 'px';
+      wrap.style.height = Math.round(spec.h * s) + 'px';
+    }
+
+    window.addEventListener('resize', applyFrameScale);
+
+    function setDevice(dev) {
+      const key = DEVICE_SPECS[dev] ? dev : 'iphone-se';
+      const spec = DEVICE_SPECS[key];
+      const frame = document.getElementById('deviceFrame');
+      currentDevice = key;
+      frame.setAttribute('data-device', key);
+      frame.style.width = spec.w + 'px';
+      frame.style.height = spec.h + 'px';
+      document.getElementById('deviceCaption').textContent = spec.label;
+      applyFrameScale();
+      // re-apply device-specific navigation rules (rail / bottom nav)
+      switchMobScreen(currentScreen);
     }
 
     function toggleA11y() {
@@ -547,6 +730,7 @@
     }
 
     function switchMobScreen(screen) {
+      currentScreen = screen;
       ['login', 'generator', 'catalog', 'execution', 'history'].forEach(s => {
         document.getElementById('mob-' + s).style.display = (s === screen) ? 'block' : 'none';
         const tBtn = document.getElementById('mBtn-' + s);
@@ -554,8 +738,15 @@
         const bTab = document.getElementById('bTab-' + s);
         if (bTab) bTab.classList.toggle('active', s === screen);
       });
-      // Monopoly mode hides bottom nav during execution!
-      document.getElementById('mobBottomNav').style.display = (screen === 'execution') ? 'none' : 'grid';
+      const frame = document.getElementById('deviceFrame');
+      frame.setAttribute('data-screen', screen);
+      const isRailDevice = frame.getAttribute('data-device') === 'ipad-mini';
+      // Monopoly mode hides bottom nav during execution; iPad mini uses the rail instead
+      document.getElementById('mobBottomNav').style.display = (screen === 'execution' || isRailDevice) ? 'none' : 'grid';
+      // Keep the rail in sync with the current screen
+      document.querySelectorAll('.mob-rail-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-rail') === screen);
+      });
       const titles = {
         login: 'Вход',
         generator: 'AI Fitness',
@@ -571,8 +762,13 @@
       const list = MOB_EXERCISES.filter(e => !q || e.title.toLowerCase().includes(q) || e.sub.toLowerCase().includes(q));
       const countInPlan = MOB_EXERCISES.filter(e => e.inPlan).length;
       document.getElementById('mobTopRight').textContent = `План (${countInPlan})`;
+      const fab = document.getElementById('mobFab');
+      if (fab) fab.textContent = `К плану (${countInPlan}) →`;
 
-      document.getElementById('mobCardsList').innerHTML = list.map(ex => `
+      document.getElementById('mobCountLabel').textContent =
+        `Найдено ${list.length} из ${MOB_EXERCISES.length} упражнений · сортировка: релевантность ▾`;
+
+      document.getElementById('mobCardsList').innerHTML = list.length ? list.map(ex => `
         <div class="m-card" onclick="selectDetail(${ex.id})">
           <div class="m-card-title">${ex.title}</div>
           <div class="m-card-sub">${ex.sub}</div>
@@ -586,7 +782,7 @@
             </button>
           </div>
         </div>
-      `).join('');
+      `).join('') : `<div class="m-card" style="text-align:center; color:var(--text-muted); font-size:13px;">Ничего не найдено — измените запрос.</div>`;
     }
 
     function selectDetail(id) {
@@ -640,6 +836,7 @@
     }
 
     renderMobCatalog();
+    applyFrameScale();
   </script>
 </body>
 </html>

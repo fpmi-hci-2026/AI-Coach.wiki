@@ -136,4 +136,8 @@
       <text x="364" y="206" font-size="12" fill="#B91C1C" text-anchor="middle">подобрать безопасный аналог</text>
     </g>
   </g>
+
+  <!-- Footer note: sections inherited from the web style guide -->
+  <line x1="80" y1="1114" x2="1020" y2="1114" stroke="#F3F4F6" stroke-width="2"/>
+  <text x="80" y="1136" font-size="11" fill="#6B7280">Примечание: разделы 05 Iconography и 06 Form Elements наследуются из веб-руководства (style-guide-web.svg) без изменений.</text>
 </svg>
