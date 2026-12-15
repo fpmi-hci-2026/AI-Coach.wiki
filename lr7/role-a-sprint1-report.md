@@ -27,7 +27,7 @@
    `master` = `707099a` (merge `lr7/mobile-foundation`), CI run
    [`49614787003`](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/49614787003)
    — **success** (тесты + typecheck; Sonar skipped).
-4. **Локальные проверки backend:** 86 pytest passed, покрытие `app` 99,37 %;
+4. **Локальные проверки backend:** 87 pytest passed, покрытие `app` 99,37 %;
    `validate_contract.py` и `openapi-spec-validator` — OK; `alembic check` —
    без расхождений; живой smoke через Uvicorn на временном PostgreSQL 17
    (порт 55432) прошёл сквозной сценарий.
@@ -227,7 +227,7 @@ npm start
 
 | Проверка | Результат |
 | --- | --- |
-| `pytest -q --cov=app --cov-fail-under=60` (временный PostgreSQL 17, порт 55432) | **86 passed**, покрытие `app` **99,37 %** (630 stmt, 4 miss: ветка `IntegrityError` при гонке регистрации и `user is None` в confirm) |
+| `pytest -q --cov=app --cov-fail-under=60` (временный PostgreSQL 17, порт 55432) | **87 passed**, покрытие `app` **99,37 %** (630 stmt, 4 miss: ветка `IntegrityError` при гонке регистрации и `user is None` в confirm) |
 | `python api-tests/validate_contract.py` | `paths=31 operations=44 unique_operation_ids=True refs=63 missing_refs=0`, problems `[]`, **passed** |
 | `python -m openapi_spec_validator openapi/openapi.yaml` | **OK** |
 | `python -m alembic check` | **No new upgrade operations detected** (новых таблиц/миграций не требовалось) |
