@@ -106,3 +106,92 @@
 4. **Docker:** локальный daemon не был запущен, но CI job `docker` (run `49592912332`) подтвердил сборку образа, старт стека, миграции, импорт 2909 упражнений и health-check.
 5. **Sonar:** без секретов `SONAR_TOKEN`/`SONAR_HOST_URL` шаг сканирования пропускается с warning; для реального quality gate секреты нужно добавить в настройки репозитория.
 6. **Следующий шаг A:** Спринт 1 — auth/JWT/me/password-reset, profile update, form-data и каталог упражнений с тестами.
+
+---
+
+# ЛР7 — журнал промптов и итоги Спринта 1 (роль A, backend + mobile)
+
+**Дата:** 2026-12-15
+**Репозитории:** `AI-Coach-backend` (`master` = `15fc208`), `AI-Coach-mobile` (`master` = `707099a`).
+**Область:** Спринт 1 по роли A — аутентификация/JWT/профиль/сброс пароля, справочники и каталог упражнений, API/unit-тесты, mobile-фундамент, документация, проверка CI/деплоя.
+
+## 2.1. Исходный промпт (сокращённо)
+
+Промпт Спринта 1 роли A (`role-a-sprint1-prompt.md`) + отчёт роли B для A:
+реализовать по замороженному контракту `POST /api/users/register`, `login`,
+`GET /api/users/me`, `PUT /api/users/me/profile`, оба `password-reset`,
+`get_current_user`/`require_admin`, in-process rate limiting на `/api/users/*`,
+`GET /api/workouts/form-data`, `GET /api/exercises`, `GET /api/exercises/{id}`,
+тесты API/юнитов с покрытием ≥ 60 %, контрактные проверки, ранний деплой/Render,
+mobile-навигацию/API-клиент/хранение токена/вход-регистрацию/каркас экранов,
+обновить CI/README/журнал. Секреты, токены и реальные пароли в промпт не
+передавались.
+
+## 2.2. Что сгенерировано агентом и как проверено
+
+| Блок | Что сделано | Файлы | Проверка |
+| ---- | ----------- | ----- | -------- |
+| JWT и пароли | `create_access_token` (HS256, `sub=email`, exp из настроек), `decode_access_token`, `hash_user_password`/`verify_password` (bcrypt + `sha256$` для > 72 байт) | `app/core/security.py` | `tests/test_security_extra.py`, API-тесты логина/просроченного JWT |
+| Зависимости авторизации | `get_current_user` (401 с текстом контракта при любом невалидном/отсутствующем токене), `require_admin` (403 `Доступ запрещён`) | `app/api/deps.py` | `tests/test_deps.py` (unit + HTTP-маршрут с ролью user/admin) |
+| Rate limiting | `InMemoryRateLimiter` (скользящее окно, Lock), зависимость `rate_limit_users`, настройки `RATE_LIMIT_*` | `app/core/rate_limit.py`, `app/core/config.py` | `tests/test_auth.py::test_rate_limit_*`, `tests/test_security_extra.py` |
+| Пользователи и профиль | `register_user`, `authenticate_user`, `update_user_profile` (частичное, `null` не меняет, `[]` очищает, неизвестные → 400), `request_password_reset`/`confirm_password_reset` (TTL 30 мин, sha256-хеш, одноразовость, гашение остальных токенов), `to_user_out` | `app/services/users.py`, `app/schemas/users.py`, `app/api/users.py` | `tests/test_auth.py` (22 теста), `tests/test_services.py` |
+| Справочники и каталог | `get_form_data` (`muscles/types` из БД, `equipment/injuries` из таблиц), `search_exercises` (ILIKE с экранированием `% _ \`, точные фильтры, пагинация), `build_content_range`, карточка + 404 | `app/services/catalog.py`, `app/schemas/catalog.py`, `app/api/workouts.py`, `app/api/exercises.py` | `tests/test_catalog.py` (включая сквозной сценарий), `test_services.py` |
+| Роутеры и контракт | Подключены роутеры, `operation_id` всех 11 реализованных операций (в т.ч. health) совпадают с `openapi.yaml`; `openapi.yaml` не менялся | `app/main.py`, `app/api/health.py`, `tests/test_contract_routes.py` | `validate_contract.py`, `openapi-spec-validator`, `tests/test_contract_routes.py` |
+| Тесты | 58 новых тестов (всего 86), включая e2e «register → login → me → profile → form-data → каталог → карточка → reset → confirm → login новым паролем» | `tests/test_auth.py`, `test_catalog.py`, `test_deps.py`, `test_security_extra.py`, `test_services.py`, `test_contract_routes.py`, `tests/conftest.py` | pytest на временном PostgreSQL 17 |
+| Логирование/Alembic | `fileConfig(..., disable_existing_loggers=False)`; `logging.basicConfig` из `LOG_LEVEL` в `app/main.py` | `alembic/env.py`, `app/main.py` | Живой Uvicorn smoke: токен сброса появляется в логе; pytest caplog |
+| Документация/деплой | README/docs/infra: эндпоинты, тексты `detail`, `Content-Range`, rate limit, примеры, инструкция Render; `render.yaml`: `APP_ENV=production`, `RATE_LIMIT_*`; `.env.example` | `README.md`, `docs/infra.md`, `render.yaml`, `.env.example` | сверка с кодом; `docker compose config` — код 0 |
+| Mobile: API/хранение | Типизированный клиент по контракту (form-urlencoded login, Bearer, ошибки 400/401/422/сеть, `Content-Range`), `ApiError`, `expo-secure-store` + fallback, `AuthContext` (bootstrap через `/me`, 401 очищает токен) | `src/api/client.ts`, `src/api/index.ts`, `src/auth/*`, `src/storage/*` | Vitest + `tsc --noEmit` |
+| Mobile: UI/навигация | Токены Style Guide (контраст, тач-цели 44/48, режим 55+), splash → auth → 4 вкладки; вход/регистрация с валидацией и восстановлением пароля, каталог (поиск 300 мс, фильтры, «Показать ещё», карточка), профиль (уровень/инвентарь/ограничения/выход), каркасы генератора/истории | `App.tsx`, `src/navigation/AppNavigator.tsx`, `src/screens/*`, `src/components/*`, `src/theme/*`, `src/hooks/*`, `src/utils/*` | `npm test` (24), `npm run typecheck`, `npx expo export --platform android` |
+| Mobile CI/документация | CI: `npm test` перед typecheck; README/docs/infra; `.env.example` (адреса эмулятора/устройства) | `.github/workflows/ci.yml`, `README.md`, `docs/infra.md`, `.env.example`, `app.json`, `package.json` | GitHub Actions run `49614787003` — success |
+
+## 2.3. Ручные исправления и итерации (критическая верификация)
+
+1. **Alembic отключал логгеры приложения.** В `alembic/env.py` `fileConfig(config.config_file_name)` по умолчанию имеет `disable_existing_loggers=True`; если `app.services.users` импортирован до миграций (в тестах при сборе нескольких файлов), логгер отключался и `caplog` не видел токен сброса. Исправлено на `disable_existing_loggers=False`; тест с `caplog` снова стабилен.
+2. **INFO-лог токена не выходил в Uvicorn.** Живой smoke через Uvicorn показал, что без настройки root-логгера сообщение `app.services.users` уровня INFO не появлялось в stderr (root level WARNING). Добавлен `logging.basicConfig(level=LOG_LEVEL)` в `app/main.py`; smoke прошёл, токен читается из лога. При `APP_ENV=production`/`prod` токен не логируется.
+3. **operationId health-маршрутов.** Новый тест `test_contract_routes.py` выявил, что `/health` и `/health/db` в рантайме имели автогенерированные `operationId`; добавлены `healthCheck`/`healthCheckDb` в `app/api/health.py`.
+4. **FastAPI 0.162 и `app.routes`.** В установленной версии `include_router` создаёт ленивые `_IncludedRouter`, поэтому контрактный тест переведён на `app.openapi()["paths"]` (сравнение путей, методов, `operationId` и успешных статусов с `openapi.yaml`).
+5. **Тест `Content-Range` в живом smoke.** Первая версия smoke-скрипта ожидала общий `/2909` при фильтрованном запросе; исправлено на проверку формата `exercises 0-4/{total}` и `total > 0`.
+6. **Длинные пароли и bcrypt.** Сохранено поведение `hash_password` (ValueError > 72 байт, существующий тест зелёный), для пользовательских паролей добавлен `hash_user_password` с SHA-256-префиксом для > 72 байт; пароль до 128 символов работает, хвост после 72 байт проверяется.
+7. **Mobile TS strict.** Исправлены типы дефолтного `fetchImpl`, убрана недостижимая ветка в `formatApiError`, тест импортирует `tokenStorage` из `src/auth`, ожидания кодирования query/формы приведены к `encodeURIComponent`, fallback `secureStorage.getItem` теперь читает память, если SecureStore вернул `null` после ошибки записи.
+8. **Гонка `Показать ещё` в каталоге.** При смене фильтров во время загрузки следующей страницы сбрасывается `loadingMore`; переключатель мышц в генераторе без побочных эффектов внутри state-updater.
+
+## 2.4. Проверки (фактические результаты)
+
+- **pytest backend (временный PostgreSQL 17, порт 55432):** `86 passed`, покрытие `app` **99,37 %** (630 stmt, 4 miss).
+- **Контракт:** `validate_contract.py` — `paths=31 operations=44`, `Frozen contract problems: []`, `OpenAPI contract checks passed`; `openapi-spec-validator` — OK.
+- **Alembic:** `alembic upgrade head` на чистой `ai_coach_cli`, `alembic check` — «No new upgrade operations detected».
+- **Живой Uvicorn smoke** на отдельной БД `ai_coach_cli` (порт 8001): регистрация → вход → me → профиль → form-data → каталог (поиск/фильтр/`Content-Range`) → карточка → 404 → password-reset (токен из серверного лога) → confirm → старый пароль 401 → новый пароль 200 — **OK**.
+- **GitHub Actions backend:** run [`49612189721`](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/49612189721) (push `15fc208` в `master`) — **success**; jobs: контракт, тесты (PostgreSQL), SonarQube (скан **skipped** без секретов), Docker smoke (сборка образа, стек, проверки 2909 упражнений и администратора) — success.
+- **Mobile:** `npm test` — **24 passed**; `npm run typecheck` — 0 ошибок; `npx expo export --platform android` — успешно (644 модуля, Hermes-бандл 1.6 MB).
+- **GitHub Actions mobile:** run [`49614787003`](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/49614787003) (push `707099a` в `master`) — **success** (tests + typecheck; Sonar skipped без секретов).
+- **Docker:** `docker compose config --quiet` — код 0; локальный daemon недоступен, сборка подтверждена CI job `docker`.
+- **Не проверено:** реальный Sonar quality gate (нет секретов), облачный деплой Render (нет аккаунта/секретов), запуск mobile на устройстве/эмуляторе, локальная сборка Docker-образа.
+
+## 2.5. Коммиты
+
+**AI-Coach-backend (`master` = `15fc208`):**
+
+- `be26db6` — `LR7: implement auth, JWT, profile and password reset` (`lr7/backend-auth`)
+- `298dbc2` — `LR7: implement form-data and exercises catalog endpoints` (`lr7/backend-catalog`)
+- `0a8f2d9` — `LR7: document sprint 1 API and configure Render production env`
+- `416d7f6` — `LR7: configure app logging so local reset tokens reach server log`
+- `dac4e5b` — `LR7: merge backend auth and profile sprint 1`
+- `15fc208` — `LR7: merge backend catalog and docs sprint 1`
+
+**AI-Coach-mobile (`master` = `707099a`):**
+
+- `9f13bfa` — `LR7: implement mobile auth, API client, catalog and profile foundation` (`lr7/mobile-foundation`)
+- `707099a` — `LR7: merge mobile foundation sprint 1`
+
+## 2.6. Решения и открытые вопросы Спринта 1
+
+1. **Сброс пароля:** доставка писем не входит в объём ЛР7; в local/dev сырой токен пишется в лог сервера (`app.services.users`) и не возвращается в HTTP-ответе; при `APP_ENV=production` токен не логируется. В БД — только SHA-256-хеш, TTL 30 мин, одноразовость; при успехе гасятся остальные активные токены пользователя.
+2. **`Content-Range`:** непустая страница — `exercises {skip}-{skip+count-1}/{total}`, пустая — `exercises */{total}`; число после `/` всегда общее количество.
+3. **Тексты `detail`:** зафиксированы в `role-a-sprint1-report.md` (совпадают с ожиданиями B из `lr7/questions.md`).
+4. **Rate limiter:** in-process, ключ IP+путь, по умолчанию 20 запросов / 60 с; настраивается `RATE_LIMIT_*`; в multi-worker счётчики независимы (Redis не используется).
+5. **Пароли > 72 байт:** bcrypt от SHA-256-дайджеста с префиксом `sha256$`; обычные пароли и seed — стандартный bcrypt.
+6. **Контракт:** `openapi/openapi.yaml` в Спринте 1 не изменялся; новых полей/маршрутов нет.
+7. **Render:** реальный деплой не выполнялся — нужны аккаунт Render и секреты; пошаговая инструкция в README/docs/infra. `render.yaml` дополнен `APP_ENV=production` и `RATE_LIMIT_*`.
+8. **Sonar:** quality gate по-прежнему не подтверждён (нет `SONAR_TOKEN`/`SONAR_HOST_URL`); в CI шаг сканирования пропущен с warning.
+9. **Mobile:** запуск на устройстве/эмуляторе не проверен; навигация реализована на состоянии React без дополнительных нативных зависимостей; добавлен только `expo-secure-store` (SDK 58) и devDependency `vitest`.
+10. **Следующий шаг A:** Спринт 2 — генерация/TemplateEngine/k-NN/SafetyFilter/XAI, feedback/replace, история/статистика, админка, MCP на PostgreSQL, доработка mobile.
