@@ -7,7 +7,7 @@
 
 | Репозиторий | Ветка | Коммит на входе | Коммит после Спринта 0 | Кто менял |
 | ----------- | ----- | --------------- | ---------------------- | --------- |
-| `AI-Coach-web` | `master` | `e2f5bd33361c11156067228ffb453248654624c7` | `origin/master` = `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1` (запушено из аккаунта с доступом); локальный `master` = `b183bf76eb7443391c44197f99d9f589d15ee0de` (новые `81fd2bb`, `b183bf7` ждут push) | роль B |
+| `AI-Coach-web` | `master` | `e2f5bd33361c11156067228ffb453248654624c7` | `b183bf76eb7443391c44197f99d9f589d15ee0de` (запушен в `origin/master`) | роль B |
 | `AI-Coach-backend` | `master` | `296d99a4fd2ec81e1283a867c2eb2c41420bcda5` | `f1e48ed48e8d1849fc457bcb3d724954065064b3` (Спринты 0–1) | роль A (B только читал контракт) |
 | `AI-Coach-mobile` | `master` | `1cf780b199dbefcecd657895701eddb60f023abb` | `707099a753b1c9468418be6e8f29d70cfda7ca13` (Спринт 1) | роль A |
 | `AI-Coach.wiki` | `master` | `03ea27a55d83de97a9a25de7baf6b90a2d000282` → pull `3f82171...` | коммиты роли B `1f08f25`, `8b94c7e`, `d1e07a4` (запушены); новые правки после handoff A — см. `git log` | роль A (`lr7/backend-prompt-journal.md`, `role-a-*.md`), роль B |
@@ -35,7 +35,7 @@
 | `81fd2bb` | LR7 | align auth error messages with backend detail texts | An3step |
 | `b183bf7` | LR7 | merge auth error alignment | An3step |
 
-**Push:** коммиты по `f8c2196` уже находятся в `origin/master` (запушены из аккаунта с доступом). Новые коммиты `81fd2bb`, `b183bf7` пока только локально: `git push` для `An3step` по-прежнему возвращает HTTP 403; требуется push из аккаунта с доступом.
+**Push:** коммиты по `f8c2196` были запушены из аккаунта с доступом, затем коммиты `81fd2bb`, `b183bf7` успешно запушены из `An3step`: `origin/master` = `b183bf76eb7443391c44197f99d9f589d15ee0de`.
 
 ## Коммиты роли B в `AI-Coach.wiki`
 
@@ -54,7 +54,7 @@
 
 ## Выходной хеш
 
-- `AI-Coach-web` (`origin/master`): `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1`; локальный `master` = `b183bf76eb7443391c44197f99d9f589d15ee0de` (ожидает push).
+- `AI-Coach-web` (`origin/master`): `b183bf76eb7443391c44197f99d9f589d15ee0de`.
 - `AI-Coach-backend` (`origin/master`): `f1e48ed48e8d1849fc457bcb3d724954065064b3` (Спринт 1 A).
 - `AI-Coach-mobile` (`origin/master`): `707099a753b1c9468418be6e8f29d70cfda7ca13` (Спринт 1 A).
 - `AI-Coach.wiki`: коммиты B `1f08f25`, `8b94c7e`, `d1e07a4` и последующие правки после handoff A (см. `git log origin/master`).

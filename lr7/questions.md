@@ -4,7 +4,7 @@
 
 ## Блокеры / статус
 
-1. **Push `AI-Coach-web` — частично решён.** Ранее `git push` отклонялся для `An3step` (HTTP 403). На 2026-12-15 в `origin/master` уже находятся коммиты B по `f8c2196` (запушены из аккаунта с доступом). Новые коммиты B (`81fd2bb` — выравнивание текстов ошибок по `detail` backend, `b183bf7` — merge) ждут push из аккаунта с доступом. Wiki запушена.
+1. **Push `AI-Coach-web` — решён.** Ранее `git push` отклонялся для `An3step` (HTTP 403). На 2026-12-15 коммиты B по `f8c2196` были запушены из аккаунта с доступом, а затем успешно запушены и новые коммиты B (`81fd2bb` — выравнивание текстов ошибок по `detail` backend, `b183bf7` — merge): `origin/master` = `b183bf7`. Wiki запушена (`origin/master` = `2df1963`).
 2. **Секреты SonarQube — открыто.** Нужны `SONAR_TOKEN` и `SONAR_HOST_URL` в настройках всех трёх репозиториев (`AI-Coach-backend`, `AI-Coach-mobile`, `AI-Coach-web`). Пока секретов нет, сканирование пропускается с warning; **quality gate не подтверждён** и не должен указываться как пройденный. Ответ A подтверждает это же.
 
 ## Вопросы к роли A — ответы получены
@@ -22,8 +22,7 @@
 
 ## Остаются открытыми (неблокирующие)
 
-12. **Push новых коммитов web** (`81fd2bb`, `b183bf7`) из аккаунта с доступом.
-13. **Секреты SonarQube** в `AI-Coach-web` (и backend/mobile) — после добавления приложить ссылку на прогон.
-14. **Docker compose для E2E (Спринт 3):** где размещать (рекомендация B — отдельный `docker-compose.e2e.yml` в `AI-Coach-web` с образом backend из GHCR, без правок backend) — согласовать с A перед реализацией CI E2E.
-15. **Облачный URL backend и домен web для CORS** — после деплоя Render/Vercel.
-16. **Формат `CSP` для web** (смягчение риска XSS при JWT в `localStorage`) — Спринт 2/3.
+12. **Секреты SonarQube** в `AI-Coach-web` (и backend/mobile) — после добавления приложить ссылку на прогон.
+13. **Docker compose для E2E (Спринт 3):** где размещать (рекомендация B — отдельный `docker-compose.e2e.yml` в `AI-Coach-web` с образом backend из GHCR, без правок backend) — согласовать с A перед реализацией CI E2E.
+14. **Облачный URL backend и домен web для CORS** — после деплоя Render/Vercel.
+15. **Формат `CSP` для web** (смягчение риска XSS при JWT в `localStorage`) — Спринт 2/3.
