@@ -10,7 +10,7 @@
 | `AI-Coach-web` | `master` | `e2f5bd33361c11156067228ffb453248654624c7` | `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1` (локально, не запушено — 403) | роль B |
 | `AI-Coach-backend` | `master` | `296d99a4fd2ec81e1283a867c2eb2c41420bcda5` | `96215a7e1bc5b428bca0d377e3b65aa6551e226c` | роль A (B только читал контракт) |
 | `AI-Coach-mobile` | `master` | `1cf780b199dbefcecd657895701eddb60f023abb` | `7762543` (по журналу A) | роль A |
-| `AI-Coach.wiki` | `master` | `03ea27a55d83de97a9a25de7baf6b90a2d000282` → pull `c4209215017ea3c1726aa4f8df0b33621d7321fb` | локальный коммит роли B `__WIKI_COMMIT__` (не запушен) | роль A (`lr7/backend-prompt-journal.md`), роль B |
+| `AI-Coach.wiki` | `master` | `03ea27a55d83de97a9a25de7baf6b90a2d000282` → pull `c4209215017ea3c1726aa4f8df0b33621d7321fb` | локальный коммит роли B `1f08f25a61b44f021138a8541ee8d79b2fadd48d` (не запушен) | роль A (`lr7/backend-prompt-journal.md`), роль B |
 
 ## Ветки и коммиты роли B в `AI-Coach-web`
 
@@ -37,7 +37,7 @@
 
 ## Коммиты роли B в `AI-Coach.wiki`
 
-- `__WIKI_COMMIT__` — `LR7/LR8/LR9: add wiki skeleton, web reports, manifest and questions` (файлы `Home.md`, `Лабораторная-7..9.md`, `lr7/README.md`, `lr7/web-report-draft.md`, `lr7/questions.md`, `lr7/prompts.md`, `lr7/manifest.md` и аналогичные `lr8/`, `lr9/`).
+- `1f08f25a61b44f021138a8541ee8d79b2fadd48d` — `LR7/LR8/LR9: add wiki skeleton, web reports, manifest and questions` (файлы `Home.md`, `Лабораторная-7..9.md`, `lr7/README.md`, `lr7/web-report-draft.md`, `lr7/questions.md`, `lr7/prompts.md`, `lr7/manifest.md` и аналогичные `lr8/`, `lr9/`).
 - Файл роли A `lr7/backend-prompt-journal.md` не редактировался.
 
 ## Вклад и проверки роли B
@@ -53,4 +53,4 @@
 ## Выходной хеш
 
 - `AI-Coach-web` (`master`, локально): `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1`.
-- `AI-Coach.wiki` (локально, поверх `c420921`): `__WIKI_COMMIT__`.
+- `AI-Coach.wiki` (локально, поверх `c420921`): `1f08f25a61b44f021138a8541ee8d79b2fadd48d`.

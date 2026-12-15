@@ -15,7 +15,7 @@
 
 ## Коммиты роли B в `AI-Coach.wiki`
 
-- `__WIKI_COMMIT__` — `LR6: add test plan, protocols, checklists, GOMS/TLM, scripts and draft report` (ветка/коммит wiki, push не выполнен — 403).
+- `1f08f25a61b44f021138a8541ee8d79b2fadd48d` — `LR6: add test plan, protocols, checklists, GOMS/TLM, scripts and draft report` (ветка/коммит wiki, push не выполнен — 403).
 - Изменённые/добавленные файлы: `Home.md`, `Лабораторная-6.md`, `lr6/**`.
 
 ## Изменения других репозиториев ролью B
@@ -36,5 +36,5 @@
 
 ## Выходной хеш
 
-- `AI-Coach.wiki`: локальный коммит роли B `__WIKI_COMMIT__` (поверх `c420921`); push в `origin` не выполнен (нужен доступ к организации).
+- `AI-Coach.wiki`: локальный коммит роли B `1f08f25a61b44f021138a8541ee8d79b2fadd48d` (поверх `c420921`); push в `origin` не выполнен (нужен доступ к организации).
 - `AI-Coach-web`: локальный `master` `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1` (push не выполнен — 403).
