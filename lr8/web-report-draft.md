@@ -35,7 +35,7 @@
 | `npm run build` | успешно, 11 маршрутов |
 | `npm run lint` | 0 errors / 0 warnings |
 | `npm run typecheck` | 0 ошибок |
-| `npm run test:coverage` | 35 тестов passed; покрытие `src/lib/**` 100 % строк |
+| `npm run test:coverage` | 35 тестов passed; покрытие `src/lib/**` 99,66 % строк, 98,79 % ветвей |
 | Контраст ключевых пар | рассчитан по WCAG 2.1, таблица в `docs/design-system.md` |
 | Lighthouse mobile ≥ 90 | **не проводилось** (основные экраны ещё не готовы) |
 | W3C Validator без ошибок | **не проводилось** |

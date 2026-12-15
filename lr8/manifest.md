@@ -7,10 +7,10 @@
 
 | Репозиторий | Коммит на входе | Коммит после Спринта 0 | Кто менял |
 | ----------- | --------------- | ---------------------- | --------- |
-| `AI-Coach-web` | `e2f5bd33361c11156067228ffb453248654624c7` | `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1` (локально) | роль B |
-| `AI-Coach-backend` | `296d99a4fd2ec81e1283a867c2eb2c41420bcda5` | `96215a7e1bc5b428bca0d377e3b65aa6551e226c` | роль A |
-| `AI-Coach-mobile` | `1cf780b199dbefcecd657895701eddb60f023abb` | `7762543` (по журналу A) | роль A |
-| `AI-Coach.wiki` | `03ea27a5...` → pull `c4209215...` | коммит роли B `1f08f25a61b44f021138a8541ee8d79b2fadd48d` (запушен; финальный HEAD с манифестами `8b94c7e...`) | роль B (и `lr7/backend-prompt-journal.md` — роль A) |
+| `AI-Coach-web` | `e2f5bd33361c11156067228ffb453248654624c7` | `origin/master` = `f8c2196...`; локальный `master` = `b183bf7...` (ожидает push) | роль B |
+| `AI-Coach-backend` | `296d99a4fd2ec81e1283a867c2eb2c41420bcda5` | `f1e48ed48e8d1849fc457bcb3d724954065064b3` (Спринт 1) | роль A |
+| `AI-Coach-mobile` | `1cf780b199dbefcecd657895701eddb60f023abb` | `707099a753b1c9468418be6e8f29d70cfda7ca13` (Спринт 1) | роль A |
+| `AI-Coach.wiki` | `03ea27a5...` → pull `3f82171...` | коммиты B `1f08f25`, `8b94c7e`, `d1e07a4` + правки после handoff A | роль B (и `lr7/backend-prompt-journal.md`, `role-a-*.md` — роль A) |
 
 ## Коммиты роли B, относящиеся к ЛР8 (`AI-Coach-web`)
 
@@ -44,5 +44,5 @@
 
 ## Выходной хеш
 
-- `AI-Coach-web`: локальный `master` `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1` (не запушен).
-- `AI-Coach.wiki`: коммит `1f08f25a61b44f021138a8541ee8d79b2fadd48d` (запушен в `origin/master`; финальный HEAD с манифестами — `8b94c7e...`).
+- `AI-Coach-web`: `origin/master` = `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1`; локальный `master` = `b183bf76eb7443391c44197f99d9f589d15ee0de` (ожидает push).
+- `AI-Coach.wiki`: коммиты `1f08f25`, `8b94c7e`, `d1e07a4` и последующие правки (см. `git log origin/master`).

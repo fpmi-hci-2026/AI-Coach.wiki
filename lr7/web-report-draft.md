@@ -4,7 +4,7 @@
 **Репозиторий:** `AI-Coach-web` (локально `master` после merge ветки `lr7/web-auth-catalog`).
 **Автор коммитов:** `An3step <an3step@gmail.com>` (глобальная git-идентичность роли B).
 **Важно:** push `AI-Coach-web` в `origin` не выполнен — GitHub отклонил доступ (`Permission to fpmi-hci-2026/AI-Coach-web.git denied to An3step`, HTTP 403). Коммиты готовы локально (`master` = `f8c2196...`), см. [`manifest.md`](manifest.md). Требуется push из аккаунта с доступом к организации. Wiki-материалы при этом запушены в `AI-Coach.wiki` (`origin/master`).
-**Синхронизация с замороженным контрактом:** после обновления backend ролью A (`AI-Coach-backend` `master` `96215a7`, 31 путь / 44 операции) API-клиент web сверен и обновлён под замороженный контракт: `UserOut.equipment/injuries`, `PUT /api/users/me/profile`, `FormData.levels/types`, `workout_id`/`workout_item_id`/`xai`/`safety_verified`/`safety`, `POST /api/workouts/items/{id}/replace`, `comment` в feedback, история с `rating`, CRUD `/api/admin/equipment`, `/health`, `/health/db`.
+**Синхронизация с замороженным контрактом:** после обновления backend ролью A (`AI-Coach-backend` `master` `96215a7`, 31 путь / 44 операции; Спринт 1 A — `f1e48ed`) API-клиент web сверен и обновлён под замороженный контракт: `UserOut.equipment/injuries`, `PUT /api/users/me/profile`, `FormData.levels/types`, `workout_id`/`workout_item_id`/`xai`/`safety_verified`/`safety`, `POST /api/workouts/items/{id}/replace`, `comment` в feedback, история с `rating`, CRUD `/api/admin/equipment`, `/health`, `/health/db`. Тексты ошибок авторизации выровнены с `detail` backend (`81fd2bb`).
 
 ## Что сделано именно в ЛР7 (роль B)
 
@@ -24,7 +24,7 @@
 | `npm run typecheck` | exit 0, ошибок нет |
 | `npm run lint` | exit 0, 0 errors / 0 warnings |
 | `npm run test` | 4 файла, 35 тестов — все passed |
-| `npm run test:coverage` | statements 100 %, branches 99,37 %, functions 100 %, lines 100 % по `src/lib/**` (без `types.ts`) |
+| `npm run test:coverage` | 35 тестов; statements 99,66 %, branches 98,79 %, functions 100 %, lines 99,66 % по `src/lib/**` (без `types.ts`) |
 | `npm run build` | успешно; маршруты `/`, `/login`, `/register`, `/catalog`, `/generator`, `/history`, `/profile`, `/admin`, `/icon.svg`, `/_not-found` |
 | `next start` + HTTP-проверка | `/`, `/login`, `/register`, `/catalog` — HTTP 200 |
 
