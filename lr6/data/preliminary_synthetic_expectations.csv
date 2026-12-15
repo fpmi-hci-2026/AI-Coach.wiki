@@ -1,0 +1,61 @@
+participant_id,platform,element_id,expected_behavior,matches_planned,data_status,notes
+SYN-W1,web,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W1,web,E2,Помечает упражнение пропущенным и предлагает аналог,0,preliminary_synthetic_NOT_REAL_SURVEY,"Думал, что удаляет упражнение из плана без возврата"
+SYN-W1,web,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W1,web,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W1,web,E5,Сохраняет оценку упражнения,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W1,web,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W2,web,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W2,web,E2,Помечает упражнение пропущенным и предлагает аналог,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W2,web,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W2,web,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W2,web,E5,Сохраняет оценку упражнения,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W2,web,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W3,web,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W3,web,E2,Помечает упражнение пропущенным и предлагает аналог,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W3,web,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W3,web,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W3,web,E5,Сохраняет оценку упражнения,0,preliminary_synthetic_NOT_REAL_SURVEY,Ожидал выбор звёздами 1–5
+SYN-W3,web,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W4,web,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W4,web,E2,Помечает упражнение пропущенным и предлагает аналог,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W4,web,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W4,web,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W4,web,E5,Сохраняет оценку упражнения,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W4,web,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W5,web,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W5,web,E2,Помечает упражнение пропущенным и предлагает аналог,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W5,web,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W5,web,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W5,web,E5,Сохраняет оценку упражнения,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-W5,web,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M1,mobile,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M1,mobile,E2,Помечает упражнение пропущенным и предлагает аналог,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M1,mobile,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M1,mobile,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M1,mobile,E5,Сохраняет оценку упражнения,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M1,mobile,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M2,mobile,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M2,mobile,E2,Помечает упражнение пропущенным и предлагает аналог,0,preliminary_synthetic_NOT_REAL_SURVEY,Ожидал замену без фиксации пропуска
+SYN-M2,mobile,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M2,mobile,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M2,mobile,E5,Сохраняет оценку упражнения,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M2,mobile,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M3,mobile,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M3,mobile,E2,Помечает упражнение пропущенным и предлагает аналог,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M3,mobile,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M3,mobile,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M3,mobile,E5,Сохраняет оценку упражнения,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M3,mobile,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M4,mobile,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M4,mobile,E2,Помечает упражнение пропущенным и предлагает аналог,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M4,mobile,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M4,mobile,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M4,mobile,E5,Сохраняет оценку упражнения,0,preliminary_synthetic_NOT_REAL_SURVEY,Не заметил шкалу 1–10
+SYN-M4,mobile,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M5,mobile,E1,Запускает генерацию плана по анкете,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M5,mobile,E2,Помечает упражнение пропущенным и предлагает аналог,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M5,mobile,E3,Открывает объяснение XAI,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M5,mobile,E4,Добавляет упражнение в текущий план,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M5,mobile,E5,Сохраняет оценку упражнения,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
+SYN-M5,mobile,E6,Сохраняет тренировку в историю,1,preliminary_synthetic_NOT_REAL_SURVEY,synthetic showcase row
