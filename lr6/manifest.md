@@ -15,7 +15,7 @@
 
 ## Коммиты роли B в `AI-Coach.wiki`
 
-- `1f08f25a61b44f021138a8541ee8d79b2fadd48d` — `LR6: add test plan, protocols, checklists, GOMS/TLM, scripts and draft report` (ветка/коммит wiki, push не выполнен — 403).
+- `1f08f25a61b44f021138a8541ee8d79b2fadd48d` — `LR6: add wiki skeleton for LR6-LR9 with role B sprint 0 materials` (запушен в `origin/master`; финальный HEAD вместе с коммитом манифестов — `8b94c7e8e700bc84271d410e3556435b17e5ed0e`).
 - Изменённые/добавленные файлы: `Home.md`, `Лабораторная-6.md`, `lr6/**`.
 
 ## Изменения других репозиториев ролью B
@@ -36,5 +36,5 @@
 
 ## Выходной хеш
 
-- `AI-Coach.wiki`: локальный коммит роли B `1f08f25a61b44f021138a8541ee8d79b2fadd48d` (поверх `c420921`); push в `origin` не выполнен (нужен доступ к организации).
+- `AI-Coach.wiki`: коммит роли B `1f08f25a61b44f021138a8541ee8d79b2fadd48d` (поверх `c420921`), запушен в `origin/master`; финальный HEAD с коммитом манифестов — `8b94c7e8e700bc84271d410e3556435b17e5ed0e`.
 - `AI-Coach-web`: локальный `master` `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1` (push не выполнен — 403).

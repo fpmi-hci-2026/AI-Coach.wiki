@@ -10,7 +10,7 @@
 | `AI-Coach-web` | `e2f5bd33361c11156067228ffb453248654624c7` | `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1` (локально) | роль B; Playwright-проект ещё не создан |
 | `AI-Coach-backend` | `296d99a4fd2ec81e1283a867c2eb2c41420bcda5` | `96215a7e1bc5b428bca0d377e3b65aa6551e226c` | роль A; B не менял |
 | `AI-Coach-mobile` | `1cf780b199dbefcecd657895701eddb60f023abb` | `7762543` (по журналу A) | роль A; B не менял |
-| `AI-Coach.wiki` | `03ea27a5...` → pull `c4209215...` | локальный коммит роли B `1f08f25a61b44f021138a8541ee8d79b2fadd48d` | роль B |
+| `AI-Coach.wiki` | `03ea27a5...` → pull `c4209215...` | коммит роли B `1f08f25a61b44f021138a8541ee8d79b2fadd48d` (запушен; финальный HEAD с манифестами `8b94c7e...`) | роль B |
 
 ## Коммиты роли B
 
@@ -30,4 +30,4 @@
 ## Выходной хеш
 
 - `AI-Coach-web`: `f8c2196d6eb22f6c9ca8b522f6450a51e56907e1` (локально).
-- `AI-Coach.wiki`: локальный коммит `1f08f25a61b44f021138a8541ee8d79b2fadd48d`.
+- `AI-Coach.wiki`: коммит `1f08f25a61b44f021138a8541ee8d79b2fadd48d` (запушен в `origin/master`; финальный HEAD с манифестами — `8b94c7e...`).

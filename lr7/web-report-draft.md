@@ -3,7 +3,7 @@
 **Дата:** 2026-12-15, Спринт 0.
 **Репозиторий:** `AI-Coach-web` (локально `master` после merge ветки `lr7/web-auth-catalog`).
 **Автор коммитов:** `An3step <an3step@gmail.com>` (глобальная git-идентичность роли B).
-**Важно:** push в `origin` не выполнен — GitHub отклонил доступ (`Permission to fpmi-hci-2026/AI-Coach-web.git denied to An3step`, HTTP 403). Коммиты готовы локально, см. [`manifest.md`](manifest.md). Требуется push из аккаунта с доступом к организации.
+**Важно:** push `AI-Coach-web` в `origin` не выполнен — GitHub отклонил доступ (`Permission to fpmi-hci-2026/AI-Coach-web.git denied to An3step`, HTTP 403). Коммиты готовы локально (`master` = `f8c2196...`), см. [`manifest.md`](manifest.md). Требуется push из аккаунта с доступом к организации. Wiki-материалы при этом запушены в `AI-Coach.wiki` (`origin/master`).
 **Синхронизация с замороженным контрактом:** после обновления backend ролью A (`AI-Coach-backend` `master` `96215a7`, 31 путь / 44 операции) API-клиент web сверен и обновлён под замороженный контракт: `UserOut.equipment/injuries`, `PUT /api/users/me/profile`, `FormData.levels/types`, `workout_id`/`workout_item_id`/`xai`/`safety_verified`/`safety`, `POST /api/workouts/items/{id}/replace`, `comment` в feedback, история с `rating`, CRUD `/api/admin/equipment`, `/health`, `/health/db`.
 
 ## Что сделано именно в ЛР7 (роль B)
