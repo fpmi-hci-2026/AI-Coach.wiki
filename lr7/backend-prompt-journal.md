@@ -30,9 +30,9 @@
 | Импорт CSV | Валидация строк, нормализация `E-Z Curl Bar` → `EZ Curl Bar`, `Other` → `None`, 34 числовых признака в JSONB, upsert по `title`, флаги `--if-empty`, `--skip-invalid` | `scripts/import_csv.py` | `test_import_csv.py`: 2909 строк, 0 ошибок, `EZ Curl Bar`=22, `None`=254, повторный импорт — 0 вставок / 2909 обновлений |
 | Заморозка OpenAPI | Новые/уточнённые схемы и маршруты, проверка замороженных правил в скрипте | `openapi/openapi.yaml`, `api-tests/validate_contract.py` | `validate_contract.py` (31 путь, 44 операции), `openapi-spec-validator` — OK |
 | Health | `/health` (живость) и `/health/db` (SELECT 1, 503 при недоступности БД) | `app/api/health.py` | `test_health.py` (200 и 503 через override зависимости) |
-| Docker | Образ копирует `alembic/`, `scripts/`, `data/`; entrypoint: миграции → seed → импорт → Uvicorn; compose без SQL-initdb | `Dockerfile`, `docker-compose.yml`, `scripts/docker_entrypoint.py`, `.env.example`, `render.yaml` | `docker compose config --quiet` — код 0; сборка/запуск контейнера локально **не проверены** (Docker daemon не запущен) |
-| CI backend | Триггер `master`+`main`; PostgreSQL-сервис; `alembic upgrade head`; pytest с `--cov-fail-under=60`; Sonar с проверкой токена и `qualitygate.wait`; Docker-smoke с проверкой 2909 упражнений и администратора | `.github/workflows/ci.yml` | YAML парсится; запуск на GitHub нужно подтвердить по вкладке Actions |
-| CI mobile | Триггер `master`, Sonar только при заданном токене | `AI-Coach-mobile/.github/workflows/ci.yml` | YAML; коммит `7762543` |
+| Docker | Образ копирует `alembic/`, `scripts/`, `data/`; entrypoint: миграции → seed → импорт → Uvicorn; compose без SQL-initdb | `Dockerfile`, `docker-compose.yml`, `scripts/docker_entrypoint.py`, `.env.example`, `render.yaml` | `docker compose config --quiet` — код 0; локально daemon недоступен, но job `docker` в CI собрал образ, поднял стек и проверил `/health`, `/health/db`, 2909 упражнений и администратора — **success** |
+| CI backend | Триггер `master`+`main`; PostgreSQL-сервис; `alembic upgrade head`; pytest с `--cov-fail-under=60`; Sonar с проверкой токена и `qualitygate.wait`; Docker-smoke с проверкой 2909 упражнений и администратора | `.github/workflows/ci.yml` | Прогон на GitHub Actions: https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/49592912332 — **success** (contract, test, docker — success; шаг сканирования Sonar пропущен, т.к. `SONAR_TOKEN` не задан) |
+| CI mobile | Триггер `master`, Sonar только при заданном токене | `AI-Coach-mobile/.github/workflows/ci.yml` | GitHub Actions run `49592913087` — **success**; коммит `7762543` |
 | Документация | README и `docs/infra.md` актуализированы | `README.md`, `docs/infra.md` | сверка с командами и файлами |
 
 ## 3. Ручные исправления и итерации (критическая верификация)
@@ -51,7 +51,9 @@
 - `python -m alembic upgrade head` на чистой БД `ai_coach_cli` → 14 таблиц + `alembic_version`; `seed_db.py` → справочники + admin/user; `import_csv.py --if-empty` → 2909 добавлено, повторный запуск → «Импорт пропущен».
 - `python -m alembic check` → «No new upgrade operations detected».
 - `docker compose config --quiet` → код 0.
-- **Не проверено локально:** `docker build` / `docker compose up` (Docker daemon недоступен), фактический прогон GitHub Actions (нет `gh` CLI; нужно смотреть вкладку Actions после push `96215a7`) и Sonar quality gate (нужны секреты `SONAR_TOKEN`, `SONAR_HOST_URL`).
+- **GitHub Actions (push `96215a7` в `master`):** run `49592912332` — **success**; jobs `Контракт OpenAPI`, `Тесты и покрытие (PostgreSQL)`, `SonarQube (quality gate)`, `Сборка и smoke-проверка Docker` — все `success`. В job `docker` образ собрался, стек поднялся, проверки `/health`, `/health/db`, `count(exercises)=2909` и роль администратора прошли. Шаг сканирования SonarQube `skipped`, потому что секрет `SONAR_TOKEN` не задан (job вывел warning).
+- **CI mobile (push `7762543`):** run `49592913087` — **success**.
+- **Не проверено:** реальный Sonar quality gate (нужны секреты `SONAR_TOKEN`, `SONAR_HOST_URL` в настройках репозитория). Локальный `docker build` не запускался (Docker daemon недоступен), но Docker-сборка подтверждена в CI.
 
 ## 5. Коммиты
 
@@ -101,6 +103,6 @@
 1. **Датасет:** фактически 2909 строк × **41 колонка** (34 признака в `features`), а не 45, как указано в плане; работаем с фактическим CSV.
 2. **`Other` → `None`:** в справочнике `equipment` из ЛР4 нет `Other`, есть `None`; маппинг зафиксирован в импорте и тестах.
 3. **Поведение replace:** считаем замену скипом старого упражнения (`feedback.rating = -1`), как в MCP-ядре и прототипе («Заменить (Скип)»). Если B нужно иное — сообщить до реализации Спринта 2.
-4. **Локальный Docker:** daemon не был запущен, сборка проверяется в CI; при первом запуске `docker compose up --build` нужно убедиться в зелёном job `docker`.
+4. **Docker:** локальный daemon не был запущен, но CI job `docker` (run `49592912332`) подтвердил сборку образа, старт стека, миграции, импорт 2909 упражнений и health-check.
 5. **Sonar:** без секретов `SONAR_TOKEN`/`SONAR_HOST_URL` шаг сканирования пропускается с warning; для реального quality gate секреты нужно добавить в настройки репозитория.
 6. **Следующий шаг A:** Спринт 1 — auth/JWT/me/password-reset, profile update, form-data и каталог упражнений с тестами.
