@@ -14,9 +14,9 @@
    вход (JWT HS256, 7 дней), `me`, обновление профиля, запрос и подтверждение
    сброса пароля, `form-data`, каталог упражнений с поиском/фильтрами/
    пагинацией/`Content-Range` и карточка упражнения.
-2. **Backend `master` = `15fc208`** (merge `lr7/backend-auth` и
-   `lr7/backend-catalog`). CI run
-   [`49612189721`](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/49612189721)
+2. **Backend `master` = `f1e48ed`** (merge `lr7/backend-auth`,
+   `lr7/backend-catalog` и `lr7/backend-sprint1-polish`). CI run
+   [`49615890131`](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/49615890131)
    — **success**: contract, test (PostgreSQL), Docker smoke (сборка образа,
    стек, 2909 упражнений, администратор). Шаг SonarQube **skipped** (нет
    секретов `SONAR_TOKEN`/`SONAR_HOST_URL`) — quality gate не подтверждён.
@@ -192,13 +192,14 @@ npm start
 
 ## 4. Коммиты и артефакты
 
-**AI-Coach-backend** (`master` = `15fc208`):
+**AI-Coach-backend** (`master` = `f1e48ed`):
 
 - `be26db6` — `LR7: implement auth, JWT, profile and password reset` (ветка `lr7/backend-auth`)
 - `298dbc2` — `LR7: implement form-data and exercises catalog endpoints` (ветка `lr7/backend-catalog`)
 - `0a8f2d9` — `LR7: document sprint 1 API and configure Render production env`
 - `416d7f6` — `LR7: configure app logging so local reset tokens reach server log`
-- `dac4e5b` — merge `lr7/backend-auth`; `15fc208` — merge `lr7/backend-catalog`
+- `f724ee6` — `LR7: add CORS Content-Range test and refine sprint 1 docs` (ветка `lr7/backend-sprint1-polish`)
+- `dac4e5b` — merge `lr7/backend-auth`; `15fc208` — merge `lr7/backend-catalog`; `f1e48ed` — merge `lr7/backend-sprint1-polish`
 
 **AI-Coach-mobile** (`master` = `707099a`):
 
@@ -233,7 +234,7 @@ npm start
 | `python -m alembic check` | **No new upgrade operations detected** (новых таблиц/миграций не требовалось) |
 | Живой Uvicorn smoke (порт 8001, отдельная БД `ai_coach_cli`) | **OK**: register → login → me → profile → form-data → exercises (search/filter/`Content-Range`) → exercise card → 404 → password-reset (токен из лога) → confirm → login новым паролем |
 | `docker compose config --quiet` | код 0; локальный Docker daemon недоступен, сборка образа/стек подтверждены job `docker` в CI (**success**) |
-| GitHub Actions backend run `49612189721` (push `15fc208`) | **success**: contract, test, sonar job success (скан **skipped** без секретов), docker success |
+| GitHub Actions backend run `49615890131` (push `f1e48ed`) | **success**: contract, test, sonar job success (скан **skipped** без секретов), docker success |
 | Mobile: `npm test` | **24 passed** (4 файла) |
 | Mobile: `npm run typecheck` | **0 ошибок** |
 | Mobile: `npx expo export --platform android` | **успешно** (644 модуля, Hermes-бандл 1.6 MB) |

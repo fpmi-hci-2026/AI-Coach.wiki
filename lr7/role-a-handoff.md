@@ -1,6 +1,6 @@
 # ЛР7, Спринт 0 — отчёт роли A для роли B (backend / mobile / API)
 
-> **Актуальный отчёт по Спринту 1:** [`role-a-sprint1-report.md`](role-a-sprint1-report.md) (backend `15fc208`, mobile `707099a`).
+> **Актуальный отчёт по Спринту 1:** [`role-a-sprint1-report.md`](role-a-sprint1-report.md) (backend `f1e48ed`, mobile `707099a`).
 
 **Дата:** 2026-12-15
 **От кого:** роль A (backend, mobile, контракт API, CI backend/mobile)

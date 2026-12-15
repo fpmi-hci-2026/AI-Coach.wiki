@@ -112,7 +112,7 @@
 # ЛР7 — журнал промптов и итоги Спринта 1 (роль A, backend + mobile)
 
 **Дата:** 2026-12-15
-**Репозитории:** `AI-Coach-backend` (`master` = `15fc208`), `AI-Coach-mobile` (`master` = `707099a`).
+**Репозитории:** `AI-Coach-backend` (`master` = `f1e48ed`), `AI-Coach-mobile` (`master` = `707099a`).
 **Область:** Спринт 1 по роли A — аутентификация/JWT/профиль/сброс пароля, справочники и каталог упражнений, API/unit-тесты, mobile-фундамент, документация, проверка CI/деплоя.
 
 ## 2.1. Исходный промпт (сокращённо)
@@ -161,7 +161,7 @@ mobile-навигацию/API-клиент/хранение токена/вхо�
 - **Контракт:** `validate_contract.py` — `paths=31 operations=44`, `Frozen contract problems: []`, `OpenAPI contract checks passed`; `openapi-spec-validator` — OK.
 - **Alembic:** `alembic upgrade head` на чистой `ai_coach_cli`, `alembic check` — «No new upgrade operations detected».
 - **Живой Uvicorn smoke** на отдельной БД `ai_coach_cli` (порт 8001): регистрация → вход → me → профиль → form-data → каталог (поиск/фильтр/`Content-Range`) → карточка → 404 → password-reset (токен из серверного лога) → confirm → старый пароль 401 → новый пароль 200 — **OK**.
-- **GitHub Actions backend:** run [`49612189721`](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/49612189721) (push `15fc208` в `master`) — **success**; jobs: контракт, тесты (PostgreSQL), SonarQube (скан **skipped** без секретов), Docker smoke (сборка образа, стек, проверки 2909 упражнений и администратора) — success.
+- **GitHub Actions backend:** run [`49615890131`](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/49615890131) (push `f1e48ed` в `master`) — **success**; jobs: контракт, тесты (PostgreSQL), SonarQube (скан **skipped** без секретов), Docker smoke (сборка образа, стек, проверки 2909 упражнений и администратора) — success.
 - **Mobile:** `npm test` — **24 passed**; `npm run typecheck` — 0 ошибок; `npx expo export --platform android` — успешно (644 модуля, Hermes-бандл 1.6 MB).
 - **GitHub Actions mobile:** run [`49614787003`](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/49614787003) (push `707099a` в `master`) — **success** (tests + typecheck; Sonar skipped без секретов).
 - **Docker:** `docker compose config --quiet` — код 0; локальный daemon недоступен, сборка подтверждена CI job `docker`.
@@ -169,14 +169,16 @@ mobile-навигацию/API-клиент/хранение токена/вхо�
 
 ## 2.5. Коммиты
 
-**AI-Coach-backend (`master` = `15fc208`):**
+**AI-Coach-backend (`master` = `f1e48ed`):**
 
 - `be26db6` — `LR7: implement auth, JWT, profile and password reset` (`lr7/backend-auth`)
 - `298dbc2` — `LR7: implement form-data and exercises catalog endpoints` (`lr7/backend-catalog`)
 - `0a8f2d9` — `LR7: document sprint 1 API and configure Render production env`
 - `416d7f6` — `LR7: configure app logging so local reset tokens reach server log`
+- `f724ee6` — `LR7: add CORS Content-Range test and refine sprint 1 docs` (`lr7/backend-sprint1-polish`)
 - `dac4e5b` — `LR7: merge backend auth and profile sprint 1`
 - `15fc208` — `LR7: merge backend catalog and docs sprint 1`
+- `f1e48ed` — `LR7: merge backend sprint 1 polish`
 
 **AI-Coach-mobile (`master` = `707099a`):**
 
