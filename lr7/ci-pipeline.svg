@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="Схема CI пайплайнов AI Coach">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4B5563"/>
+    </marker>
+    <style>
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #6B7280; }
+      .h { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .b { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #374151; }
+      .mono { font: 600 12px Consolas, monospace; fill: #1E40AF; }
+      .ok { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #166534; }
+      .warn { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #92400E; }
+      .box { fill: #FFFFFF; stroke: #D1D5DB; stroke-width: 1.5; rx: 12; }
+      .blue { fill: #EFF6FF; stroke: #BFDBFE; stroke-width: 1.5; rx: 10; }
+      .green { fill: #DCFCE7; stroke: #86EFAC; stroke-width: 1.5; rx: 10; }
+      .amber { fill: #FFFBEB; stroke: #FDE68A; stroke-width: 1.5; rx: 10; }
+      .gray { fill: #F3F4F6; stroke: #E5E7EB; stroke-width: 1.5; rx: 10; }
+    </style>
+  </defs>
+  <rect width="1100" height="560" fill="#F9FAFB"/>
+  <text x="32" y="42" class="title">Схема CI GitHub Actions для трёх репозиториев AI Coach</text>
+  <text x="32" y="64" class="subtitle">Проверки качества и тесты выполняются до сборки · последние прогоны на master — success</text>
+
+  <!-- Backend lane -->
+  <rect x="32" y="88" width="1036" height="136" class="box"/>
+  <text x="48" y="114" class="h">AI-Coach-backend · master 9bbf594 · run 50047975586</text>
+  <rect x="48" y="132" width="210" height="72" class="blue"/>
+  <text x="60" y="156" class="mono">1. contract</text>
+  <text x="60" y="176" class="b">openapi-spec-validator</text>
+  <text x="60" y="194" class="b">validate_contract.py</text>
+  <rect x="276" y="132" width="232" height="72" class="blue"/>
+  <text x="288" y="156" class="mono">2. test (PostgreSQL 16)</text>
+  <text x="288" y="176" class="b">alembic upgrade head · pytest</text>
+  <text x="288" y="194" class="b">87 passed · coverage 99,37 %</text>
+  <rect x="526" y="132" width="200" height="72" class="amber"/>
+  <text x="538" y="156" class="mono">3. sonar</text>
+  <text x="538" y="176" class="b">qualitygate.wait=true</text>
+  <text x="538" y="194" class="warn">скан пропущен (нет секретов)</text>
+  <rect x="744" y="132" width="308" height="72" class="green"/>
+  <text x="756" y="156" class="mono">4. docker (smoke)</text>
+  <text x="756" y="176" class="b">compose up --build --wait · /health</text>
+  <text x="756" y="194" class="b">/health/db · 2909 упражнений · admin</text>
+  <line x1="258" y1="168" x2="272" y2="168" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="508" y1="168" x2="522" y2="168" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="726" y1="168" x2="740" y2="168" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Web lane -->
+  <rect x="32" y="240" width="1036" height="136" class="box"/>
+  <text x="48" y="266" class="h">AI-Coach-web · master aa55a3f · run 50047987789</text>
+  <rect x="48" y="284" width="430" height="72" class="blue"/>
+  <text x="60" y="308" class="mono">1. quality</text>
+  <text x="60" y="328" class="b">npm ci · typecheck · lint</text>
+  <text x="60" y="346" class="b">test:coverage — 35 passed · 99,66 % строк</text>
+  <rect x="496" y="284" width="210" height="72" class="blue"/>
+  <text x="508" y="308" class="mono">2. build</text>
+  <text x="508" y="328" class="b">needs: quality</text>
+  <text x="508" y="346" class="b">next build · 11 маршрутов</text>
+  <rect x="724" y="284" width="328" height="72" class="amber"/>
+  <text x="736" y="308" class="mono">3. sonar</text>
+  <text x="736" y="328" class="b">needs: [quality, build] · coverage artifact</text>
+  <text x="736" y="346" class="warn">скан пропущен (нет секретов)</text>
+  <line x1="478" y1="320" x2="492" y2="320" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="706" y1="320" x2="720" y2="320" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Mobile lane -->
+  <rect x="32" y="392" width="1036" height="136" class="box"/>
+  <text x="48" y="418" class="h">AI-Coach-mobile · master d6f42aa · run 50047995341</text>
+  <rect x="48" y="436" width="430" height="72" class="blue"/>
+  <text x="60" y="460" class="mono">1. typecheck (tests + tsc)</text>
+  <text x="60" y="480" class="b">npm ci · npm test — 24 passed</text>
+  <text x="60" y="498" class="b">npm run typecheck — 0 ошибок</text>
+  <rect x="496" y="436" width="556" height="72" class="amber"/>
+  <text x="508" y="460" class="mono">2. sonar</text>
+  <text x="508" y="480" class="b">needs: [typecheck] · sonar.qualitygate.wait=true</text>
+  <text x="508" y="498" class="warn">скан пропущен (не заданы SONAR_TOKEN / SONAR_HOST_URL)</text>
+  <line x1="478" y1="472" x2="492" y2="472" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

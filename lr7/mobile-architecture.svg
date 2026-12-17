@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-label="Архитектура мобильного приложения AI Coach">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4B5563"/>
+    </marker>
+    <style>
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #6B7280; }
+      .h { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .b { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #374151; }
+      .mono { font: 600 12px Consolas, monospace; fill: #1E40AF; }
+      .ok { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #166534; }
+      .box { fill: #FFFFFF; stroke: #D1D5DB; stroke-width: 1.5; rx: 12; }
+      .blue { fill: #EFF6FF; stroke: #BFDBFE; stroke-width: 1.5; rx: 10; }
+      .green { fill: #DCFCE7; stroke: #86EFAC; stroke-width: 1.5; rx: 10; }
+      .amber { fill: #FFFBEB; stroke: #FDE68A; stroke-width: 1.5; rx: 10; }
+      .gray { fill: #F3F4F6; stroke: #E5E7EB; stroke-width: 1.5; rx: 10; }
+    </style>
+  </defs>
+  <rect width="1100" height="620" fill="#F9FAFB"/>
+  <text x="32" y="42" class="title">Архитектура мобильного приложения AI Coach</text>
+  <text x="32" y="64" class="subtitle">Expo ~58 · React Native 0.88 · TypeScript · expo-secure-store · Vitest</text>
+
+  <!-- Entry + providers -->
+  <rect x="32" y="88" width="1036" height="126" class="box"/>
+  <text x="48" y="114" class="h">Точка входа и провайдеры (App.tsx, src/)</text>
+  <rect x="48" y="130" width="196" height="66" class="gray"/>
+  <text x="60" y="154" class="mono">App.tsx</text>
+  <text x="60" y="176" class="b">точка входа Expo</text>
+  <rect x="264" y="130" width="230" height="66" class="blue"/>
+  <text x="276" y="154" class="mono">ThemeProvider</text>
+  <text x="276" y="176" class="b">токены · режим 55+ (1.16×)</text>
+  <rect x="514" y="130" width="250" height="66" class="blue"/>
+  <text x="526" y="154" class="mono">AuthProvider</text>
+  <text x="526" y="176" class="b">login/register/logout · me · 401</text>
+  <rect x="784" y="130" width="268" height="66" class="blue"/>
+  <text x="796" y="154" class="mono">RootNavigator</text>
+  <text x="796" y="176" class="b">splash → auth → нижние вкладки</text>
+  <line x1="244" y1="163" x2="260" y2="163" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="494" y1="163" x2="510" y2="163" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="764" y1="163" x2="780" y2="163" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Screens -->
+  <rect x="32" y="232" width="1036" height="196" class="box"/>
+  <text x="48" y="258" class="h">Экраны (src/screens/)</text>
+  <rect x="48" y="274" width="170" height="134" class="green"/>
+  <text x="60" y="298" class="mono">LoginScreen</text>
+  <text x="60" y="320" class="b">e-mail/пароль · валидация</text>
+  <text x="60" y="338" class="b">показ пароля</text>
+  <text x="60" y="356" class="b">восстановление пароля</text>
+  <text x="60" y="374" class="b">ошибки 400/401/422/429</text>
+  <text x="60" y="392" class="b">loading/disabled</text>
+  <rect x="234" y="274" width="170" height="134" class="green"/>
+  <text x="246" y="298" class="mono">RegisterScreen</text>
+  <text x="246" y="320" class="b">имя · e-mail · пароль</text>
+  <text x="246" y="338" class="b">подтверждение пароля</text>
+  <text x="246" y="356" class="b">валидация 8–128</text>
+  <text x="246" y="374" class="b">ошибки API</text>
+  <text x="246" y="392" class="b">автовход после 201</text>
+  <rect x="420" y="274" width="200" height="134" class="green"/>
+  <text x="432" y="298" class="mono">CatalogScreen</text>
+  <text x="432" y="320" class="b">поиск с задержкой 300 мс</text>
+  <text x="432" y="338" class="b">фильтры из form-data</text>
+  <text x="432" y="356" class="b">пагинация «Показать ещё»</text>
+  <text x="432" y="374" class="b">Content-Range total</text>
+  <text x="432" y="392" class="b">loading/error/empty</text>
+  <rect x="636" y="274" width="190" height="134" class="green"/>
+  <text x="648" y="298" class="mono">ExerciseDetailsScreen</text>
+  <text x="648" y="320" class="b">GET /api/exercises/{id}</text>
+  <text x="648" y="338" class="b">описание и метаданные</text>
+  <text x="648" y="356" class="b">флаги безопасности</text>
+  <text x="648" y="374" class="b">features: Spine_Load,</text>
+  <text x="648" y="392" class="b">Knee_Load, Overhead_Mvmt</text>
+  <rect x="842" y="274" width="210" height="134" class="green"/>
+  <text x="854" y="298" class="mono">ProfileScreen</text>
+  <text x="854" y="320" class="b">уровень · инвентарь</text>
+  <text x="854" y="338" class="b">ограничения из form-data</text>
+  <text x="854" y="356" class="b">PUT /api/users/me/profile</text>
+  <text x="854" y="374" class="b">сообщения успех/ошибка</text>
+  <text x="854" y="392" class="b">выход · переключатель 55+</text>
+
+  <!-- Data layer -->
+  <rect x="32" y="446" width="1036" height="146" class="box"/>
+  <text x="48" y="472" class="h">Слой данных и безопасность</text>
+  <rect x="48" y="488" width="310" height="86" class="amber"/>
+  <text x="60" y="512" class="mono">src/api/client.ts · index.ts</text>
+  <text x="60" y="534" class="b">fetch-клиент по OpenAPI: auth, profile, form-data, exercises</text>
+  <text x="60" y="552" class="b">ApiError: detail строкой/массивом 422 · Bearer JWT</text>
+  <rect x="378" y="488" width="310" height="86" class="amber"/>
+  <text x="390" y="512" class="mono">auth/tokenStorage.ts · storage/secureStorage.ts</text>
+  <text x="390" y="534" class="b">expo-secure-store: Keychain / Android Keystore</text>
+  <text x="390" y="552" class="b">fallback в память · ключ ai-coach.access_token</text>
+  <rect x="708" y="488" width="344" height="86" class="green"/>
+  <text x="720" y="512" class="h">Backend REST API (FastAPI)</text>
+  <text x="720" y="534" class="b">EXPO_PUBLIC_API_URL · http://localhost:8000</text>
+  <text x="720" y="552" class="b">Android-эмулятор: http://10.0.2.2:8000</text>
+</svg>

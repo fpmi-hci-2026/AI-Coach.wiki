@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-label="Схема Docker-стека AI Coach">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4B5563"/>
+    </marker>
+    <style>
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #6B7280; }
+      .h { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .b { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #374151; }
+      .mono { font: 600 12px Consolas, monospace; fill: #1E40AF; }
+      .box { fill: #FFFFFF; stroke: #D1D5DB; stroke-width: 1.5; rx: 12; }
+      .blue { fill: #EFF6FF; stroke: #BFDBFE; stroke-width: 1.5; rx: 10; }
+      .green { fill: #DCFCE7; stroke: #86EFAC; stroke-width: 1.5; rx: 10; }
+      .amber { fill: #FFFBEB; stroke: #FDE68A; stroke-width: 1.5; rx: 10; }
+      .gray { fill: #F3F4F6; stroke: #E5E7EB; stroke-width: 1.5; rx: 10; }
+    </style>
+  </defs>
+  <rect width="1000" height="440" fill="#F9FAFB"/>
+  <text x="32" y="42" class="title">Docker-стек AI Coach</text>
+  <text x="32" y="64" class="subtitle">docker-compose.yml (backend + PostgreSQL) · Dockerfile web (standalone Next.js) · CI job docker</text>
+
+  <rect x="32" y="88" width="936" height="184" class="box"/>
+  <text x="48" y="114" class="h">Локальный / CI стек docker compose</text>
+  <rect x="48" y="132" width="340" height="118" class="blue"/>
+  <text x="60" y="156" class="mono">api · Dockerfile · appuser</text>
+  <text x="60" y="178" class="b">entrypoint:</text>
+  <text x="60" y="196" class="b">alembic upgrade head → seed_db.py</text>
+  <text x="60" y="214" class="b">→ import_csv.py --if-empty → uvicorn</text>
+  <text x="60" y="232" class="b">порт 8000 · healthcheck /health</text>
+  <line x1="388" y1="190" x2="444" y2="190" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="392" y="180" class="b">SQL</text>
+  <rect x="448" y="132" width="500" height="118" class="green"/>
+  <text x="460" y="156" class="mono">db · postgres:16-alpine</text>
+  <text x="460" y="178" class="b">порт 5432 · volume pgdata</text>
+  <text x="460" y="196" class="b">14 таблиц · 2909 упражнений · 12 equipment</text>
+  <text x="460" y="214" class="b">3 injuries · 12 слов сложности · admin + user</text>
+  <text x="460" y="232" class="b">smoke CI: SELECT count(*) FROM exercises = 2909</text>
+
+  <rect x="32" y="292" width="456" height="116" class="box"/>
+  <text x="48" y="318" class="h">Веб-контейнер</text>
+  <rect x="48" y="332" width="424" height="60" class="amber"/>
+  <text x="60" y="356" class="mono">Dockerfile web · node:22-alpine · multi-stage</text>
+  <text x="60" y="374" class="b">next build (standalone) · пользователь nextjs · порт 3000</text>
+
+  <rect x="520" y="292" width="448" height="116" class="box"/>
+  <text x="536" y="318" class="h">Облачная конфигурация</text>
+  <rect x="536" y="332" width="416" height="60" class="blue"/>
+  <text x="548" y="356" class="mono">render.yaml · Render.com (Docker, free, frankfurt)</text>
+  <text x="548" y="374" class="b">healthCheckPath /health · APP_ENV=production · RATE_LIMIT_* · CORS_ORIGINS</text>
+</svg>

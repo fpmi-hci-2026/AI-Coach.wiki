@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" role="img" aria-label="Архитектура backend AI Coach">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4B5563"/>
+    </marker>
+    <style>
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #6B7280; }
+      .h { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .b { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #374151; }
+      .mono { font: 500 12px Consolas, monospace; fill: #1E40AF; }
+      .box { fill: #FFFFFF; stroke: #D1D5DB; stroke-width: 1.5; rx: 12; }
+      .blue { fill: #EFF6FF; stroke: #BFDBFE; stroke-width: 1.5; rx: 12; }
+      .green { fill: #DCFCE7; stroke: #86EFAC; stroke-width: 1.5; rx: 12; }
+      .amber { fill: #FFFBEB; stroke: #FDE68A; stroke-width: 1.5; rx: 12; }
+      .gray { fill: #F3F4F6; stroke: #E5E7EB; stroke-width: 1.5; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1100" height="640" fill="#F9FAFB"/>
+  <text x="32" y="42" class="title">Архитектура серверной части AI Coach</text>
+  <text x="32" y="64" class="subtitle">FastAPI · PostgreSQL 16 · SQLAlchemy 2 · Alembic · JWT · Docker / Render</text>
+
+  <!-- Clients -->
+  <text x="32" y="103" class="h">Клиенты и потребители API</text>
+  <rect x="32" y="116" width="220" height="80" class="blue"/>
+  <text x="48" y="142" class="h">Веб-приложение</text>
+  <text x="48" y="163" class="b">Next.js 16 · React 19</text>
+  <text x="48" y="181" class="b">JWT в Authorization: Bearer</text>
+  <rect x="268" y="116" width="220" height="80" class="blue"/>
+  <text x="284" y="142" class="h">Мобильное приложение</text>
+  <text x="284" y="163" class="b">Expo · React Native</text>
+  <text x="284" y="181" class="b">expo-secure-store</text>
+  <rect x="504" y="116" width="200" height="80" class="gray"/>
+  <text x="520" y="142" class="h">Swagger UI / curl</text>
+  <text x="520" y="163" class="b">/docs · /openapi.json</text>
+  <text x="520" y="181" class="b">31 путь / 44 операции</text>
+
+  <!-- Arrow to API -->
+  <line x1="380" y1="196" x2="380" y2="246" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="392" y="225" class="b">HTTP/JSON · CORS · Content-Range · JWT Bearer</text>
+
+  <!-- API layer -->
+  <rect x="32" y="250" width="1036" height="160" class="box"/>
+  <text x="48" y="278" class="h">FastAPI: app/api/</text>
+  <rect x="48" y="294" width="228" height="98" class="blue"/>
+  <text x="62" y="318" class="mono">app/api/users.py</text>
+  <text x="62" y="340" class="b">register · login · me</text>
+  <text x="62" y="358" class="b">PUT /me/profile</text>
+  <text x="62" y="376" class="b">password-reset / confirm</text>
+  <rect x="292" y="294" width="228" height="98" class="blue"/>
+  <text x="306" y="318" class="mono">app/api/workouts.py</text>
+  <text x="306" y="340" class="b">GET /api/workouts/form-data</text>
+  <text x="306" y="358" class="b">muscles · equipment · injuries</text>
+  <text x="306" y="376" class="b">levels · types</text>
+  <rect x="536" y="294" width="228" height="98" class="blue"/>
+  <text x="550" y="318" class="mono">app/api/exercises.py</text>
+  <text x="550" y="340" class="b">GET /api/exercises</text>
+  <text x="550" y="358" class="b">q · фильтры · skip/limit</text>
+  <text x="550" y="376" class="b">Content-Range · карточка</text>
+  <rect x="780" y="294" width="272" height="98" class="gray"/>
+  <text x="794" y="318" class="mono">app/api/health.py · deps.py</text>
+  <text x="794" y="340" class="b">/health · /health/db (SELECT 1)</text>
+  <text x="794" y="358" class="b">get_current_user · require_admin</text>
+  <text x="794" y="376" class="b">CORS expose_headers Content-Range</text>
+
+  <!-- Arrow services -->
+  <line x1="380" y1="414" x2="380" y2="452" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Services/Core -->
+  <rect x="32" y="456" width="1036" height="150" class="box"/>
+  <text x="48" y="484" class="h">Сервисы, безопасность и данные</text>
+  <rect x="48" y="500" width="240" height="88" class="amber"/>
+  <text x="62" y="524" class="h">app/core/</text>
+  <text x="62" y="545" class="b">config (pydantic-settings)</text>
+  <text x="62" y="563" class="b">security: bcrypt · JWT HS256</text>
+  <text x="62" y="581" class="b">rate_limit: 429 (20 / 60 c)</text>
+  <rect x="304" y="500" width="230" height="88" class="amber"/>
+  <text x="318" y="524" class="h">app/services/ + schemas/</text>
+  <text x="318" y="545" class="b">users: регистрация, профиль,</text>
+  <text x="318" y="563" class="b">сброс пароля (SHA-256 токен)</text>
+  <text x="318" y="581" class="b">catalog: поиск и фильтры</text>
+  <rect x="550" y="500" width="230" height="88" class="green"/>
+  <text x="564" y="524" class="h">PostgreSQL 16</text>
+  <text x="564" y="545" class="b">14 таблиц · users, exercises,</text>
+  <text x="564" y="563" class="b">equipment, injuries, feedback…</text>
+  <text x="564" y="581" class="b">2909 упражнений · 34 features</text>
+  <rect x="796" y="500" width="256" height="88" class="gray"/>
+  <text x="810" y="524" class="h">Alembic 0001_initial_schema</text>
+  <text x="810" y="545" class="b">SQLAlchemy 2 · upsert импорт</text>
+  <text x="810" y="563" class="b">seed: 12 equipment · 3 injuries</text>
+  <text x="810" y="581" class="b">12 слов · admin + user</text>
+
+  <line x1="222" y1="544" x2="300" y2="544" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="538" y1="544" x2="546" y2="544" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="784" y1="544" x2="792" y2="544" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
