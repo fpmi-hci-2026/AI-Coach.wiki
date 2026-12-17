@@ -122,4 +122,27 @@ python -m pytest -q --cov=app --cov-fail-under=60
 
 ---
 
+## 6. Облачное развёртывание (Render)
+
+Backend и PostgreSQL развёрнуты в Render:
+- сервис: [https://ai-coach-backend-8im3.onrender.com](https://ai-coach-backend-8im3.onrender.com);
+- база данных: PostgreSQL в Render, подключение через `DATABASE_URL` (схема `postgresql+pg8000://`);
+- при старте контейнера выполняются миграции Alembic, seed и импорт 2909 упражнений;
+- в `CORS_ORIGINS` добавлен домен web на Vercel.
+
+![Swagger UI backend на Render](lr7/screenshots/live-backend-docs.png)
+
+*Рисунок 3. Развёрнутый на Render backend: Swagger UI `/docs`.*
+
+| Проверка | Результат |
+| --- | --- |
+| `GET /health` | 200, `{"status":"ok","version":"1.0.0"}` |
+| `GET /health/db` | 200, `{"status":"ok","database":"ok"}` |
+| `GET /api/workouts/form-data` | 200, справочники мышц, инвентаря, ограничений, уровней и типов |
+| `GET /api/exercises?skip=0&limit=1` | 200, `Content-Range: exercises 0-0/2909` |
+| `GET /docs` | 200, Swagger UI |
+| CORS с `Origin: https://ai-coach-web-tau.vercel.app` | 200, `Access-Control-Allow-Origin` и `Access-Control-Expose-Headers: Content-Range` присутствуют |
+
+---
+
 **Связанные страницы:** [[Лабораторная-7]] · [[API проекта (ЛР4)|API проекта]] · [[Логическая и физическая модель БД (ЛР4)|Логическая и физическая модель БД]] · [[Веб-приложение AI Coach]] · [[Мобильное приложение AI Coach]] · [[Инфраструктура и CI AI Coach]]

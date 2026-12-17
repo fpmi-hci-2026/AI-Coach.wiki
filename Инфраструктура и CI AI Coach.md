@@ -13,7 +13,7 @@
 | Репозиторий | Порядок job | Что проверяется | Последний прогон на `master` | Итог |
 | --- | --- | --- | --- | --- |
 | [AI-Coach-backend](https://github.com/fpmi-hci-2026/AI-Coach-backend) | `contract` → `test` → `sonar` → `docker` | OpenAPI-валидация и `validate_contract.py`; PostgreSQL 16, Alembic, 87 pytest-тестов, покрытие ≥ 60 %; SonarQube; сборка образа и smoke стека | [50047975586](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/50047975586) (`9bbf594`) | success |
-| [AI-Coach-web](https://github.com/fpmi-hci-2026/AI-Coach-web) | `quality` → `sonar` → `build` | `typecheck`, `lint`, 35 тестов с покрытием, артефакт `coverage`; SonarQube; `next build` | [50068701573](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50068701573) (`5ea7891`) | success |
+| [AI-Coach-web](https://github.com/fpmi-hci-2026/AI-Coach-web) | `quality` → `sonar` → `build` | `typecheck`, `lint`, 35 тестов с покрытием, артефакт `coverage`; SonarQube; `next build` | [50079193232](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50079193232) (`fababff`) | success |
 | [AI-Coach-mobile](https://github.com/fpmi-hci-2026/AI-Coach-mobile) | `typecheck` → `sonar` | `npm test` (24 теста), `tsc --noEmit`; SonarQube | [50047995341](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/50047995341) (`d6f42aa`) | success |
 
 Все workflow запускаются на `push` в `master`, `main`, `develop`, `lab*`, `feature/**`, на `pull_request` и вручную (`workflow_dispatch`), с `concurrency` и минимальными правами `contents: read`.
@@ -85,10 +85,22 @@
 | Проверка | Результат | Доказательство |
 | --- | --- | --- |
 | CI backend | `contract`, `test`, `sonar` (скан пропущен), `docker` — success | [run 50047975586](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/50047975586) |
-| CI web | `quality`, `sonar` (скан пропущен), `build` — success | [run 50068701573](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50068701573) |
+| CI web | `quality`, `sonar` (скан пропущен), `build` — success | [run 50079193232](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50079193232) |
 | CI mobile | `typecheck`, `sonar` (скан пропущен) — success | [run 50047995341](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/50047995341) |
 | Docker backend | образ собран, стек `api` + PostgreSQL поднят, `/health`, `/health/db`, 2909 упражнений, администратор | CI job `docker` backend |
 | Docker compose config | без ошибок | CI job `docker`, шаг `docker compose config --quiet` |
+
+---
+
+## 4. Облачное развёртывание
+
+| Компонент | Сервис | URL | Проверка |
+| --- | --- | --- | --- |
+| Backend | Render (Docker web service) | [https://ai-coach-backend-8im3.onrender.com](https://ai-coach-backend-8im3.onrender.com) | `/health` — 200, `/health/db` — 200, `/docs` — 200, `/api/exercises?skip=0&limit=1` — 200 (`Content-Range: exercises 0-0/2909`) |
+| PostgreSQL | Render PostgreSQL | внутреннее подключение через `DATABASE_URL` | `/health/db` — `{"status":"ok","database":"ok"}` |
+| Web | Vercel (Next.js) | [https://ai-coach-web-tau.vercel.app](https://ai-coach-web-tau.vercel.app) | HTTP 200; `NEXT_PUBLIC_API_URL` указывает на Render backend; CORS с доменом Vercel подтверждён |
+
+Конфигурация backend для Render находится в [render.yaml](https://github.com/fpmi-hci-2026/AI-Coach-backend/blob/master/render.yaml); при старте контейнера выполняются миграции, seed и импорт 2909 упражнений. Web развёрнут из репозитория `AI-Coach-web`, переменная `NEXT_PUBLIC_API_URL` задана в настройках проекта Vercel.
 
 ---
 

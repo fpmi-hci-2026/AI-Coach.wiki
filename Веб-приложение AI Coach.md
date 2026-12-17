@@ -6,21 +6,23 @@
 
 ## 1. Скриншоты работающего интерфейса
 
-![Главная страница веб-приложения](lr7/screenshots/web-home.png)
+Скриншоты сняты с веб-приложения, развёрнутого на Vercel: [https://ai-coach-web-tau.vercel.app](https://ai-coach-web-tau.vercel.app).
 
-*Рисунок 1. Лендинг веб-приложения (`/`): hero-блок, описание возможностей, кнопки входа и регистрации, карточки преимуществ.*
+![Главная страница веб-приложения](lr7/screenshots/live-web-home.png)
 
-![Страница входа](lr7/screenshots/web-login.png)
+*Рисунок 1. Лендинг веб-приложения (`/`) на Vercel: hero-блок, описание возможностей, кнопки входа и регистрации, карточки преимуществ.*
+
+![Страница входа](lr7/screenshots/live-web-login.png)
 
 *Рисунок 2. Страница входа (`/login`): поля e-mail и пароля, валидация, ссылка на регистрацию.*
 
-![Страница регистрации](lr7/screenshots/web-register.png)
+![Страница регистрации](lr7/screenshots/live-web-register.png)
 
 *Рисунок 3. Страница регистрации (`/register`): имя, e-mail, пароль с подсказкой о минимальной длине 8 символов.*
 
-![Страница входа на мобильном разрешении](lr7/screenshots/web-login-375.png)
+![Страница входа на мобильном разрешении](lr7/screenshots/live-web-login-375.png)
 
-*Рисунок 4. Адаптивная верстка страницы входа при ширине окна 375 px.*
+*Рисунок 4. Адаптивная верстка страницы входа на Vercel при ширине окна 375 px.*
 
 ---
 
@@ -90,7 +92,8 @@
 | `npm run test` | 4 файла, **35 passed**: API-клиент (17), валидация (10), авторизация/ошибки/хранилище (6), подписи (2) |
 | `npm run test:coverage` | покрытие `src/lib/**`: statements 99,66 %, branches 98,79 %, functions 100 %, lines 99,66 %; порог 60 % в `vitest.config.ts` |
 | `npm run build` | успешно, 11 маршрутов |
-| CI web | run [50068701573](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50068701573) на `master` = `5ea7891` — **success** (`quality`, `sonar`, `build`) |
+| CI web | run [50079193232](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50079193232) на `master` = `fababff` — **success** (`quality`, `sonar`, `build`; шаг Sonar-сканирования пропущен без секретов) |
+| Облачное развёртывание | Vercel: [https://ai-coach-web-tau.vercel.app](https://ai-coach-web-tau.vercel.app) — HTTP 200; `NEXT_PUBLIC_API_URL` указывает на Render backend; CORS с доменом Vercel подтверждён (`Access-Control-Allow-Origin`, `Access-Control-Expose-Headers: Content-Range`) | скриншоты раздела 1; проверка `curl` |
 
 **CI web** ([.github/workflows/ci.yml](https://github.com/fpmi-hci-2026/AI-Coach-web/blob/master/.github/workflows/ci.yml)):
 
