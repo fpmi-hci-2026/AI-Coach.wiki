@@ -16,8 +16,5 @@
 | [`data/README.md`](data/README.md) | Шаблоны CSV, синтетические CSV, сводка расчётов |
 | [`scripts/recalc.py`](scripts/recalc.py) | Пересчёт SUS, task success, time-on-task, card sort, TreeJack, ожиданий |
 | [`scripts/goms_tlm.py`](scripts/goms_tlm.py) | Пересчёт 12 моделей GOMS и 4 моделей TLM |
-| [`manifest.md`](manifest.md) | Манифест ЛР6: хеши, ветки, коммиты, вклад |
-| [`questions.md`](questions.md) | Открытые вопросы к роли A и студенту |
-| [`prompts.md`](prompts.md) | Журнал промптов ИИ |
 
 > Все файлы `preliminary_synthetic_*` — **не результаты реального опроса**. Перед защитой заменить реальными данными `*_template.csv` → `real_*.csv`, пересчитать `recalc.py` и обновить `report-draft.md`.
