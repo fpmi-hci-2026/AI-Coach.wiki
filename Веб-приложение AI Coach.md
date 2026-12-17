@@ -90,13 +90,13 @@
 | `npm run test` | 4 файла, **35 passed**: API-клиент (17), валидация (10), авторизация/ошибки/хранилище (6), подписи (2) |
 | `npm run test:coverage` | покрытие `src/lib/**`: statements 99,66 %, branches 98,79 %, functions 100 %, lines 99,66 %; порог 60 % в `vitest.config.ts` |
 | `npm run build` | успешно, 11 маршрутов |
-| CI web | run [50047987789](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50047987789) на `master` = `aa55a3f` — **success** (`quality`, `build`, `sonar`) |
+| CI web | run [50068701573](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50068701573) на `master` = `5ea7891` — **success** (`quality`, `sonar`, `build`) |
 
 **CI web** ([.github/workflows/ci.yml](https://github.com/fpmi-hci-2026/AI-Coach-web/blob/master/.github/workflows/ci.yml)):
 
 1. `quality` — `npm ci`, `typecheck`, `lint`, `test:coverage`, публикация артефакта `coverage`;
-2. `build` — `needs: quality`, `npm ci`, `npm run build`;
-3. `sonar` — скачивает покрытие и при наличии секретов `SONAR_TOKEN`/`SONAR_HOST_URL` запускает `SonarSource/sonarqube-scan-action@v5` с `sonar.qualitygate.wait=true`; в последнем прогоне секреты не заданы — шаг сканирования пропущен.
+2. `sonar` — `needs: quality`; скачивает покрытие и при наличии секретов `SONAR_TOKEN`/`SONAR_HOST_URL` запускает `SonarSource/sonarqube-scan-action@v5` с `sonar.qualitygate.wait=true`; в последнем прогоне секреты не заданы — шаг сканирования пропущен;
+3. `build` — `needs: [quality, sonar]`; `npm ci`, `npm run build` (сборка выполняется только после проверки качества и тестов).
 
 ---
 

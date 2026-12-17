@@ -47,19 +47,19 @@
 
   <!-- Web lane -->
   <rect x="32" y="240" width="1036" height="136" class="box"/>
-  <text x="48" y="266" class="h">AI-Coach-web · master aa55a3f · run 50047987789</text>
+  <text x="48" y="266" class="h">AI-Coach-web · master 5ea7891 · run 50068701573</text>
   <rect x="48" y="284" width="430" height="72" class="blue"/>
   <text x="60" y="308" class="mono">1. quality</text>
   <text x="60" y="328" class="b">npm ci · typecheck · lint</text>
   <text x="60" y="346" class="b">test:coverage — 35 passed · 99,66 % строк</text>
-  <rect x="496" y="284" width="210" height="72" class="blue"/>
-  <text x="508" y="308" class="mono">2. build</text>
-  <text x="508" y="328" class="b">needs: quality</text>
-  <text x="508" y="346" class="b">next build · 11 маршрутов</text>
-  <rect x="724" y="284" width="328" height="72" class="amber"/>
-  <text x="736" y="308" class="mono">3. sonar</text>
-  <text x="736" y="328" class="b">needs: [quality, build] · coverage artifact</text>
-  <text x="736" y="346" class="warn">скан пропущен (нет секретов)</text>
+  <rect x="496" y="284" width="210" height="72" class="amber"/>
+  <text x="508" y="308" class="mono">2. sonar</text>
+  <text x="508" y="328" class="b">needs: quality · coverage</text>
+  <text x="508" y="346" class="warn">скан пропущен (нет секретов)</text>
+  <rect x="724" y="284" width="328" height="72" class="green"/>
+  <text x="736" y="308" class="mono">3. build</text>
+  <text x="736" y="328" class="b">needs: [quality, sonar]</text>
+  <text x="736" y="346" class="b">next build · 11 маршрутов</text>
   <line x1="478" y1="320" x2="492" y2="320" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
   <line x1="706" y1="320" x2="720" y2="320" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
 

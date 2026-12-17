@@ -13,7 +13,7 @@
 | Репозиторий | Порядок job | Что проверяется | Последний прогон на `master` | Итог |
 | --- | --- | --- | --- | --- |
 | [AI-Coach-backend](https://github.com/fpmi-hci-2026/AI-Coach-backend) | `contract` → `test` → `sonar` → `docker` | OpenAPI-валидация и `validate_contract.py`; PostgreSQL 16, Alembic, 87 pytest-тестов, покрытие ≥ 60 %; SonarQube; сборка образа и smoke стека | [50047975586](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/50047975586) (`9bbf594`) | success |
-| [AI-Coach-web](https://github.com/fpmi-hci-2026/AI-Coach-web) | `quality` → `build` → `sonar` | `typecheck`, `lint`, 35 тестов с покрытием, артефакт `coverage`; `next build`; SonarQube | [50047987789](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50047987789) (`aa55a3f`) | success |
+| [AI-Coach-web](https://github.com/fpmi-hci-2026/AI-Coach-web) | `quality` → `sonar` → `build` | `typecheck`, `lint`, 35 тестов с покрытием, артефакт `coverage`; SonarQube; `next build` | [50068701573](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50068701573) (`5ea7891`) | success |
 | [AI-Coach-mobile](https://github.com/fpmi-hci-2026/AI-Coach-mobile) | `typecheck` → `sonar` | `npm test` (24 теста), `tsc --noEmit`; SonarQube | [50047995341](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/50047995341) (`d6f42aa`) | success |
 
 Все workflow запускаются на `push` в `master`, `main`, `develop`, `lab*`, `feature/**`, на `pull_request` и вручную (`workflow_dispatch`), с `concurrency` и минимальными правами `contents: read`.
@@ -35,7 +35,7 @@
 
 ### 1.2. Web и mobile CI
 
-- **Web:** job `quality` выполняет `npm ci`, `typecheck`, `lint`, `test:coverage` и сохраняет `coverage/`; job `build` (`needs: quality`) выполняет `npm ci` и `npm run build`; job `sonar` (`needs: [quality, build]`) скачивает покрытие и запускает сканирование при наличии секретов.
+- **Web:** job `quality` выполняет `npm ci`, `typecheck`, `lint`, `test:coverage` и сохраняет `coverage/`; job `sonar` (`needs: quality`) скачивает покрытие и запускает сканирование при наличии секретов; job `build` (`needs: [quality, sonar]`) выполняет `npm ci` и `npm run build` — сборка запускается только после проверки качества и тестов.
 - **Mobile:** job `typecheck` выполняет `npm ci`, `npm test`, `npm run typecheck`; job `sonar` (`needs: [typecheck]`) запускает сканирование при наличии секретов.
 
 ### 1.3. SonarQube
@@ -85,7 +85,7 @@
 | Проверка | Результат | Доказательство |
 | --- | --- | --- |
 | CI backend | `contract`, `test`, `sonar` (скан пропущен), `docker` — success | [run 50047975586](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/50047975586) |
-| CI web | `quality`, `build`, `sonar` (скан пропущен) — success | [run 50047987789](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50047987789) |
+| CI web | `quality`, `sonar` (скан пропущен), `build` — success | [run 50068701573](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50068701573) |
 | CI mobile | `typecheck`, `sonar` (скан пропущен) — success | [run 50047995341](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/50047995341) |
 | Docker backend | образ собран, стек `api` + PostgreSQL поднят, `/health`, `/health/db`, 2909 упражнений, администратор | CI job `docker` backend |
 | Docker compose config | без ошибок | CI job `docker`, шаг `docker compose config --quiet` |
