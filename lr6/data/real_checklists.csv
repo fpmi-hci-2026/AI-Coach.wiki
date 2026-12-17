@@ -1,0 +1,101 @@
+checklist_id,item_id,platform,critical,result,comment,data_status
+web,W01,web,0,Да,"Экраны каталога, генератора, истории и админки доступны из навигации",real_or_coded
+web,W02,web,0,Да,Верхнее меню и переключатель экранов очевидны,real_or_coded
+web,W03,web,1,Да,"Активная кнопка подсвечена, у экранов есть заголовок",real_or_coded
+web,W04,web,0,Да,Все основные разделы в верхнем меню,real_or_coded
+web,W05,web,0,Нет,Пункт «Генератор» ведёт на экран с заголовком «AI Фитнес-Тренер»,real_or_coded
+web,W06,web,0,Да,Клик по логотипу открывает каталог,real_or_coded
+web,W07,web,0,Да,Поле поиска с placeholder на экране каталога,real_or_coded
+web,W08,web,0,Да,Активный пункт выделен фоном и подчёркиванием,real_or_coded
+web,W09,web,0,Да,Общие контейнеры и отступы,real_or_coded
+web,W10,web,1,Да,"На экранах один H1, секции оформлены H2/H3",real_or_coded
+web,W11,web,1,Да,Адаптивная вёрстка и медиазапросы для 6 разрешений,real_or_coded
+web,W12,web,0,Да,Основные кнопки выделены цветом,real_or_coded
+web,W13,web,0,Да,Карточки и панели сгруппированы,real_or_coded
+web,W14,web,0,Нет,Есть только пустой результат поиска; состояний загрузки и ошибки нет,real_or_coded
+web,W15,web,0,Нет,Подписи «Заменить (Скип)» и оценка без пояснения шкалы вызывают вопросы,real_or_coded
+web,W16,web,0,Да,Ошибок не выявлено,real_or_coded
+web,W17,web,0,Да,"Длительность в минутах, мышцы и инвентарь подписаны",real_or_coded
+web,W18,web,0,Да,Модальное окно «Почему рекомендовано?» содержит объяснение XAI,real_or_coded
+web,W19,web,1,Нет,Поля входа используют только placeholder без `<label>`,real_or_coded
+web,W20,web,1,Нет,Валидация и ARIA-атрибуты ошибок отсутствуют,real_or_coded
+web,W21,web,0,Нет,Формы прототипа не проверяют заполнение полей,real_or_coded
+web,W22,web,0,Нет,"В подсказке указано «не менее 6 символов», проверки нет",real_or_coded
+web,W23,web,0,Нет,"Текст кнопок понятен, но состояний загрузки/disabled нет",real_or_coded
+web,W24,web,0,Нет,"Модалка закрывается кнопкой и фоном, Escape не обрабатывается, фокус не удерживается",real_or_coded
+web,W25,web,0,Нет,"Чипы инвентаря не участвуют в фильтрации `renderCatalog()`, сброс не снимает их выделение",real_or_coded
+web,W26,web,0,Н/П,Пагинация не моделируется в прототипе ЛР5,real_or_coded
+web,W27,web,0,Нет,Замена выполняется без подтверждения и не помечает упражнение как пропущенное,real_or_coded
+web,W28,web,1,Да,Палитра Style Guide ЛР5 рассчитана на WCAG AA,real_or_coded
+web,W29,web,1,Нет,Кликабельные чипы и ссылки сделаны через `span` с `onclick`,real_or_coded
+web,W30,web,1,Нет,Стили `:focus-visible` не заданы,real_or_coded
+web,W31,web,0,Нет,Skip-link отсутствует,real_or_coded
+web,W32,web,0,Н/П,Растровых изображений в прототипе нет,real_or_coded
+web,W33,web,1,Нет,Часть чипов и текстовых ссылок меньше 44 px по высоте,real_or_coded
+web,W34,web,0,Нет,Медиазапрос `prefers-reduced-motion` не используется,real_or_coded
+web,W35,web,0,Да,Бейджи содержат текст и значки,real_or_coded
+web,W36,web,0,Нет,Используются эмодзи вместо набора Lucide,real_or_coded
+web,W37,web,0,Н/П,Изображений в прототипе нет,real_or_coded
+web,W38,web,0,Да,"`font-family: 'Inter', -apple-system, …`",real_or_coded
+web,W39,web,0,Нет,"`clamp()` не используется, размеры заданы в px",real_or_coded
+web,W40,web,0,Да,Мобильное меню не перекрывает контент; нижней фиксированной навигации на web нет,real_or_coded
+web,W41,web,0,Н/П,Прототип не обращается к API,real_or_coded
+web,W42,web,0,Да,Есть сообщение «Ничего не найдено» и кнопка сброса,real_or_coded
+web,W43,web,0,Н/П,Необратимых действий в прототипе нет,real_or_coded
+web,W44,web,0,Н/П,Сессия и токены в прототипе не моделируются,real_or_coded
+web,W45,web,0,Н/П,Запросов к серверу в прототипе нет,real_or_coded
+web,W46,web,1,Да,Статический HTML/CSS/JS без платформенных зависимостей,real_or_coded
+web,W47,web,0,Да,"Локальный файл, мгновенная реакция",real_or_coded
+web,W48,web,0,Н/П,Переключение экранов работает; отдельные маршруты и 404 в прототипе не моделируются,real_or_coded
+web,W49,web,1,Нет,Роли не проверяются: экран админки доступен любому пользователю,real_or_coded
+web,W50,web,0,Да,Ошибок JS при переключении экранов не выявлено,real_or_coded
+mobile,M01,mobile,1,Да,"Вкладки «Генератор», «Каталог», «История», «Профиль»",real_or_coded
+mobile,M02,mobile,1,Да,В `switchMobScreen()` нижний таб-бар скрывается на экране выполнения,real_or_coded
+mobile,M03,mobile,0,Да,Активная вкладка получает класс `active`,real_or_coded
+mobile,M04,mobile,0,Да,Заголовок в шапке обновляется по экрану,real_or_coded
+mobile,M05,mobile,0,Да,Кнопка «← Назад» и крестик в шторке,real_or_coded
+mobile,M06,mobile,0,Да,Поле поиска и кнопка «Фильтр» в шапке каталога,real_or_coded
+mobile,M07,mobile,0,Да,`renderMobCatalog()` пересчитывает счётчик и FAB,real_or_coded
+mobile,M08,mobile,0,Да,Основные экраны доступны из таб-бара и шапки,real_or_coded
+mobile,M09,mobile,1,Да,Макет фиксированной ширины устройства с масштабированием в браузере,real_or_coded
+mobile,M10,mobile,1,Да,У контента предусмотрен нижний отступ 76 px,real_or_coded
+mobile,M11,mobile,1,Нет,`env(safe-area-inset-*)` в стилях отсутствует,real_or_coded
+mobile,M12,mobile,0,Да,Карточки на всю ширину экрана,real_or_coded
+mobile,M13,mobile,0,Да,Заголовки и секции выражены,real_or_coded
+mobile,M14,mobile,0,Да,"Есть режимы устройств, включая iPad mini/Pro с боковой навигацией",real_or_coded
+mobile,M15,mobile,0,Да,Тексты лаконичны,real_or_coded
+mobile,M16,mobile,0,Да,Ошибок не выявлено,real_or_coded
+mobile,M17,mobile,0,Да,"Оценка выводится как «★ N / 10», длительность в минутах",real_or_coded
+mobile,M18,mobile,1,Да,Зелёный/жёлтый баннер безопасности на экране каталога и чип ограничения,real_or_coded
+mobile,M19,mobile,1,Нет,Чипы `.m-chip` имеют высоту около 27 px,real_or_coded
+mobile,M20,mobile,0,Нет,Соседние чипы расположены с зазором 6–8 px,real_or_coded
+mobile,M21,mobile,0,Нет,"Закрытие по фону/крестику есть, свайп и удержание фокуса не реализованы",real_or_coded
+mobile,M22,mobile,0,Нет,Размер шрифта полей 14 px,real_or_coded
+mobile,M23,mobile,0,Да,Блок таймера переключает запуск/паузу по тапу,real_or_coded
+mobile,M24,mobile,0,Нет,Кнопка циклически увеличивает оценку без явного выбора и подтверждения,real_or_coded
+mobile,M25,mobile,0,Нет,`swapExecExercise()` только меняет заголовок упражнения,real_or_coded
+mobile,M26,mobile,0,Да,`completeSlot()` переключает слоты 1–3,real_or_coded
+mobile,M27,mobile,0,Да,Отображаются «Слот N / 3» и прогресс-бар,real_or_coded
+mobile,M28,mobile,1,Нет,"Базовая палитра контрастна, но высококонтрастная тема не реализована",real_or_coded
+mobile,M29,mobile,1,Да,Класс `a11y-large` масштабирует шрифты через `--scale`,real_or_coded
+mobile,M30,mobile,0,Нет,"Размеры заданы через `calc(px * var(--scale))`, системный масштаб не используется",real_or_coded
+mobile,M31,mobile,0,Да,Бейджи и статусы сопровождаются текстом/значками,real_or_coded
+mobile,M32,mobile,0,Нет,Медиазапрос `prefers-reduced-motion` не используется,real_or_coded
+mobile,M33,mobile,0,Нет,Семантические подписи почти отсутствуют,real_or_coded
+mobile,M34,mobile,0,Нет,Управление фокусом и озвучивание переходов не реализованы,real_or_coded
+mobile,M35,mobile,0,Нет,Используются эмодзи вместо Lucide,real_or_coded
+mobile,M36,mobile,0,Н/П,Медиафайлов в прототипе нет,real_or_coded
+mobile,M37,mobile,0,Да,"`Inter` с системным fallback, масштаб 55+",real_or_coded
+mobile,M38,mobile,0,Да,"Данные локальные, загрузка без сдвигов",real_or_coded
+mobile,M39,mobile,1,Нет,Оффлайн-кэш в прототипе не реализован,real_or_coded
+mobile,M40,mobile,1,Нет,Обработка офлайна отсутствует,real_or_coded
+mobile,M41,mobile,0,Н/П,Сеть в прототипе не моделируется,real_or_coded
+mobile,M42,mobile,0,Н/П,Сетевых запросов в прототипе нет,real_or_coded
+mobile,M43,mobile,0,Н/П,Сервер в прототипе не моделируется,real_or_coded
+mobile,M44,mobile,0,Нет,Проверка полей формы входа отсутствует,real_or_coded
+mobile,M45,mobile,0,Н/П,Токены и сессия в прототипе не моделируются,real_or_coded
+mobile,M46,mobile,0,Н/П,Прогресс хранится в памяти до перезагрузки; выход не моделируется,real_or_coded
+mobile,M47,mobile,1,Да,"Статический HTML/CSS/JS, проверка в браузерной эмуляции",real_or_coded
+mobile,M48,mobile,0,Да,Предусмотрены варианты устройств и масштабирование,real_or_coded
+mobile,M49,mobile,0,Да,"Локальный файл, быстрый отклик",real_or_coded
+mobile,M50,mobile,0,Да,"Таймер на `setInterval`, UI не блокируется",real_or_coded

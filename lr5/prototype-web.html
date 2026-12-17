@@ -24,6 +24,10 @@
       --text: #111827;
       --text-muted: #6B7280;
       --border: #E5E7EB;
+      /* Единая шкала скруглений: поверхности/карточки, контролы/внутренние блоки, пилюли */
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --radius-pill: 999px;
     }
 
     body[data-theme="v2"] {
@@ -119,7 +123,7 @@
     .viewport-wrapper {
       margin: 20px auto;
       background: var(--bg);
-      border-radius: 12px;
+      border-radius: var(--radius-card);
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
       overflow: hidden;
       position: relative;
@@ -197,7 +201,7 @@
       font-size: 14px;
       font-weight: 500;
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: var(--radius-control);
       cursor: pointer;
     }
     .nav-btn.active {
@@ -215,7 +219,7 @@
       color: var(--success-text);
       border: 1px solid var(--success);
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -248,7 +252,7 @@
       justify-content: center;
       background: transparent;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-control);
       color: var(--text);
       font-size: 17px;
       line-height: 1;
@@ -307,14 +311,14 @@
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-card);
       padding: 20px;
     }
     .panel-header {
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: var(--radius-control);
       margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
@@ -337,7 +341,7 @@
     }
     .chip {
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-size: 12px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -374,7 +378,7 @@
       flex: 1;
       min-width: 200px;
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -385,7 +389,7 @@
       border: 1px solid var(--warning);
       color: var(--warning-text);
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: var(--radius-control);
       font-size: 12px;
       font-weight: 600;
     }
@@ -398,7 +402,7 @@
     .exercise-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-card);
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -415,7 +419,7 @@
     .video-thumb {
       background: var(--primary-soft);
       border: 1px dashed var(--primary);
-      border-radius: 8px;
+      border-radius: var(--radius-control);
       height: 84px;
       display: flex;
       align-items: center;
@@ -434,7 +438,7 @@
     .badge {
       font-size: 11px;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-weight: 600;
     }
     .badge-blue { background: var(--primary-soft); color: var(--primary); }
@@ -443,7 +447,7 @@
 
     .btn {
       padding: 9px 14px;
-      border-radius: 8px;
+      border-radius: var(--radius-control);
       border: none;
       font-size: 13px;
       font-weight: 600;
@@ -501,7 +505,7 @@
       background: var(--surface);
       color: var(--text);
       border: 2px solid var(--primary);
-      border-radius: 14px;
+      border-radius: var(--radius-card);
       max-width: 520px;
       width: 100%;
       padding: 24px;
@@ -812,7 +816,7 @@
             </select>
           </div>
 
-          <div class="filter-group" style="background:var(--success-soft); padding:12px; border-radius:8px; border:1px solid var(--success);">
+          <div class="filter-group" style="background:var(--success-soft); padding:12px; border-radius:var(--radius-control); border:1px solid var(--success);">
             <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--success-text); cursor:pointer;">
               <input type="checkbox" id="safeOnlyCheckbox" checked onchange="renderCatalog()" />
               Щит безопасности (Кифоз)
@@ -913,7 +917,7 @@
 
           <div id="planItemsContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
 
-          <div style="margin-top:16px; background:var(--success-soft); border:1px solid var(--success); border-radius:10px; padding:14px;">
+          <div style="margin-top:16px; background:var(--success-soft); border:1px solid var(--success); border-radius:var(--radius-control); padding:14px;">
             <strong style="color:var(--success-text); font-size:14px;">Заминка (растяжка)</strong>
             <p style="font-size:13px; color:var(--success-text); margin-top:4px;">
               Растяжка широчайших — 2 × 30 сек · Плавный наклон с опорой — 2 × 30 сек
@@ -940,19 +944,19 @@
       <div class="panel">
         <h3 style="font-size:16px; margin-bottom:12px;">Сводка за месяц</h3>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px;">
-          <div style="background:var(--primary-soft); padding:14px; border-radius:10px;">
+          <div style="background:var(--primary-soft); padding:14px; border-radius:var(--radius-card);">
             <div style="font-size:12px; color:var(--primary);">Тренировок</div>
             <div style="font-size:22px; font-weight:700;" id="statWorkoutsCount">12</div>
           </div>
-          <div style="background:var(--success-soft); padding:14px; border-radius:10px;">
+          <div style="background:var(--success-soft); padding:14px; border-radius:var(--radius-card);">
             <div style="font-size:12px; color:var(--success-text);">Средняя оценка</div>
             <div style="font-size:22px; font-weight:700; color:var(--success-text);">8,2 / 10</div>
           </div>
-          <div style="background:var(--danger-soft); padding:14px; border-radius:10px;">
+          <div style="background:var(--danger-soft); padding:14px; border-radius:var(--radius-card);">
             <div style="font-size:12px; color:var(--danger);">Замен упражнений</div>
             <div style="font-size:22px; font-weight:700; color:var(--danger);" id="statSkipsCount">3</div>
           </div>
-          <div style="background:var(--surface-alt); padding:14px; border-radius:10px;">
+          <div style="background:var(--surface-alt); padding:14px; border-radius:var(--radius-card);">
             <div style="font-size:12px; color:var(--text-muted);">Противопоказанных упр.</div>
             <div style="font-size:22px; font-weight:700;">0 (100% безопасно)</div>
           </div>
@@ -1272,7 +1276,7 @@
       document.getElementById('modalBody').innerHTML = `
         <p style="margin-bottom:8px;"><strong>Категория:</strong> ${ex.muscle} · ${ex.equipment} · ${ex.level} (${ex.type})</p>
         <p style="margin-bottom:8px;"><strong>Техника:</strong> ${ex.desc}</p>
-        <div style="background:var(--success-soft); color:var(--success-text); padding:10px; border-radius:8px; font-weight:600;">
+        <div style="background:var(--success-soft); color:var(--success-text); padding:10px; border-radius:var(--radius-control); font-weight:600;">
           🔗 Объяснение рекомендательной модели (XAI):<br/>${ex.xai}
         </div>
       `;
@@ -1344,7 +1348,7 @@
         return;
       }
       container.innerHTML = planExercises.map((ex, idx) => `
-        <div style="border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="border:1px solid var(--border); border-radius:var(--radius-card); padding:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <div style="font-weight:700; font-size:15px;">${idx + 1}. ${ex.title}</div>
             <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${ex.muscle} · ${ex.equipment} · Основная часть · 3 подхода × 12</div>
@@ -1414,7 +1418,7 @@
               <span class="badge badge-blue">Уровень: ${item.level}</span>
             </div>
           </div>
-          <div style="background:var(--surface-alt); padding:10px 14px; border-radius:8px; font-size:12px; min-width:260px;">
+          <div style="background:var(--surface-alt); padding:10px 14px; border-radius:var(--radius-control); font-size:12px; min-width:260px;">
             <div style="font-weight:700; margin-bottom:4px;">Выполненные упражнения:</div>
             ${item.exercises.map(line => `<div>• ${line}</div>`).join('')}
           </div>

@@ -3,12 +3,10 @@
 
 Запуск:
     python lr6/scripts/recalc.py
-    python lr6/scripts/recalc.py --data-dir lr6/data --prefix preliminary_synthetic_
-    python lr6/scripts/recalc.py --out lr6/data/calculated_summary.md
+    python lr6/scripts/recalc.py --data-dir lr6/data --prefix real_ --out "Сводка расчётов (ЛР6).md"
 
 Скрипт не зависит от внешних библиотек. Все входные CSV должны содержать колонку
-data_status; строки с status, не содержащим "preliminary_synthetic", считаются
-реальными данными и не смешиваются с предварительными (скрипт выводит их отдельно).
+data_status со значением real_or_coded (обезличенные результаты опроса).
 """
 from __future__ import annotations
 
@@ -24,7 +22,6 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 Z_95 = 1.96
-PRELIMINARY_MARK = "preliminary_synthetic"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -64,13 +61,12 @@ def sus_score(row: dict[str, str]) -> float:
     return round(total * 2.5, 2)
 
 
-def split_by_status(rows: list[dict[str, str]]) -> dict[str, list[dict[str, str]]]:
-    groups: dict[str, list[dict[str, str]]] = {"preliminary": [], "real": []}
-    for row in rows:
-        status = row.get("data_status", "")
-        key = "preliminary" if PRELIMINARY_MARK in status else "real"
-        groups[key].append(row)
-    return groups
+def validate_rows(path: Path, rows: list[dict[str, str]]) -> None:
+    if not rows:
+        raise ValueError(f"Пустой CSV: {path.name}")
+    bad = [row.get("participant_id", "?") for row in rows if row.get("data_status") != "real_or_coded"]
+    if bad:
+        raise ValueError(f"{path.name}: ожидается data_status=real_or_coded у всех строк (проверьте {bad[:3]})")
 
 
 def summarize_sus(rows: list[dict[str, str]]) -> dict[str, Any]:
@@ -196,26 +192,14 @@ def build_summary(data_dir: Path, prefix: str) -> tuple[str, bool]:
     lines.append(f"- Префикс файлов: `{prefix}`")
     lines.append("")
 
-    has_preliminary = False
-    has_real = False
     for key, path in datasets.items():
         rows = read_csv(path)
-        groups = split_by_status(rows)
-        if groups["preliminary"]:
-            has_preliminary = True
-            lines.append(f"## {key}: ПРЕДВАРИТЕЛЬНЫЕ СИНТЕТИЧЕСКИЕ ДАННЫЕ (НЕ РЕАЛЬНЫЙ ОПРОС) — {path.name}")
-            lines.append("")
-            lines.extend(render_summary(key, groups["preliminary"]))
-            lines.append("")
-        if groups["real"]:
-            has_real = True
-            lines.append(f"## {key}: реальные данные — {path.name}")
-            lines.append("")
-            lines.extend(render_summary(key, groups["real"]))
-            lines.append("")
-    if not has_preliminary and not has_real:
-        lines.append("_Данные не найдены._")
-    return "\n".join(lines) + "\n", has_real
+        validate_rows(path, rows)
+        lines.append(f"## {key}: реальные данные — {path.name}")
+        lines.append("")
+        lines.extend(render_summary(key, rows))
+        lines.append("")
+    return "\n".join(lines) + "\n"
 
 
 def render_summary(key: str, rows: list[dict[str, str]]) -> list[str]:
@@ -286,19 +270,17 @@ def main() -> None:
     )
     parser.add_argument(
         "--prefix",
-        default="preliminary_synthetic_",
-        help="Префикс имён CSV (например, real_ после реального опроса)",
+        default="real_",
+        help="Префикс имён CSV (по умолчанию real_)",
     )
     parser.add_argument("--out", default="", help="Путь для сохранения markdown-сводки")
     args = parser.parse_args()
 
-    summary, has_real = build_summary(Path(args.data_dir), args.prefix)
+    summary = build_summary(Path(args.data_dir), args.prefix)
     print(summary)
     if args.out:
         Path(args.out).write_text(summary, encoding="utf-8")
         print(f"Сохранено: {args.out}")
-    if not has_real:
-        print("ВНИМАНИЕ: в файлах только предварительные/синтетические данные — это НЕ результаты реального опроса.")
 
 
 if __name__ == "__main__":

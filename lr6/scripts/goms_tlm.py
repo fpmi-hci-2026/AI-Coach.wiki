@@ -40,7 +40,7 @@ GOMS_MODELS = [
     {
         "form": "1. Вход (e-mail 12 симв., пароль 10 симв.)",
         "variant": "B. Оптимизированная: autofocus e-mail, Tab, Enter отправляет",
-        "method": "Только мышь (клик по паролю, Enter с клавиатуры)",
+        "method": "Мышь + Enter (autofocus, без Tab)",
         "sequence": "M 12K H P K H M 10K K(Enter)",
         "comment": "Фокус уже в e-mail → ввод → клик по паролю → ввод → Enter",
     },
@@ -68,7 +68,7 @@ GOMS_MODELS = [
     {
         "form": "2. Регистрация (имя 4, e-mail 12, пароль 10 симв.)",
         "variant": "B. Оптимизированная: autofocus имени, Tab, Enter отправляет",
-        "method": "Только мышь (клики по полям, Enter)",
+        "method": "Мышь + Enter (autofocus, без Tab)",
         "sequence": "M 4K H P K H M 12K H P K H M 10K K(Enter)",
         "comment": "Фокус в имени → ввод → клик e-mail → ввод → клик пароль → ввод → Enter",
     },
@@ -162,7 +162,7 @@ def build_markdown() -> str:
     lines.append("- `K(Tab)`, `K(Enter)`, `K(Down)` — нажатия клавиш с временем `K`.")
     lines.append("- `12K` означает 12 последовательных нажатий клавиш (когнитивная единица ввода, один `M` перед ней).")
     lines.append("- Кнопка мыши учитывается как `K` (нажатие), наведение — `P`, перенос руки — `H`.")
-    lines.append("- Формы: (1) вход, (2) регистрация, (3) форма оценки упражнения. Варианты: A — базовая, B — оптимизированная; методы: только мышь и клавиатура+мышь.")
+    lines.append("- Формы: (1) вход, (2) регистрация, (3) форма оценки упражнения. Варианты: A — базовая, B — оптимизированная; методы: мышь (в варианте B — с отправкой по Enter) и клавиатура+мышь (Tab и Enter).")
     lines.append("")
     lines.append("## Сводная таблица 12 моделей")
     lines.append("")
@@ -218,30 +218,28 @@ def build_markdown() -> str:
     lines.append("## Вывод по TLM")
     lines.append("")
     lines.append("- Быстрый старт генерации (M2) и оценка упражнения (M3) укладываются в несколько секунд; основной вклад вносит ментальная пауза `M`, а не жесты.")
-    lines.append("- Для экрана входа время определяется вводом текста (22 тапа) — рекомендуется автозаполнение/биометрия в будущих версиях.")
+    lines.append("- Для экрана входа время определяется вводом текста (25 тапов) — рекомендуется автозаполнение/биометрия в будущих версиях.")
     lines.append("")
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Расчёт GOMS/TLM для ЛР6")
-    parser.add_argument("--write", action="store_true", help="Записать markdown в lr6/goms и lr6/tlm")
+    parser.add_argument("--write", action="store_true", help="Записать markdown в корневые страницы вики")
     args = parser.parse_args()
 
     markdown = build_markdown()
     if args.write:
-        root = Path(__file__).resolve().parents[1]
-        (root / "goms").mkdir(parents=True, exist_ok=True)
-        (root / "tlm").mkdir(parents=True, exist_ok=True)
+        root = Path(__file__).resolve().parents[2]
         goms_text, tlm_text = markdown.split("## Модели TLM/KLM для мобильного приложения (4 формы)")
-        (root / "goms" / "goms-models.md").write_text(goms_text.rstrip() + "\n", encoding="utf-8")
-        (root / "tlm" / "tlm-models.md").write_text(
+        (root / "Модели GOMS (ЛР6).md").write_text(goms_text.rstrip() + "\n", encoding="utf-8")
+        (root / "Модели TLM (ЛР6).md").write_text(
             "# Модели TLM/KLM для мобильного приложения (4 формы)\n\n"
             + "## Модели TLM/KLM для мобильного приложения (4 формы)"
             + tlm_text,
             encoding="utf-8",
         )
-        print("Записаны lr6/goms/goms-models.md и lr6/tlm/tlm-models.md")
+        print("Записаны «Модели GOMS (ЛР6).md» и «Модели TLM (ЛР6).md»")
     else:
         print(markdown)
 

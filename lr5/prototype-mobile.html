@@ -24,6 +24,10 @@
       --text-muted: #6B7280;
       --border: #E5E7EB;
       --scale: 1;
+      /* Единая шкала скруглений: поверхности/карточки, контролы/внутренние блоки, пилюли */
+      --radius-card: 12px;
+      --radius-control: 10px;
+      --radius-pill: 999px;
     }
 
     body.a11y-large {
@@ -165,7 +169,7 @@
       display: block;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius-card);
       padding: 16px;
       position: sticky;
       top: 0;
@@ -180,7 +184,7 @@
     .mob-search {
       flex: 1;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--border);
       font-size: calc(14px * var(--scale));
       background: var(--surface);
@@ -190,7 +194,7 @@
       color: var(--primary-dark);
       border: 1px solid #BFDBFE;
       padding: 0 12px;
-      border-radius: 10px;
+      border-radius: var(--radius-control);
       font-weight: 600;
       font-size: calc(12px * var(--scale));
       cursor: pointer;
@@ -207,7 +211,7 @@
       background: var(--primary-chip);
       color: var(--primary-dark);
       padding: 5px 11px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-size: calc(12px * var(--scale));
       font-weight: 600;
       cursor: pointer;
@@ -223,7 +227,7 @@
     .m-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-card);
       padding: 14px;
       margin-bottom: 10px;
     }
@@ -246,7 +250,7 @@
     }
     .m-badge {
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-size: calc(11px * var(--scale));
       font-weight: 600;
     }
@@ -256,7 +260,7 @@
     .m-btn {
       min-height: 44px;
       padding: 8px 16px;
-      border-radius: 10px;
+      border-radius: var(--radius-control);
       border: none;
       font-size: calc(13px * var(--scale));
       font-weight: 700;
@@ -280,7 +284,7 @@
       background: none;
       border: none;
       padding: 8px 4px;
-      border-radius: 10px;
+      border-radius: var(--radius-control);
       font-size: 11px;
       color: var(--text-muted);
       cursor: pointer;
@@ -331,7 +335,7 @@
       flex-shrink: 0;
       background: none;
       border: none;
-      border-radius: 10px;
+      border-radius: var(--radius-control);
       padding: 8px 2px;
       display: flex;
       flex-direction: column;
@@ -367,7 +371,7 @@
       transform: translateX(-50%);
       width: 112px;
       height: 28px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background: #000000;
       z-index: 25;
     }
@@ -385,7 +389,7 @@
       min-height: 44px;
       padding: 0 18px;
       border: none;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background: var(--primary);
       color: #FFFFFF;
       font-family: inherit;
@@ -507,7 +511,7 @@
 
       <!-- SCREEN M2: GENERATOR -->
       <div class="mob-content" id="mob-generator" style="display:none;">
-        <div style="background:var(--primary); color:#FFF; padding:14px; border-radius:12px; margin-bottom:12px;">
+        <div style="background:var(--primary); color:#FFF; padding:14px; border-radius:var(--radius-control); margin-bottom:12px;">
           <div style="font-size:16px; font-weight:700;">Новая тренировка · быстрый старт</div>
           <div style="font-size:12px; opacity:0.9;">Параметры анкеты сохранены для Дарьи (П1)</div>
         </div>
@@ -526,7 +530,7 @@
             <span class="m-chip" style="background:var(--success); color:#FFF;">Резин. ленты ✓</span>
           </div>
 
-          <div style="background:var(--warning-soft); border:1px solid var(--warning); color:var(--warning-text); padding:10px; border-radius:8px; font-size:12px; font-weight:600; margin:12px 0;">
+          <div style="background:var(--warning-soft); border:1px solid var(--warning); color:var(--warning-text); padding:10px; border-radius:var(--radius-control); font-size:12px; font-weight:600; margin:12px 0;">
             ⚠ Учтено: позвоночник (кифоз) — осевые нагрузки исключены
           </div>
 
@@ -560,14 +564,14 @@
 
           <!-- Tablet Landscape Detail Pane -->
           <aside class="detail-pane" id="tabletDetailPane">
-            <div style="background:#1F2937; color:#FFF; height:140px; border-radius:10px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-weight:600;">
+            <div style="background:#1F2937; color:#FFF; height:140px; border-radius:var(--radius-control); display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-weight:600;">
               ▶ Видео техники (3 подхода × 12)
             </div>
             <h3 style="font-size:17px; margin-bottom:6px;" id="detailTitle">Тяга гантели в наклоне</h3>
             <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;" id="detailSub">
               Укрепляет широчайшие мышцы спины с опорой о скамью без осевой нагрузки на позвоночник.
             </p>
-            <div style="background:var(--success-soft); color:var(--success-text); padding:10px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:12px;">
+            <div style="background:var(--success-soft); color:var(--success-text); padding:10px; border-radius:var(--radius-control); font-size:12px; font-weight:600; margin-bottom:12px;">
               🔗 Почему рекомендовано ИИ (k-NN = 0,94):<br/>
               Флаг Spine_Load = False (разрешено при кифозе). Подходит под инвентарь «Гантели».
             </div>
@@ -585,7 +589,7 @@
         </div>
 
         <div class="m-card" style="text-align:center;">
-          <div style="background:#1F2937; color:#FFF; height:148px; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-bottom:10px;">
+          <div style="background:#1F2937; color:#FFF; height:148px; border-radius:var(--radius-control); display:flex; flex-direction:column; align-items:center; justify-content:center; margin-bottom:10px;">
             <div style="width:44px; height:44px; border-radius:50%; background:#FFF; color:#1F2937; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700;">▶</div>
             <span style="font-size:11px; color:#9CA3AF; margin-top:8px;">Видео техники · медленный темп</span>
           </div>
@@ -597,7 +601,7 @@
           </div>
         </div>
 
-        <div style="background:var(--primary-soft); padding:12px 16px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; cursor:pointer;" onclick="toggleTimer()">
+        <div style="background:var(--primary-soft); padding:12px 16px; border-radius:var(--radius-control); display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; cursor:pointer;" onclick="toggleTimer()">
           <span style="font-size:13px; color:var(--primary-dark); font-weight:600;">Отдых (нажмите для старта)</span>
           <span style="font-size:22px; font-weight:700; color:#1E3A8A;" id="timerDisplay">00:45</span>
         </div>
@@ -645,7 +649,7 @@
             <span class="m-chip" onclick="this.classList.toggle('active')">Пресс ✓</span>
             <span class="m-chip" onclick="this.classList.toggle('active')">Ноги</span>
           </div>
-          <div style="background:var(--success-soft); padding:10px; border-radius:10px; margin-bottom:14px; font-size:12px; font-weight:600; color:var(--success-text);">
+          <div style="background:var(--success-soft); padding:10px; border-radius:var(--radius-control); margin-bottom:14px; font-size:12px; font-weight:600; color:var(--success-text);">
             ✔ Только безопасные при моих ограничениях (Кифоз)
           </div>
           <button class="m-btn m-btn-primary" style="width:100%;" onclick="toggleSheet(false)">
