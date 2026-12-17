@@ -10,7 +10,7 @@
 
 ## 1. CI по репозиториям
 
-| Репозиторий | Порядок job | Что проверяется | Последний прогон на `master` | Итог |
+| Репозиторий | Порядок job | Что проверяется | Успешный прогон на `master` | Итог |
 | --- | --- | --- | --- | --- |
 | [AI-Coach-backend](https://github.com/fpmi-hci-2026/AI-Coach-backend) | `contract` → `test` → `sonar` → `docker` | OpenAPI-валидация и `validate_contract.py`; PostgreSQL 16, Alembic, 87 pytest-тестов, покрытие ≥ 60 %; SonarQube; сборка образа и smoke стека | [50047975586](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/50047975586) (`9bbf594`) | success |
 | [AI-Coach-web](https://github.com/fpmi-hci-2026/AI-Coach-web) | `quality` → `sonar` → `build` | `typecheck`, `lint`, 35 тестов с покрытием, артефакт `coverage`; SonarQube; `next build` | [50079193232](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50079193232) (`fababff`) | success |
@@ -46,7 +46,7 @@
 | Web | [sonar-project.properties](https://github.com/fpmi-hci-2026/AI-Coach-web/blob/master/sonar-project.properties), projectKey `ai-coach-web` | `SONAR_TOKEN` и `SONAR_HOST_URL` заданы |
 | Mobile | [sonar-project.properties](https://github.com/fpmi-hci-2026/AI-Coach-mobile/blob/master/sonar-project.properties), projectKey `ai-coach-mobile` | `SONAR_TOKEN` задан |
 
-Во всех репозиториях используется `SonarSource/sonarqube-scan-action@v5` с параметром `sonar.qualitygate.wait=true`. В последних прогонах `SONAR_TOKEN`/`SONAR_HOST_URL` в настройках репозиториев не заданы, поэтому шаг сканирования пропущен, а job `sonar` завершился успешно.
+Во всех репозиториях используется `SonarSource/sonarqube-scan-action@v5` с параметром `sonar.qualitygate.wait=true`. Состояние сканирования на текущий момент: в `AI-Coach-web` и `AI-Coach-mobile` секреты `SONAR_TOKEN`/`SONAR_HOST_URL` не заданы, поэтому шаг сканирования пропускается; в `AI-Coach-backend` сканирование запускалось, но задача обработки отчёта в SonarCloud завершилась ошибкой (Quality Gate check timeout / failed background task), поэтому последний прогон backend `50080798367` завершился ошибкой на шаге `sonar`. Успешные прогоны backend без сканирования: `50047975586`, `50079770185`.
 
 ---
 
