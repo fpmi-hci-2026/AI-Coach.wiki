@@ -1,0 +1,10 @@
+﻿Date: 2026-12-23
+Host OS: Windows, PowerShell 5.1
+Python: 3.11.9 (venv AI-Coach-backend)
+mcp SDK: 1.30.0
+Node: v24.15.0
+MCP Inspector CLI: 2.13.0
+PostgreSQL: 17 (локальный сервер), отдельный временный кластер на 127.0.0.1:55433 (trust), БД ai_coach: alembic upgrade head + seed + import 2909 exercises
+Docker daemon: недоступен (docker CLI 29.8.0 установлен, но daemon Docker Desktop не запущен; docker compose 5.5.1)
+Transport: streamable-http http://127.0.0.1:8001/mcp and stdio (python -m mcp_server.server)
+REST API: http://127.0.0.1:8000 (health/db ok)

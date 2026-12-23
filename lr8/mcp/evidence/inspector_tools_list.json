@@ -1,0 +1,161 @@
+﻿{
+  "tools": [
+    {
+      "name": "request_safe_workout_plan",
+      "description": "╨Ч╨░╨┐╤А╨╛╤Б╨╕╤В╤М ╨│╨╡╨╜╨╡╤А╨░╤Ж╨╕╤О ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╨│╨╛ ╨┐╨╗╨░╨╜╨░ ╤В╤А╨╡╨╜╨╕╤А╨╛╨▓╨║╨╕ ╤Г ╨╝╨░╤В╨╡╨╝╨░╤В╨╕╤З╨╡╤Б╨║╨╛╨│╨╛ ╤П╨┤╤А╨░.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "title": "User Id",
+            "type": "integer"
+          },
+          "target_muscles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Target Muscles",
+            "type": "array"
+          },
+          "duration": {
+            "title": "Duration",
+            "type": "integer"
+          },
+          "intensity_preference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Intensity Preference"
+          }
+        },
+        "required": [
+          "user_id",
+          "target_muscles",
+          "duration"
+        ],
+        "title": "request_safe_workout_planArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "request_safe_workout_planDictOutput"
+      }
+    },
+    {
+      "name": "find_exercise_replacement",
+      "description": "╨Я╨╛╨┤╨╛╨▒╤А╨░╤В╤М ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╨╡ ╨░╨╗╤М╤В╨╡╤А╨╜╨░╤В╨╕╨▓╨╜╨╛╨╡ ╤Г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╨╡ ╨┐╤А╨╕ ╨▒╨╛╨╗╨╕ ╨╕╨╗╨╕ ╨╛╤В╤Б╤Г╤В╤Б╤В╨▓╨╕╨╕ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤П.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "title": "User Id",
+            "type": "integer"
+          },
+          "workout_item_id": {
+            "title": "Workout Item Id",
+            "type": "integer"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "user_id",
+          "workout_item_id"
+        ],
+        "title": "find_exercise_replacementArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "find_exercise_replacementDictOutput"
+      }
+    },
+    {
+      "name": "log_coaching_feedback",
+      "description": "╨Ч╨░╤Д╨╕╨║╤Б╨╕╤А╨╛╨▓╨░╤В╤М ╤Б╤Г╨▒╤К╨╡╨║╤В╨╕╨▓╨╜╤Г╤О ╨╛╤Ж╨╡╨╜╨║╤Г ╨╜╨░╨│╤А╤Г╨╖╨║╨╕ ╨┐╨╛ ╤И╨║╨░╨╗╨╡ RPE (1тАУ10) ╨╕╨╗╨╕ ╨┐╤А╨╛╨┐╤Г╤Б╨║ (-1).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "title": "User Id",
+            "type": "integer"
+          },
+          "workout_item_id": {
+            "title": "Workout Item Id",
+            "type": "integer"
+          },
+          "perceived_effort": {
+            "title": "Perceived Effort",
+            "type": "integer"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Comment"
+          }
+        },
+        "required": [
+          "user_id",
+          "workout_item_id",
+          "perceived_effort"
+        ],
+        "title": "log_coaching_feedbackArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "log_coaching_feedbackDictOutput"
+      }
+    },
+    {
+      "name": "register_injury_constraint",
+      "description": "╨Ч╨░╤А╨╡╨│╨╕╤Б╤В╤А╨╕╤А╨╛╨▓╨░╤В╤М ╨╜╨╛╨▓╨╛╨╡ ╨╝╨╡╨┤╨╕╤Ж╨╕╨╜╤Б╨║╨╛╨╡ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╨╡ (╤В╤А╨░╨▓╨╝╤Г) ╤Б╨╛ ╤Б╨╗╨╛╨▓ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "title": "User Id",
+            "type": "integer"
+          },
+          "injury_name": {
+            "title": "Injury Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "injury_name"
+        ],
+        "title": "register_injury_constraintArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "register_injury_constraintDictOutput"
+      }
+    }
+  ]
+}

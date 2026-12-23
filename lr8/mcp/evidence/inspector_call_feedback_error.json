@@ -1,0 +1,17 @@
+﻿{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"╨Ю╤Ж╨╡╨╜╨║╨░ effort ╨┤╨╛╨╗╨╢╨╜╨░ ╨▒╤Л╤В╤М ╨╛╤В 1 ╨┤╨╛ 10 (╨╕╨╗╨╕ -1 ╨┤╨╗╤П ╨┐╤А╨╛╨┐╤Г╤Б╨║╨░).\",\n    \"details\": {}\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "error": {
+      "code": "VALIDATION_ERROR",
+      "message": "╨Ю╤Ж╨╡╨╜╨║╨░ effort ╨┤╨╛╨╗╨╢╨╜╨░ ╨▒╤Л╤В╤М ╨╛╤В 1 ╨┤╨╛ 10 (╨╕╨╗╨╕ -1 ╨┤╨╗╤П ╨┐╤А╨╛╨┐╤Г╤Б╨║╨░).",
+      "details": {}
+    }
+  },
+  "isError": false
+}

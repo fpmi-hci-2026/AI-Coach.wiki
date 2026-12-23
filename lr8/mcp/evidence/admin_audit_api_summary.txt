@@ -1,0 +1,16 @@
+﻿
+id actor               action                     status  user_id
+-- -----               ------                     ------  -------
+10 mcp-agent           read_guidelines            success        
+ 9 audit-masking-check masking_probe              success        
+ 8 mcp-agent           log_coaching_feedback      error   2      
+ 7 mcp-agent           read_history               success 2      
+ 6 mcp-agent           read_guidelines            success        
+ 5 mcp-agent           read_profile               success 2      
+ 4 mcp-agent           register_injury_constraint success 2      
+ 3 mcp-agent           log_coaching_feedback      success 2      
+ 2 mcp-agent           find_exercise_replacement  success 2      
+ 1 mcp-agent           request_safe_workout_plan  success 2      
+
+
+

@@ -1,0 +1,54 @@
+﻿{
+  "prompts": [
+    {
+      "name": "workout_consultation",
+      "description": "╨б╤Ж╨╡╨╜╨░╤А╨╕╨╣ ╨┐╤А╨╡╨┤╤В╤А╨╡╨╜╨╕╤А╨╛╨▓╨╛╤З╨╜╨╛╨│╨╛ ╨▒╤А╨╕╤Д╨╕╨╜╨│╨░ ╨╕ ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╨╣ ╨│╨╡╨╜╨╡╤А╨░╤Ж╨╕╨╕.",
+      "arguments": [
+        {
+          "name": "user_id",
+          "required": true
+        },
+        {
+          "name": "target_muscles",
+          "required": true
+        },
+        {
+          "name": "duration",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "exercise_troubleshooting",
+      "description": "╨б╤Ж╨╡╨╜╨░╤А╨╕╨╣ ╨░╨┤╨░╨┐╤В╨░╤Ж╨╕╨╕ ╤Г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╤П ╨┐╤А╨╕ ╨▓╨╛╨╖╨╜╨╕╨║╨╜╨╛╨▓╨╡╨╜╨╕╨╕ ╨┤╨╕╤Б╨║╨╛╨╝╤Д╨╛╤А╤В╨░ ╨╕╨╗╨╕ ╨▒╨╛╨╗╨╕.",
+      "arguments": [
+        {
+          "name": "user_id",
+          "required": true
+        },
+        {
+          "name": "workout_item_id",
+          "required": true
+        },
+        {
+          "name": "discomfort_description",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "post_workout_debrief",
+      "description": "╨б╤Ж╨╡╨╜╨░╤А╨╕╨╣ ╨╛╨┐╤А╨╛╤Б╨░ ╨┐╨╛╤Б╨╗╨╡ ╤В╤А╨╡╨╜╨╕╤А╨╛╨▓╨║╨╕ ╨╕ ╤Д╨╕╨║╤Б╨░╤Ж╨╕╨╕ ╤Г╤Б╤В╨░╨╗╨╛╤Б╤В╨╕.",
+      "arguments": [
+        {
+          "name": "user_id",
+          "required": true
+        },
+        {
+          "name": "workout_id",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

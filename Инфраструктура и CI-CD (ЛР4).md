@@ -121,7 +121,7 @@ CI --> PAGES : публикация Swagger-артефакта
 Файл `docker-compose.yml` поднимает изолированное окружение:
 
 ```bash
-cd "D:\Code\BSU\P4MI\Lab1\AI-Coach-backend"
+cd AI-Coach-backend
 docker compose config --quiet
 docker compose up --build -d
 ```

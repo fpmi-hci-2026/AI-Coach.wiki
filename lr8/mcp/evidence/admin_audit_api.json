@@ -1,0 +1,142 @@
+﻿[
+    {
+        "id":  10,
+        "actor":  "mcp-agent",
+        "action":  "read_guidelines",
+        "user_id":  null,
+        "payload":  {
+
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:21:42.461474"
+    },
+    {
+        "id":  9,
+        "actor":  "audit-masking-check",
+        "action":  "masking_probe",
+        "user_id":  null,
+        "payload":  {
+                        "nested":  {
+                                       "safe":  "visible",
+                                       "api_key":  "***",
+                                       "access_token":  "***"
+                                   },
+                        "password":  "***"
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:21:25.854355"
+    },
+    {
+        "id":  8,
+        "actor":  "mcp-agent",
+        "action":  "log_coaching_feedback",
+        "user_id":  2,
+        "payload":  {
+                        "rating":  11,
+                        "comment":  null,
+                        "user_id":  2,
+                        "workout_item_id":  3
+                    },
+        "status":  "error",
+        "detail":  "ÐÑÐµÐ½ÐºÐ° effort Ð´Ð¾Ð»Ð¶Ð½Ð° Ð±ÑÑÑ Ð¾Ñ 1 Ð´Ð¾ 10 (Ð¸Ð»Ð¸ -1 Ð´Ð»Ñ Ð¿ÑÐ¾Ð¿ÑÑÐºÐ°).",
+        "created_at":  "2026-12-23T17:21:21.194396"
+    },
+    {
+        "id":  7,
+        "actor":  "mcp-agent",
+        "action":  "read_history",
+        "user_id":  2,
+        "payload":  {
+                        "user_id":  2
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:20:42.301114"
+    },
+    {
+        "id":  6,
+        "actor":  "mcp-agent",
+        "action":  "read_guidelines",
+        "user_id":  null,
+        "payload":  {
+
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:20:38.360368"
+    },
+    {
+        "id":  5,
+        "actor":  "mcp-agent",
+        "action":  "read_profile",
+        "user_id":  2,
+        "payload":  {
+                        "user_id":  2
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:20:34.307397"
+    },
+    {
+        "id":  4,
+        "actor":  "mcp-agent",
+        "action":  "register_injury_constraint",
+        "user_id":  2,
+        "payload":  {
+                        "user_id":  2,
+                        "injury_name":  "Knee (ÐÐ¾Ð»ÐµÐ½Ð¸)"
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:20:26.631865"
+    },
+    {
+        "id":  3,
+        "actor":  "mcp-agent",
+        "action":  "log_coaching_feedback",
+        "user_id":  2,
+        "payload":  {
+                        "rating":  8,
+                        "comment":  "Good session",
+                        "user_id":  2,
+                        "workout_item_id":  3
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:20:19.837456"
+    },
+    {
+        "id":  2,
+        "actor":  "mcp-agent",
+        "action":  "find_exercise_replacement",
+        "user_id":  2,
+        "payload":  {
+                        "reason":  "Discomfort",
+                        "user_id":  2,
+                        "workout_item_id":  2
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:20:15.970692"
+    },
+    {
+        "id":  1,
+        "actor":  "mcp-agent",
+        "action":  "request_safe_workout_plan",
+        "user_id":  2,
+        "payload":  {
+                        "user_id":  2,
+                        "duration":  45,
+                        "intensity":  null,
+                        "target_muscles":  [
+                                               "Quadriceps",
+                                               "Glutes"
+                                           ]
+                    },
+        "status":  "success",
+        "detail":  null,
+        "created_at":  "2026-12-23T17:20:06.789484"
+    }
+]

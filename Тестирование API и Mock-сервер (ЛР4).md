@@ -277,7 +277,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST http://localhost:4010/api/worko
 ### 6.1. YAML и OpenAPI
 
 ```bash
-cd "D:\Code\BSU\P4MI\Lab1\AI-Coach-backend"
+cd AI-Coach-backend
 python -c "import yaml; yaml.safe_load(open('openapi/openapi.yaml', encoding='utf-8')); print('YAML OK')"
 python -m openapi_spec_validator openapi/openapi.yaml
 ```
@@ -300,7 +300,7 @@ OpenAPI valid
 - наличие хотя бы одного успешного ответа.
 
 ```bash
-cd "D:\Code\BSU\P4MI\Lab1\AI-Coach-backend"
+cd AI-Coach-backend
 python api-tests/validate_contract.py
 ```
 
@@ -336,7 +336,7 @@ Job `docker` зависит от `contract` и `test`: если контракт
 **Команда для проверки реального backend:**
 
 ```bash
-cd "D:\Code\BSU\P4MI\Lab1\AI-Coach-backend"
+cd AI-Coach-backend
 python api-tests/smoke-test.py --base-url http://localhost:8000
 ```
 

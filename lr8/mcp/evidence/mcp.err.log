@@ -1,0 +1,47 @@
+INFO:     Started server process [21464]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+Created new transport with session ID: e4ba79fe950e48b38f584ce1f1eb901c
+Terminating session: e4ba79fe950e48b38f584ce1f1eb901c
+Created new transport with session ID: d90408197002417da64295466f6a9936
+Processing request of type ListToolsRequest
+Created new transport with session ID: 648492cc20ef4a1a8e69c92504cf6a1f
+Processing request of type ListToolsRequest
+Created new transport with session ID: f1909387352c498a8862242e9b2c3f9c
+Processing request of type ListResourcesRequest
+Created new transport with session ID: e3cd3484d1fd4cb3a48a086ddddfff80
+Processing request of type ListResourceTemplatesRequest
+Created new transport with session ID: 54290b7f8f074a5cb1f34ca5b185e7f4
+Processing request of type ListPromptsRequest
+Created new transport with session ID: 25462b84ec89412aa6b9f6900456f09e
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Created new transport with session ID: 0cfc2ff9c16a460791eac13a22016c15
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Created new transport with session ID: 7708c732a4b642fb9757753dd5d3b4a9
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Created new transport with session ID: cc8954de92304a46a25a537e63c701e0
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Created new transport with session ID: f89ea508b3a24879b5f2be0c05294c11
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Created new transport with session ID: 10d67b3b87c14cbb80862f0ae5496ac9
+Processing request of type ReadResourceRequest
+Created new transport with session ID: d8c09f5e7d78477985a16071bfccb26e
+Processing request of type ReadResourceRequest
+Created new transport with session ID: 767ca369dd7a47f3826f5d83b80bab79
+Processing request of type ReadResourceRequest
+Created new transport with session ID: 745f4cb2ae1640938f51bab38cf3166f
+Processing request of type GetPromptRequest
+Created new transport with session ID: 12609d4f33974b369f48d022e9f94716
+Processing request of type GetPromptRequest
+Created new transport with session ID: f640265c0a63488b80489f29bf7248c5
+Processing request of type GetPromptRequest
+Created new transport with session ID: 6d6698f7dca8445eb61517d0c47444e0
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
