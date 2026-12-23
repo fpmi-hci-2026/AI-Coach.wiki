@@ -83,6 +83,10 @@
 | [CI run 51412215677](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51412215677) | `6f29911` | `quality` + `build` | success |
 | [E2E run 51413682271](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51413682271) (19:01–19:07 UTC) | `cd054d6` (+ `3e5b323`) | Visual-тесты + автогенерация Linux-эталонов + полный набор 190 исполнений + k6 | **success** |
 | [CI run 51413682207](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51413682207) | `cd054d6` | `quality` + `build` | success |
+| [E2E run 51418425865](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51418425865) (19:25–19:30 UTC, 5m15s) | `0c44dba` | **Финальный прогон** после стабилизации: Docker-стек, k6, все проекты (190 исполнений, включая visual и Linux-эталоны), отчёты и артефакты (`k6-smoke`, `playwright-report` 386 КБ, `test-results`) | **success** |
+| [CI run 51418426011](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51418426011) (2m55s) | `0c44dba` | `quality` (typecheck, lint, 86 unit-тестов с покрытием) + `build`; Sonar-скан пропущен (quality gate не подтверждён) | success |
+
+**Финальный web-коммит:** `0c44dba` (`LR9: stabilize parallel tests, fix audit pagination check, add defect reports and E2E docs`); wiki-коммит с отчётом — `0b7b7de`.
 
 Коммит `3e5b323` (`LR9: add linux visual baselines [skip ci]`) создан шагом workflow и содержит 12 Linux-эталонов (`*-linux.png`); Windows-эталоны (`*-win32.png`) закоммичены в `cd054d6`.
 
