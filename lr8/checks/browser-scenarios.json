@@ -1,0 +1,598 @@
+{
+  "startedAt": "2026-12-23T19:43:25.160Z",
+  "steps": [
+    {
+      "step": "API login user/admin",
+      "ok": true,
+      "detail": "userToken=161 adminToken=163"
+    },
+    {
+      "step": "home 320x740",
+      "ok": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "step": "screenshot home-320.png",
+      "ok": true,
+      "detail": "http://localhost:3000/"
+    },
+    {
+      "step": "home 375x812",
+      "ok": true,
+      "detail": "scrollWidth=375 clientWidth=375"
+    },
+    {
+      "step": "screenshot home-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/"
+    },
+    {
+      "step": "home 768x1024",
+      "ok": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "step": "screenshot home-768.png",
+      "ok": true,
+      "detail": "http://localhost:3000/"
+    },
+    {
+      "step": "home 1440x900",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "step": "screenshot home-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/"
+    },
+    {
+      "step": "home 1920x1080",
+      "ok": true,
+      "detail": "scrollWidth=1920 clientWidth=1920"
+    },
+    {
+      "step": "screenshot home-1920.png",
+      "ok": true,
+      "detail": "http://localhost:3000/"
+    },
+    {
+      "step": "screenshot login-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "step": "screenshot login-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "step": "screenshot register-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/register"
+    },
+    {
+      "step": "screenshot register-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/register"
+    },
+    {
+      "step": "screenshot catalog-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/catalog"
+    },
+    {
+      "step": "screenshot catalog-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/catalog"
+    },
+    {
+      "step": "screenshot generator-form-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/generator"
+    },
+    {
+      "step": "generator plan generated",
+      "ok": true,
+      "detail": "resultLen=1470"
+    },
+    {
+      "step": "screenshot generator-plan-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/generator"
+    },
+    {
+      "step": "screenshot generator-xai-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/generator"
+    },
+    {
+      "step": "XAI modal opened and closed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "screenshot generator-plan-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/generator"
+    },
+    {
+      "step": "generator 375 overflow",
+      "ok": true,
+      "detail": "{\"sw\":375,\"cw\":375}"
+    },
+    {
+      "step": "screenshot workout-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/workout/4"
+    },
+    {
+      "step": "workout rating 8",
+      "ok": true,
+      "detail": "Оценка 8 / 10"
+    },
+    {
+      "step": "workout replace",
+      "ok": true,
+      "detail": "Seated Glute -> Glute Kickback"
+    },
+    {
+      "step": "screenshot workout-after-replace-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/workout/4"
+    },
+    {
+      "step": "screenshot workout-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/workout/4"
+    },
+    {
+      "step": "screenshot history-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/history"
+    },
+    {
+      "step": "history after completion",
+      "ok": true,
+      "detail": "mainLen=820"
+    },
+    {
+      "step": "screenshot history-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/history"
+    },
+    {
+      "step": "screenshot profile-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/profile"
+    },
+    {
+      "step": "screenshot profile-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/profile"
+    },
+    {
+      "step": "assistant page content",
+      "ok": true,
+      "detail": "len=9356"
+    },
+    {
+      "step": "screenshot assistant-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/assistant"
+    },
+    {
+      "step": "screenshot assistant-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/assistant"
+    },
+    {
+      "step": "user direct /admin forbidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "screenshot admin-forbidden-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/admin"
+    },
+    {
+      "step": "admin page loaded",
+      "ok": true,
+      "detail": "len=502"
+    },
+    {
+      "step": "screenshot admin-1440.png",
+      "ok": true,
+      "detail": "http://localhost:3000/admin"
+    },
+    {
+      "step": "screenshot admin-768.png",
+      "ok": true,
+      "detail": "http://localhost:3000/admin"
+    },
+    {
+      "step": "screenshot admin-375.png",
+      "ok": true,
+      "detail": "http://localhost:3000/admin"
+    },
+    {
+      "step": "screenshot home-1440-firefox.png",
+      "ok": true,
+      "detail": "http://localhost:3000/"
+    },
+    {
+      "step": "screenshot login-1440-firefox.png",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "step": "screenshot catalog-1440-firefox.png",
+      "ok": true,
+      "detail": "http://localhost:3000/catalog"
+    },
+    {
+      "step": "screenshot generator-plan-1440-firefox.png",
+      "ok": true,
+      "detail": "http://localhost:3000/generator"
+    },
+    {
+      "step": "screenshot assistant-1440-firefox.png",
+      "ok": true,
+      "detail": "http://localhost:3000/assistant"
+    },
+    {
+      "step": "firefox screenshots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "screenshot home-1440-edge.png",
+      "ok": true,
+      "detail": "http://localhost:3000/"
+    },
+    {
+      "step": "screenshot login-1440-edge.png",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "step": "screenshot generator-plan-1440-edge.png",
+      "ok": true,
+      "detail": "http://localhost:3000/generator"
+    },
+    {
+      "step": "edge screenshots",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    {
+      "file": "home-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "url": "http://localhost:3000/",
+      "browser": "chromium"
+    },
+    {
+      "file": "home-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/",
+      "browser": "chromium"
+    },
+    {
+      "file": "home-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "url": "http://localhost:3000/",
+      "browser": "chromium"
+    },
+    {
+      "file": "home-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/",
+      "browser": "chromium"
+    },
+    {
+      "file": "home-1920.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "url": "http://localhost:3000/",
+      "browser": "chromium"
+    },
+    {
+      "file": "login-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/login",
+      "browser": "chromium"
+    },
+    {
+      "file": "login-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/login",
+      "browser": "chromium"
+    },
+    {
+      "file": "register-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/register",
+      "browser": "chromium"
+    },
+    {
+      "file": "register-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/register",
+      "browser": "chromium"
+    },
+    {
+      "file": "catalog-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/catalog",
+      "browser": "chromium"
+    },
+    {
+      "file": "catalog-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/catalog",
+      "browser": "chromium"
+    },
+    {
+      "file": "generator-form-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/generator",
+      "browser": "chromium"
+    },
+    {
+      "file": "generator-plan-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/generator",
+      "browser": "chromium"
+    },
+    {
+      "file": "generator-xai-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/generator",
+      "browser": "chromium"
+    },
+    {
+      "file": "generator-plan-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/generator",
+      "browser": "chromium"
+    },
+    {
+      "file": "workout-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/workout/4",
+      "browser": "chromium"
+    },
+    {
+      "file": "workout-after-replace-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/workout/4",
+      "browser": "chromium"
+    },
+    {
+      "file": "workout-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/workout/4",
+      "browser": "chromium"
+    },
+    {
+      "file": "history-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/history",
+      "browser": "chromium"
+    },
+    {
+      "file": "history-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/history",
+      "browser": "chromium"
+    },
+    {
+      "file": "profile-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/profile",
+      "browser": "chromium"
+    },
+    {
+      "file": "profile-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/profile",
+      "browser": "chromium"
+    },
+    {
+      "file": "assistant-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/assistant",
+      "browser": "chromium"
+    },
+    {
+      "file": "assistant-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/assistant",
+      "browser": "chromium"
+    },
+    {
+      "file": "admin-forbidden-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/admin",
+      "browser": "chromium"
+    },
+    {
+      "file": "admin-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/admin",
+      "browser": "chromium"
+    },
+    {
+      "file": "admin-768.png",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "url": "http://localhost:3000/admin",
+      "browser": "chromium"
+    },
+    {
+      "file": "admin-375.png",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "url": "http://localhost:3000/admin",
+      "browser": "chromium"
+    },
+    {
+      "file": "home-1440-firefox.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/",
+      "browser": "firefox"
+    },
+    {
+      "file": "login-1440-firefox.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/login",
+      "browser": "firefox"
+    },
+    {
+      "file": "catalog-1440-firefox.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/catalog",
+      "browser": "firefox"
+    },
+    {
+      "file": "generator-plan-1440-firefox.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/generator",
+      "browser": "firefox"
+    },
+    {
+      "file": "assistant-1440-firefox.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/assistant",
+      "browser": "firefox"
+    },
+    {
+      "file": "home-1440-edge.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/",
+      "browser": "edge"
+    },
+    {
+      "file": "login-1440-edge.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/login",
+      "browser": "edge"
+    },
+    {
+      "file": "generator-plan-1440-edge.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://localhost:3000/generator",
+      "browser": "edge"
+    }
+  ],
+  "finishedAt": "2026-12-23T19:44:04.674Z"
+}

@@ -50,7 +50,7 @@ MCP-сервер перенесён с прототипа SQLite на PostgreSQL
 - Доступность: контраст ключевых пар ≥ 4.5:1 (исправлен зелёный `#15803D` — 5,02:1), видимый `focus-visible`, skip-link, `prefers-reduced-motion`, тач-цели ≥ 44 px, семантика и ARIA.
 - Архитектурная схема ЛР7: [`lr7/web-architecture.svg`](../lr7/web-architecture.svg); дизайн-система: [AI-Coach-web/docs/design-system.md](https://github.com/fpmi-hci-2026/AI-Coach-web/blob/master/docs/design-system.md).
 
-**Статус на промежуточном этапе подготовки отчёта:** в репозитории `AI-Coach-web` (`fababff`) готовы лендинг, вход/регистрация, каталог, API-клиент и дизайн-система; экраны генератора, выполнения тренировки, истории, профиля, админки и ИИ-помощника находятся в разработке. Скриншоты и проверки web (Lighthouse, W3C, скриншоты разрешений) будут добавлены в отчёт после завершения web-части.
+**Реализация ЛР8–ЛР9:** завершены все экраны — лендинг, вход/регистрация, восстановление пароля (`/forgot-password`, `/reset-password`), каталог, генератор (`/generator`), выполнение тренировки (`/workout/[workoutId]`), история (`/history`), профиль (`/profile`), админка (`/admin`) и ИИ-помощник (`/assistant`); добавлены логотип и favicon (`public/logo.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`). Скриншоты и проверки web (Lighthouse, W3C Nu Checker, разрешения 320–1920, Chromium/Firefox/Edge) — в [Лабораторная-8](../Лабораторная-8.md) и [Проверках ЛР8](checks.md).
 
 ---
 

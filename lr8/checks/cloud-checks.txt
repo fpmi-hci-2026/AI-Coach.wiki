@@ -1,0 +1,27 @@
+Проверка облачных сервисов AI Coach
+Дата/время: 2026-12-23 22:38:41 +03:00 (Europe/Moscow)
+
+Backend (Render): https://ai-coach-backend-8im3.onrender.com
+- GET /health -> 200 за 42.6 с (холодный старт Render free), тело: {"status":"ok","version":"1.0.0"}
+- GET /health/db -> 200 за 0.2 с, тело: {"status":"ok","database":"ok"}
+- GET /api/workouts/form-data -> 200 за 0.3 с, длина 591 байт (muscles, equipment, injuries, levels, types)
+- GET /openapi.json -> 200, 31 путь; присутствуют /api/workouts/generate и /api/admin/stats
+- GET /api/exercises?skip=0&limit=1 -> 200, Content-Range: exercises 0-0/2909
+- POST /api/workouts/generate без токена -> 401
+Повторная проверка GET /health: 200, {"status":"ok","version":"1.0.0"}
+
+Web (Vercel): https://ai-coach-web-tau.vercel.app
+- GET / -> 200 (0.8 с), содержит logo.svg и icon-192 (обновлённая сборка ЛР8)
+- GET /login -> 200 (0.4 с)
+- GET /register -> 200 (0.4 с)
+- GET /catalog -> 200 (0.3 с)
+- GET /generator -> 200 (0.3 с)
+- GET /history -> 200 (0.3 с)
+- GET /profile -> 200 (0.4 с)
+- GET /admin -> 200 (0.4 с)
+- GET /assistant -> 200 (0.3 с)
+- GET /forgot-password -> 200 (0.6 с)
+Защищённые маршруты без токена отдают оболочку приложения (страница входа/редирект на клиенте).
+
+Примечание: локальные проверки Lighthouse/W3C/скриншоты выполнялись на production-стеке
+(PG 16 + backend :8000 + web :3000, standalone-образ Next.js) из AI-Coach-web/e2e/docker-compose.e2e.yml.

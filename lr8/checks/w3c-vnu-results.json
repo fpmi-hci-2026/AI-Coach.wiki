@@ -1,0 +1,139 @@
+{
+  "admin": {
+    "errors": 0,
+    "warnings": 5,
+    "messages": [
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      }
+    ]
+  },
+  "assistant": {
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "catalog": {
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "forgot-password": {
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "generator": {
+    "errors": 0,
+    "warnings": 1,
+    "messages": [
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed."
+      }
+    ]
+  },
+  "history": {
+    "errors": 0,
+    "warnings": 6,
+    "messages": [
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      },
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+      }
+    ]
+  },
+  "home": {
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "login": {
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "profile": {
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "register": {
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "workout": {
+    "errors": 0,
+    "warnings": 1,
+    "messages": [
+      {
+        "type": "info",
+        "subType": "warning",
+        "line": 1,
+        "message": "Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed."
+      }
+    ]
+  }
+}
