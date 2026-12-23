@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>ЛР9 — Автоматизированное тестирование веб-приложения AI Coach</title>
+<style>
+  @page { size: A4; margin: 15mm 13mm 15mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif; color: #1f2937; font-size: 10pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 23pt; line-height: 1.15; color: #0f172a; margin: 0 0 10px; }
+  h2 { font-size: 14.5pt; color: #1d4ed8; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #dbeafe; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #0f172a; margin: 14px 0 5px; page-break-after: avoid; }
+  p { margin: 5px 0 8px; }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.6pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+  a { color: #1d4ed8; text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 8.9pt; }
+  th { background: #eff6ff; color: #0f172a; text-align: left; padding: 6px 7px; border: 1px solid #bfdbfe; font-weight: 600; }
+  td { padding: 5px 7px; border: 1px solid #dbe3ef; vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  .small { font-size: 8.6pt; color: #475569; }
+  .muted { color: #64748b; }
+  .cover { min-height: 247mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .cover__top { padding-top: 18mm; }
+  .cover__kicker { font-size: 10.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #1d4ed8; font-weight: 700; }
+  .cover__subtitle { font-size: 13pt; color: #334155; margin: 8px 0 22px; }
+  .cover__meta { margin-top: 16px; width: 78%; }
+  .cover__meta td { border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 10pt; }
+  .cover__meta td:first-child { color: #64748b; width: 34%; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0 14px; }
+  .card { border: 1px solid #bfdbfe; border-radius: 8px; padding: 9px 11px; background: #f8fbff; page-break-inside: avoid; }
+  .card__value { font-size: 17pt; font-weight: 700; color: #1d4ed8; line-height: 1.15; }
+  .card__label { font-size: 8.4pt; color: #475569; margin-top: 2px; }
+  .callout { border-left: 4px solid #1d4ed8; background: #eff6ff; padding: 8px 11px; border-radius: 0 6px 6px 0; margin: 9px 0; page-break-inside: avoid; }
+  .ok { color: #15803d; font-weight: 600; }
+  .warn { color: #b45309; font-weight: 600; }
+  .red { color: #b91c1c; font-weight: 600; }
+  .page-break { page-break-before: always; }
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 10px 0 12px; }
+  .flow__box { flex: 1; border: 1px solid #bfdbfe; border-radius: 7px; padding: 8px; background: #f8fbff; font-size: 8.4pt; }
+  .flow__box strong { display: block; color: #1d4ed8; font-size: 9pt; margin-bottom: 3px; }
+  .flow__arrow { align-self: center; color: #1d4ed8; font-size: 15pt; font-weight: 700; }
+  .diagram { border: 1px solid #dbe3ef; border-radius: 8px; padding: 8px; margin: 8px 0 12px; page-break-inside: avoid; }
+  .caption { font-size: 8.3pt; color: #64748b; margin-top: 3px; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 8pt; font-weight: 600; }
+  .pill--ok { background: #dcfce7; color: #166534; }
+  .pill--red { background: #fee2e2; color: #991b1b; }
+  .pill--info { background: #dbeafe; color: #1e40af; }
+  pre { background: #0f172a; color: #e2e8f0; border-radius: 6px; padding: 8px 10px; font-family: Consolas, monospace; font-size: 8pt; line-height: 1.35; white-space: pre-wrap; margin: 6px 0 10px; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ===================== ОБЛОЖКА ===================== -->
+<section class="cover">
+  <div class="cover__top">
+    <div class="cover__kicker">Лабораторная работа №9</div>
+    <h1>Автоматизированное тестирование веб-приложения AI Coach</h1>
+    <p class="cover__subtitle">Отчёт о тестировании: Playwright + TypeScript + POM, API-тесты, визуальная регрессия, доступность (axe), нагрузочный smoke (k6), дефекты red → green, CI</p>
+    <table class="cover__meta">
+      <tr><td>Проект</td><td>AI-фитнес-ассистент (AI Coach)</td></tr>
+      <tr><td>Объект тестирования</td><td>AI-Coach-web (Next.js 16) и REST API AI-Coach-backend (FastAPI + PostgreSQL 16)</td></tr>
+      <tr><td>Контракт</td><td>openapi/openapi.yaml — 31 путь / 44 операции</td></tr>
+      <tr><td>Дата</td><td>23.12.2026</td></tr>
+      <tr><td>Версия отчёта</td><td>1.0 (итоговая)</td></tr>
+    </table>
+    <div class="cards">
+      <div class="card"><div class="card__value">190</div><div class="card__label">исполнений E2E-набора в финальном локальном прогоне: 23 API + 166 UI + 1 setup, 0 failed</div></div>
+      <div class="card"><div class="card__value">98,94 %</div><div class="card__label">покрытие строк критичных модулей web (86 unit-тестов; порог 60 %)</div></div>
+      <div class="card"><div class="card__value">4</div><div class="card__label">реальных дефекта (BUG-01…BUG-04), исправлены по циклу red → green</div></div>
+      <div class="card"><div class="card__value">p95 12,46 мс</div><div class="card__label">k6 smoke: 7446 запросов, 0 % ошибок, 100 % проверок (порог 500 мс)</div></div>
+      <div class="card"><div class="card__value">83 / 23</div><div class="card__label">логических UI-тестов / API-тестов (≥ 30 / ≥ 10 по требованиям ЛР9)</div></div>
+      <div class="card"><div class="card__value">0 serious</div><div class="card__label">нарушений axe (critical/serious) на 9 экранах и вкладках после исправлений</div></div>
+    </div>
+  </div>
+  <div class="small">Отчёт подготовлен по результатам фактических прогонов; ссылки на CI, артефакты и коммиты приведены в разделах 6–9. SonarQube не настраивался, quality gate не подтверждён.</div>
+</section>
+
+<!-- ===================== 1. ЦЕЛЬ И ОБЪЕКТ ===================== -->
+<h2>1. Цель, объект и границы тестирования</h2>
+<p><strong>Цель</strong> — подтвердить работоспособность критических пользовательских сценариев веб-приложения и контракта API, построить поддерживаемую инфраструктуру автоматизированного тестирования, встроенную в CI, найти и закрыть реальные дефекты, собрать метрики и отчётность.</p>
+<p><strong>Объект:</strong> <code>AI-Coach-web</code> (маршруты <code>/</code>, <code>/login</code>, <code>/register</code>, <code>/forgot-password</code>, <code>/reset-password</code>, <code>/catalog</code>, <code>/generator</code>, <code>/workout/[workoutId]</code>, <code>/history</code>, <code>/profile</code>, <code>/admin</code>, <code>/assistant</code>) и REST API <code>AI-Coach-backend</code> по замороженному контракту OpenAPI (31 путь / 44 операции). Перед началом работ подтверждено, что все основные экраны реализованы (не заглушки), <code>data-testid</code> задокументированы в <code>docs/test-ids.md</code>.</p>
+<p><strong>В объёме:</strong> UI E2E (Playwright + TypeScript + POM), API-тесты (Playwright <code>request</code>), визуальная регрессия, доступность (axe-core + клавиатура), адаптивность 375×812 и 1440×900, кроссбраузерность Chromium + Firefox, нагрузочный smoke k6, Docker-стенд, E2E CI, дефекты red → green, модульное покрытие web и фиксация покрытия backend.</p>
+<p><strong>Вне объёма:</strong> нативное мобильное приложение (US-07 офлайн-режим), MCP-сервер (проверен в ЛР8), углублённое нагрузочное тестирование, Safari/WebKit, ручная экспертная оценка эстетики и медицинской корректности контента (чек-листы ЛР6), подтверждение сброса пароля валидным токеном через UI (нет доставки писем; валидный сценарий покрыт pytest backend).</p>
+
+<!-- ===================== 2. ПИРАМИДА ===================== -->
+<h2>2. Пирамида тестирования и фактические объёмы</h2>
+<div class="diagram">
+<svg viewBox="0 0 720 360" width="100%" height="300" role="img" aria-label="Пирамида тестирования AI Coach">
+  <polygon points="20,330 700,330 630,250 90,250" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+  <polygon points="90,243 630,243 570,168 150,168" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1.5"/>
+  <polygon points="150,161 570,161 510,86 210,86" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
+  <polygon points="216,79 504,79 456,12 264,12" fill="#60a5fa" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="360" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Модульные: Vitest 86 (web, 98,94 %) + pytest 169 (backend, 97,24 %)</text>
+  <text x="360" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Интеграционные API: 23 теста (Playwright request, контракт OpenAPI)</text>
+  <text x="360" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">UI E2E: 83 логических теста → 166 исполнений (Chromium + Firefox)</text>
+  <text x="360" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Visual 12 · axe 5 + клавиатура 2 · k6 smoke</text>
+</svg>
+<div class="caption">Рисунок 1. Пирамида тестирования: много быстрых модульных тестов, средний слой API-контракта и небольшой верхний слой пользовательских E2E-сценариев и специализированных проверок.</div>
+</div>
+<table>
+  <tr><th>Уровень</th><th>Инструмент</th><th>Что проверяется</th><th>Факт</th></tr>
+  <tr><td>Модульные web</td><td>Vitest 3.2 + v8 coverage</td><td>API-клиент, валидация, генератор, тренировки/таймер/статусы, профиль, история, админка, форматирование, JWT</td><td><strong>86 тестов</strong> (11 файлов), 100 % pass, <strong>98,94 % строк / 97,90 % ветвей / 100 % функций</strong> (порог 60 %)</td></tr>
+  <tr><td>Модульные backend</td><td>pytest</td><td>44 операции, сервисы, безопасность, миграции, seed, импорт, MCP</td><td><strong>169 тестов</strong>, покрытие <strong>97,24 %</strong> (по отчёту backend CI; backend в ЛР9 не изменялся)</td></tr>
+  <tr><td>Интеграционные API</td><td>Playwright <code>request</code></td><td>Контракт, JSON-схемы, коды 200/201/400/401/403/404/409/422, <code>Content-Range</code>, Bearer/JWT, роли, CRUD, 409/404, идемпотентность</td><td><strong>23 теста</strong> (API-01…API-23), отдельный прогон 13,0 с</td></tr>
+  <tr><td>UI E2E</td><td>Playwright 1.66 + TypeScript + POM</td><td>Аутентификация, каталог, генератор, выполнение, история, профиль, админка, состояния, адаптивность</td><td><strong>83 логических теста</strong> (76 desktop 1440×900 + 7 mobile 375×812) → <strong>166 UI-исполнений</strong> в Chromium и Firefox</td></tr>
+  <tr><td>Визуальная регрессия</td><td><code>toHaveScreenshot</code></td><td><code>/login</code>, <code>/catalog</code>, <code>/generator</code>, <code>/history</code> (desktop) и <code>/login</code>, <code>/catalog</code> (mobile)</td><td><strong>6 тестов × 2 браузера = 12 сравнений</strong>; win32- и linux-эталоны; <code>maxDiffPixelRatio=0,02</code></td></tr>
+  <tr><td>Доступность</td><td><code>@axe-core/playwright</code> + клавиатура</td><td>9 экранов/вкладок (WCAG 2.0/2.1 A/AA), Tab/Enter, skip-link</td><td><strong>7 тестов</strong>: 0 critical/serious после исправления BUG-02 и BUG-03</td></tr>
+  <tr><td>Нагрузочный smoke</td><td>k6 (Docker <code>grafana/k6</code>)</td><td><code>GET /health</code>, <code>GET /api/exercises?skip=0&amp;limit=12</code>, <code>GET /api/workouts/form-data</code></td><td>10 VU × 30 с: <strong>7446 запросов</strong> (247,29 req/s), 0 % ошибок, <strong>p95 12,46 мс</strong>, checks 100 %</td></tr>
+  <tr><td>Ручные чек-листы</td><td>Чек-листы ЛР6</td><td>Эстетика, тональность текстов, экспертная корректность</td><td>Выборочно; автоматизируемая часть перекрыта</td></tr>
+</table>
+
+<div class="callout"><strong>Гибридный подход.</strong> Подготовка данных (уникальные пользователи, тренировки, профиль, записи справочников) и проверка контракта выполняются через API — это быстро и стабильно. Пользовательские пути, валидация форм, состояния интерфейса, клавиатура и доступность проверяются через UI. UI-тесты проверяют постусловия через API (например, после оценки/замены/создания записи в админке).</div>
+
+<!-- ===================== 3. PLAYWRIGHT ===================== -->
+<h2>3. Обоснование выбора Playwright</h2>
+<ul>
+  <li><strong>Единый инструмент для всех уровней:</strong> UI-тесты в Chromium и Firefox, API-тесты через встроенный <code>request</code>, визуальная регрессия <code>toHaveScreenshot</code>, интеграция с <code>@axe-core/playwright</code>, HTML + JUnit + JSON отчёты — без сборки нескольких фреймворков.</li>
+  <li><strong>Авто-ожидания и стабильность:</strong> locator-действия и <code>expect</code> автоматически повторяются до выполнения условия; в тестах нет <code>sleep</code>/<code>waitForTimeout</code>, что устраняет основную причину flaky-тестов.</li>
+  <li><strong>Семантические локаторы:</strong> приоритет у <code>data-testid</code> из <code>docs/test-ids.md</code>, ARIA-ролей, label и текста ошибок; CSS-классы не используются как основа селекторов, поэтому рефакторинг стилей не ломает тесты.</li>
+  <li><strong>Изоляция и скорость:</strong> каждый тест получает собственный <code>BrowserContext</code>, уникальные данные через API; <code>storageState</code> переиспользует сессии администратора и seed-пользователя; параллельный запуск по проектам и файлам.</li>
+  <li><strong>Диагностика падений:</strong> автоматические screenshot, trace и video при падении (<code>only-on-failure</code> / <code>retain-on-failure</code>), воспроизведение через <code>npx playwright show-trace</code>.</li>
+  <li><strong>Кроссбраузерность и viewport:</strong> проекты <code>desktop-chromium</code>, <code>desktop-firefox</code> (1440×900) и <code>mobile-chromium</code>, <code>mobile-firefox</code> (375×812).</li>
+  <li><strong>CI-дружественность:</strong> официальный образ/установка браузеров с зависимостями, ненулевой exit code при падении, машиночитаемые JUnit/JSON для анализа flaky.</li>
+  <li><strong>Альтернативы:</strong> Cypress хуже подходит для API- и кроссбраузерных (Firefox) проверок и имеет иной модель ожиданий; Selenium требует ручной реализации ожиданий и отчётности; pytest + requests покрывает только API. Playwright даёт наибольшее покрытие при меньшей связности кода.</li>
+</ul>
+
+<!-- ===================== 4. POM И ДАННЫЕ ===================== -->
+<h2>4. Архитектура POM, фикстуры и тестовые данные</h2>
+<div class="flow">
+  <div class="flow__box"><strong>tests/*.spec.ts</strong>Только сценарии и assertions (<code>expect</code>). 15 spec-файлов: 3 API, 12 UI.</div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__box"><strong>pages/*.page.ts</strong>12 Page Objects: локаторы и методы-действия/чтения состояния. Assertions внутри POM отсутствуют.</div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__box"><strong>fixtures/test.ts</strong><code>api</code> (ApiClient), <code>user</code> (уникальный пользователь), <code>adminToken</code>, <code>loginAs(token, path)</code>.</div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__box"><strong>utils/*</strong><code>env.ts</code> (профили local/ci, .env), <code>data.ts</code> (уникальные данные), <code>api-client.ts</code> (подготовка и постусловия).</div>
+</div>
+<div class="caption">Рисунок 2. Слои тестового проекта <code>AI-Coach-web/e2e</code>.</div>
+<table>
+  <tr><th>Элемент</th><th>Реализация</th></tr>
+  <tr><td>Page Objects</td><td><code>base.page.ts</code>, <code>app-shell.page.ts</code>, <code>login.page.ts</code>, <code>register.page.ts</code>, <code>catalog.page.ts</code>, <code>generator.page.ts</code>, <code>workout.page.ts</code>, <code>history.page.ts</code>, <code>profile.page.ts</code>, <code>admin.page.ts</code> (+ общие компоненты в тестах)</td></tr>
+  <tr><td>storageState</td><td><code>tests/setup/auth.setup.ts</code> (проект <code>setup</code>, зависимость desktop/mobile-проектов) логинится через API и сохраняет <code>.auth/admin.json</code> и <code>.auth/user.json</code>; файлы в <code>.gitignore</code></td></tr>
+  <tr><td>Изоляция</td><td>Уникальный e-mail/название на тест: <code>timestamp + pid + счётчик</code>; подготовка через API; очистка созданных записей в <code>finally</code>; восстановление активного профиля весов; seed-пользователь — только read-only сценарии</td></tr>
+  <tr><td>Профили окружения</td><td><code>E2E_PROFILE=local|ci</code>; <code>.env</code> (не коммитится) + <code>.env.example</code>; <code>BASE_URL</code>, <code>API_URL</code>, <code>ADMIN_EMAIL/PASSWORD</code>, <code>USER_EMAIL/PASSWORD</code>, таймауты; в CI — переменные workflow и <code>CI=true</code></td></tr>
+  <tr><td>Retries и flaky</td><td>Локально <code>retries=0</code>; в CI <code>retries=1</code>, <code>workers=2</code>, <code>forbidOnly=true</code>. Результаты сохраняются в <code>test-results/results.json</code> и HTML-отчёт</td></tr>
+  <tr><td>Отчёты и артефакты</td><td>HTML (<code>playwright-report/</code>), JUnit XML (<code>test-results/junit.xml</code>), JSON (<code>test-results/results.json</code>), при падении — <code>test-results/artifacts/</code> (screenshot, trace, video)</td></tr>
+  <tr><td>Окружение E2E</td><td><code>e2e/docker-compose.e2e.yml</code>: PostgreSQL 16 (healthcheck) + backend (миграции → seed → импорт 2909 упражнений → Uvicorn :8000) + web (Next.js standalone :3000, <code>HOSTNAME=0.0.0.0</code>). Лимитер <code>/api/users/*</code> включён с порогом 10000/мин, чтобы параллельные тесты не упирались в 429</td></tr>
+  <tr><td>Селекторы</td><td><code>data-testid</code> из <code>docs/test-ids.md</code>, ARIA-роли (<code>dialog</code>, <code>tab</code>, <code>alert</code>, <code>status</code>), label, тексты сообщений; динамические id из API</td></tr>
+</table>
+<p><strong>Структура тестов:</strong> desktop — <code>auth</code> (14), <code>catalog</code> (8), <code>generator</code> (8), <code>workout</code> (9), <code>history</code> (6), <code>profile</code> (5), <code>admin</code> (11), <code>states</code> (4), <code>a11y</code> (7), <code>visual</code> (4); mobile — <code>mobile</code> (5), <code>mobile-visual</code> (2); API — <code>auth-catalog</code> (8), <code>workouts</code> (7), <code>admin</code> (8).</p>
+
+<!-- ===================== 5. ТРАССИРУЕМОСТЬ ===================== -->
+<h2>5. Трассируемость требований и тест-дизайн</h2>
+<p>Оформлено <strong>53 функциональных и нефункциональных тест-кейса</strong> (AUTH 9, CAT 6, GEN 8, FB 5, HIST 4, ADM 8, A11Y 5, STATES 4 — с учётом визуальной регрессии в A11Y-05) и <strong>4 регрессионных</strong> тест-кейса дефектов; требование «≥ 20 тест-кейсов» перевыполнено. Применены техники классов эквивалентности, граничных значений (пароль 7/8, длительность 29/30/120/121, 8/9 мышц, оценка 0/1/10/−1, веса −0,1/1,1), таблиц состояний (loading/empty/error/retry, роли, таймер) и попарного тестирования фильтров.</p>
+<table>
+  <tr><th>User Story</th><th>Тест-кейсы</th><th>Фактические автотесты</th><th>Статус</th></tr>
+  <tr><td>US-01 регистрация/вход/сессия</td><td>TC-AUTH-01…09, TC-STATES-03</td><td><code>ui/auth.spec.ts</code> (14); API-02…05; unit validation/auth/client</td><td class="ok">Пройден</td></tr>
+  <tr><td>US-02 генерация плана</td><td>TC-GEN-01, 02, 05…08; TC-STATES-04</td><td><code>ui/generator.spec.ts</code>, <code>ui/states.spec.ts</code>; API-09, 10; unit generator</td><td class="ok">Пройден</td></tr>
+  <tr><td>US-03 безопасность ограничений</td><td>TC-GEN-03, 05, 07</td><td><code>ui/generator.spec.ts</code> (Spine, проверка <code>Spine_Load=0</code> в API); API-11</td><td class="ok">Пройден</td></tr>
+  <tr><td>US-04 объяснимость XAI</td><td>TC-GEN-04, TC-CAT-02</td><td><code>ui/generator.spec.ts</code> (XAI-модалка, BUG-04); API-09, API-12</td><td class="ok">Пройден</td></tr>
+  <tr><td>US-05 каталог и поиск</td><td>TC-CAT-01…06; TC-STATES-01, 02, 04</td><td><code>ui/catalog.spec.ts</code> (8); API-07, API-08; unit client</td><td class="ok">Пройден</td></tr>
+  <tr><td>US-06 история и статистика</td><td>TC-HIST-01…04; TC-FB-02</td><td><code>ui/history.spec.ts</code> (6); <code>ui/workout.spec.ts</code> (переход в историю); API-15</td><td class="ok">Пройден</td></tr>
+  <tr><td>US-07 офлайн (mobile)</td><td>—</td><td>Вне объёма web-автоматизации</td><td class="muted">Вне объёма</td></tr>
+  <tr><td>US-08 оценка/пропуск/замена</td><td>TC-FB-01…05; TC-REG-01</td><td><code>ui/workout.spec.ts</code> (9); API-12, 13, 14; unit workouts</td><td class="ok">Пройден</td></tr>
+  <tr><td>US-09 справочники, RBAC</td><td>TC-ADM-01, 02, 05…08; TC-REG-03</td><td><code>ui/admin.spec.ts</code> (11); API-16…19, 21, 22; unit admin</td><td class="ok">Пройден</td></tr>
+  <tr><td>US-10 веса модели</td><td>TC-ADM-03, 08; TC-REG-02</td><td><code>ui/admin.spec.ts</code> (веса, инвариант 409); API-20</td><td class="ok">Пройден</td></tr>
+  <tr><td>НФТ (SRS 5.1, 6.2, 6.5)</td><td>TC-A11Y-01…05; TC-STATES-01…04</td><td><code>a11y.spec.ts</code> (7), <code>mobile.spec.ts</code> (5), <code>visual.spec.ts</code> (4), <code>mobile-visual.spec.ts</code> (2); k6; unit-покрытие</td><td class="ok">Пройден</td></tr>
+</table>
+<p class="small">Полные таблицы: <code>lr9/test-cases.md</code> (57 записей), <code>lr9/traceability-matrix.md</code> (US → TC → конкретные тесты, API-01…API-23).</p>
+
+<!-- ===================== 6. МЕТРИКИ ===================== -->
+<h2 class="page-break">6. Метрики прогонов</h2>
+<h3>6.1. Финальный локальный прогон (retries = 0)</h3>
+<table>
+  <tr><th>Набор</th><th>Команда</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Flaky</th><th>Длительность</th></tr>
+  <tr><td>Unit web (Vitest)</td><td><code>npm run test:coverage</code></td><td>86</td><td>0</td><td>0</td><td>0</td><td>1,5 с</td></tr>
+  <tr><td>API (Playwright project api)</td><td><code>npx playwright test --project=api</code></td><td>23</td><td>0</td><td>0</td><td>0</td><td>13,0 с</td></tr>
+  <tr><td>UI E2E Chromium + Firefox (1440×900 и 375×812)</td><td><code>npx playwright test --workers=4</code></td><td>190 исполнений<br/><span class="small">(23 API + 166 UI + 1 setup)</span></td><td>0</td><td>0</td><td>0</td><td>2,5 мин</td></tr>
+  <tr><td>В том числе visual</td><td><code>--grep "@visual"</code></td><td>12 сравнений (+ setup)</td><td>0</td><td>0</td><td>0</td><td>20,0 с</td></tr>
+  <tr><td>k6 smoke</td><td><code>grafana/k6 run smoke.js</code></td><td>7446 HTTP-запросов, 17374/17374 checks</td><td>0</td><td>—</td><td>—</td><td>30 с</td></tr>
+</table>
+<p class="small">Локальная конфигурация: Windows 11, Node.js 24, Playwright 1.66.1, Docker Desktop 29.8, стек <code>e2e/docker-compose.e2e.yml</code>. Локально <code>retries=0</code>, поэтому flaky-тесты не маскируются; в финальном прогоне нестабильности не выявлено.</p>
+
+<h3>6.2. Покрытие кода</h3>
+<table>
+  <tr><th>Модуль</th><th>Тестов</th><th>Statements / Lines</th><th>Branches</th><th>Functions</th><th>Порог</th></tr>
+  <tr><td><code>src/lib/**</code> (web, Vitest v8)</td><td>86</td><td><strong>98,94 %</strong></td><td>97,90 %</td><td>100 %</td><td>60 %</td></tr>
+  <tr><td><code>app/**</code> (backend, pytest-cov)</td><td>169</td><td colspan="3"><strong>97,24 %</strong> (по отчёту backend CI; backend не изменялся)</td><td>60 %</td></tr>
+</table>
+<p class="small">Непокрытые строки web — защитные ветки форматирования дат/чисел и обработчики исключений (осознанно не гоняем ради ветвления). Новый модуль статусов элементов покрыт unit-тестами на 100 % (добавлен при исправлении BUG-01).</p>
+
+<h3>6.3. Нагрузочный smoke (k6)</h3>
+<table>
+  <tr><th>Метрика</th><th>Значение</th><th>Порог</th><th>Итог</th></tr>
+  <tr><td>Сценарий</td><td>10 VU, 30 с; <code>/health</code>, <code>/api/exercises?skip=0&amp;limit=12</code>, <code>/api/workouts/form-data</code></td><td>—</td><td>—</td></tr>
+  <tr><td><code>http_req_duration</code> p95</td><td><strong>12,46 мс</strong> (avg 6,59 мс, max 66,12 мс)</td><td>p95 &lt; 500 мс</td><td class="ok">PASS</td></tr>
+  <tr><td><code>http_req_failed</code></td><td><strong>0,00 %</strong> (0 из 7446)</td><td>&lt; 1 %</td><td class="ok">PASS</td></tr>
+  <tr><td><code>checks</code></td><td><strong>100 %</strong> (17374 из 17374)</td><td>&gt; 99 %</td><td class="ok">PASS</td></tr>
+  <tr><td>Пропускная способность</td><td>7446 запросов (247,29 req/s), 2482 итерации (82,43 iter/s)</td><td>—</td><td>—</td></tr>
+</table>
+<p class="small">Скрипт: <code>e2e/k6/smoke.js</code>; результаты: <code>e2e/k6/results/smoke-summary.json</code> и <code>smoke-run.txt</code>; в CI результат публикуется артефактом <code>k6-smoke</code>.</p>
+
+<!-- ===================== 7. ДЕФЕКТЫ ===================== -->
+<h2>7. Дефекты и цикл red → green</h2>
+<p>В ходе тестирования найдено <strong>4 реальных дефекта</strong> в <code>AI-Coach-web</code> (1 функциональный и 3 доступности). Для каждого сначала зафиксирован падающий автотест, красный прогон CI, затем исправление и зелёный регрессионный прогон. Backend не изменялся; дефектов, требующих изменения контракта API, не выявлено.</p>
+<table>
+  <tr><th>ID</th><th>Дефект</th><th>Severity / Priority</th><th>Регрессионный тест</th><th>Fix (коммит)</th></tr>
+  <tr><td><strong>BUG-01</strong></td><td>После замены упражнения статус показывает «Оценка -1 / 10» вместо «Не оценено»; слот получает стиль оценённого</td><td>Medium / High</td><td><code>workout.spec.ts</code> → «BUG-01: после замены упражнения статус не показывает «Оценка -1 / 10»»; unit <code>workouts.test.ts</code></td><td><code>75776d5</code></td></tr>
+  <tr><td><strong>BUG-02</strong></td><td>Контраст подсказки <code>.choice__hint</code> в выбранном варианте на <code>/generator</code> — 4,44:1 (&lt; 4,5:1, WCAG 1.4.3); axe <code>color-contrast</code> (serious)</td><td>Medium / Medium</td><td><code>a11y.spec.ts</code> → «axe: /catalog и /generator… (BUG-02…)»</td><td><code>0bc4f67</code></td></tr>
+  <tr><td><strong>BUG-03</strong></td><td>Доступное имя кнопок не содержит видимый текст (<code>/admin</code>: «Редактировать…» vs «Изменить», «Открыть карточку…» vs «Карточка»; <code>/assistant</code>: «Скопировать…» vs «Копировать»); axe <code>label-content-name-mismatch</code> (serious)</td><td>Medium / Medium</td><td><code>a11y.spec.ts</code> → «axe: /assistant… (BUG-03)», «axe: все вкладки /admin… (BUG-03)»</td><td><code>1797460</code></td></tr>
+  <tr><td><strong>BUG-04</strong></td><td>Закрытие XAI-модалки клавишей Escape не возвращает фокус на кнопку-источник (фокус уходит на <code>&lt;body&gt;</code>)</td><td>Low–Medium / Medium</td><td><code>generator.spec.ts</code> → «XAI-модалка: … Escape … фокус возвращается»</td><td><code>6f29911</code></td></tr>
+</table>
+<table>
+  <tr><th>Фаза</th><th>Ссылка / коммит</th><th>Результат</th></tr>
+  <tr><td><span class="pill pill--red">RED</span> E2E CI run 51410206771</td><td><a href="https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51410206771">actions/runs/51410206771</a> (commit <code>3283ba8</code>, 23.12.2026 18:44–18:51 UTC)</td><td class="red">failure на шаге «Run Playwright tests»; падали регрессионные тесты BUG-01…BUG-04 в Chromium и Firefox</td></tr>
+  <tr><td><span class="pill pill--ok">GREEN</span> E2E CI run 51412215504</td><td><a href="https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51412215504">actions/runs/51412215504</a> (commit <code>6f29911</code>, 18:54–19:01 UTC)</td><td class="ok">success: все не-visual тесты (178 исполнений) + k6; CI quality/build — success</td></tr>
+  <tr><td><span class="pill pill--ok">GREEN</span> финальный E2E CI run 51413682271</td><td><a href="https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51413682271">actions/runs/51413682271</a> (commit <code>cd054d6</code>, visual-тесты и Linux-эталоны)</td><td class="ok">success: полный набор 190 исполнений, включая 12 визуальных сравнений</td></tr>
+</table>
+<p class="small">Подробные карточки дефектов: <code>lr9/defects/BUG-01.md</code>…<code>BUG-04.md</code> и <code>AI-Coach-web/docs/defects/</code> (окружение, шаги, ожидаемый/фактический результат, причина, исправление, вложения).</p>
+
+<!-- ===================== 8. FLAKY ===================== -->
+<h2>8. Flaky-тесты и стабилизация</h2>
+<p>Политика: локально <code>retries=0</code>, в CI <code>retries=1</code>; тест, прошедший со второй попытки, учитывается как flaky в JSON/HTML-отчёте и разбирается. В локальном финальном прогоне с <code>retries=0</code> все 190 исполнений прошли с первой попытки; в CI зелёные прогоны завершились успешно (при <code>retries=1</code>). На этапе отладки устранялись следующие причины нестабильности:</p>
+<table>
+  <tr><th>Проблема</th><th>Причина</th><th>Стабилизация</th></tr>
+  <tr><td>Гонки чтения состояния сразу после клика (оценка, вкладки, фильтры, ошибки полей)</td><td>Мгновенное <code>await pageObject.text()</code> до перерисовки/ответа API</td><td>Авто-ожидающие assertions <code>expect(locator).toHaveText/toBeVisible/toContainText</code> и <code>expect.poll</code> для методов POM; ожидание API-постусловий через фикстуру <code>api</code></td></tr>
+  <tr><td>Перегрузка rate limiter при параллельных тестах</td><td>Лимит 20 запросов/мин на <code>/api/users/*</code> при регистрации уникальных пользователей</td><td>В <code>e2e/docker-compose.e2e.yml</code> порог поднят до 10000/мин; сценарий 429 проверяется детерминированно через <code>page.route</code></td></tr>
+  <tr><td>Healthcheck web-контейнера падал</td><td>Next.js standalone слушал hostname контейнера, а healthcheck обращался к 127.0.0.1</td><td>В compose добавлен <code>HOSTNAME=0.0.0.0</code>; healthcheck <code>fetch('http://127.0.0.1:3000/login')</code> проходит</td></tr>
+  <tr><td>Таймер отдыха</td><td>Ожидание уменьшения счётчика</td><td><code>expect(locator).not.toHaveText(prev, { timeout: 5000 })</code> без фиксированных пауз; проверка паузы по статусу и disabled-кнопке</td></tr>
+  <tr><td>Визуальные эталоны Windows/Linux</td><td>Различия шрифтового рендеринга ОС</td><td>Эталоны хранятся по платформам и проектам; Linux-эталоны генерируются в CI-окружении; анимации отключены, <code>maxDiffPixelRatio=0,02</code></td></tr>
+  <tr><td>Шумные данные на скриншотах</td><td>Случайное имя пользователя/даты</td><td>Фиксированное имя «Визуальный тест», пустые состояния, статичные seed-данные (2909 упражнений), ожидание <code>document.fonts.ready</code></td></tr>
+  <tr><td>Общий журнал аудита под параллельными записями (API-22)</td><td>Сравнение id записей между <code>skip=0</code> и <code>skip=1</code>, когда другие воркеры дописывают записи в общий журнал и сдвигают offset</td><td>Проверка пагинации структурная: размер страницы и <code>Content-Range: audit-log 0-0/N</code>, <code>1-1/N</code>; для фильтра <code>action=create_injury</code> тест сам создаёт и удаляет уникальную запись</td></tr>
+  <tr><td>Поиск пользователя по страницам в админке (UI)</td><td>Фиксированный лимит 60 страниц: локальная БД накопила 735 пользователей, новые пользователи добавляются в конец списка (сортировка по id)</td><td>Число страниц вычисляется из общего количества пользователей (API) с запасом; тест проходит и на свежей БД, и на базе с 700+ пользователями</td></tr>
+  <tr><td>Общий активный профиль весов (API-20 и UI-тест 409)</td><td>Параллельное переключение активного профиля и чтение/действия с активным бейджем в другом воркере</td><td>Межпроцессная файловая блокировка <code>utils/lock.ts</code> вокруг операций с активным профилем весов</td></tr>
+  <tr><td>Параллельные административные изменения</td><td>Общие справочники и активный профиль весов</td><td>Уникальные имена записей, удаление в <code>finally</code>, восстановление исходного активного профиля; read-only проверки инварианта</td></tr>
+</table>
+
+<!-- ===================== 9. CI / DOCKER ===================== -->
+<h2>9. CI/CD и Docker</h2>
+<div class="flow">
+  <div class="flow__box"><strong>Checkout</strong><code>AI-Coach-web</code> + <code>AI-Coach-backend</code> в соседние каталоги runner</div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__box"><strong>Docker Compose</strong>PostgreSQL 16 + backend (миграции, seed, импорт 2909) + web standalone; healthcheck и <code>--wait</code></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__box"><strong>k6 smoke</strong>Пороги обязательны; результат — артефакт <code>k6-smoke</code></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__box"><strong>Playwright</strong>23 API + 83 UI (Chromium + Firefox, два viewport) + visual + axe; retries=1</div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__box"><strong>Публикация</strong>HTML, JUnit XML, JSON, скриншоты/trace/video при падении, docker-логи; <code>down -v</code></div>
+</div>
+<div class="caption">Рисунок 3. Пайплайн <code>.github/workflows/e2e.yml</code> (workflow E2E).</div>
+<ul>
+  <li>Триггеры: <code>push</code> (master/main/develop/lab*/feature/**), <code>pull_request</code>, <code>workflow_dispatch</code> (в т.ч. <code>update_snapshots=true</code>). <code>concurrency</code> с отменой устаревших прогонов; job timeout 45 минут.</li>
+  <li>Существующий <code>ci.yml</code> (typecheck, lint, unit-тесты с покрытием, build; Sonar-шаг пропускается без секретов) не изменён и остаётся зелёным; SonarQube quality gate <strong>не подтверждён</strong>.</li>
+  <li>При первом push с visual-тестами workflow генерирует Linux-эталоны в окружении CI, коммитит их с <code>[skip ci]</code> и продолжает полный прогон; Windows-эталоны лежат в репозитории для локальных запусков.</li>
+  <li>Ненулевой код возврата Playwright или k6 завершает job с ошибкой (подтверждено красным прогоном 51410206771).</li>
+  <li>Секреты не коммитятся: <code>e2e/.env</code> в <code>.gitignore</code>; в workflow используются только тестовые учётные записи одноразового Docker-стенда.</li>
+  <li>Бейдж статуса E2E добавлен в корневой <code>AI-Coach-web/README.md</code>.</li>
+</ul>
+
+<!-- ===================== 10. ГОТОВНОСТЬ ===================== -->
+<h2>10. Готовность к релизу и ограничения</h2>
+<table>
+  <tr><th>Критерий готовности</th><th>Статус</th></tr>
+  <tr><td>Критические пользовательские сценарии (вход, генерация, выполнение, история, профиль, админка) автоматизированы и проходят</td><td class="ok">Выполнено</td></tr>
+  <tr><td>Контракт API (31 путь / 44 операции) подтверждён 23 API-тестами, включая коды ошибок 400/401/403/404/409/422</td><td class="ok">Выполнено</td></tr>
+  <tr><td>Кроссбраузерность Chromium + Firefox, desktop 1440×900 и mobile 375×812</td><td class="ok">Выполнено</td></tr>
+  <tr><td>Доступность: 0 critical/serious axe; клавиатурные сценарии и skip-link</td><td class="ok">Выполнено (после BUG-02/BUG-03)</td></tr>
+  <tr><td>Визуальная регрессия desktop и mobile с эталонами Windows/Linux</td><td class="ok">Выполнено</td></tr>
+  <tr><td>Покрытие критичных модулей web ≥ 60 % (факт 98,94 %), backend 97,24 %</td><td class="ok">Выполнено</td></tr>
+  <tr><td>Нагрузочный smoke с порогами p95/error rate</td><td class="ok">Выполнено</td></tr>
+  <tr><td>CI E2E зелёный на финальном коммите; красный прогон дефектов зафиксирован</td><td class="ok">Выполнено</td></tr>
+  <tr><td>≥ 3 реальных дефекта с red → green и документами</td><td class="ok">4 дефекта</td></tr>
+  <tr><td>Отчётность: HTML, JUnit, JSON, артефакты падений, README, wiki, PDF</td><td class="ok">Выполнено</td></tr>
+  <tr><td>SonarQube quality gate</td><td class="warn">Не подтверждён (не настраивался)</td></tr>
+</table>
+<p><strong>Вывод:</strong> веб-приложение и контракт API готовы к защите и демонстрации по критериям ЛР9; критических дефектов в основном сценарии не осталось (единственный функциональный дефект BUG-01 исправлен и закрыт регрессионным тестом). Ограничения: подтверждение сброса пароля валидным токеном не проходит через UI (нет доставки писем; валидный сценарий — в pytest backend); rate limit 429 в UI проверяется перехватом; Safari/WebKit и нативное приложение вне объёма; ручная экспертная оценка контента — по чек-листам ЛР6; SonarQube quality gate не подтверждён.</p>
+
+<!-- ===================== 11. ПРОМПТ-ИНЖИНИРИНГ ===================== -->
+<h2 class="page-break">11. Промпт-инжиниринг: исходные промпты, итерации и проверка</h2>
+<p>Работа выполнялась с использованием ИИ-агента (LLM) в роли помощника QA-инженера. Ниже приведены исходные формулировки промптов, что сгенерировал ИИ, критика/исправления и фактическая проверка. Все метрики и результаты в отчёте получены реальными прогонами, а не сгенерированы ИИ.</p>
+<table>
+  <tr><th style="width:10%">Итерация</th><th style="width:26%">Исходный промпт (суть/цитата)</th><th style="width:22%">Что сгенерировано ИИ</th><th style="width:22%">Критика и исправления</th><th style="width:20%">Проверка (verify)</th></tr>
+  <tr>
+    <td><strong>0. Постановка</strong></td>
+    <td>«Ты — QA Automation Engineer… полностью выполнить требования ЛР9: Playwright + TypeScript + POM в <code>AI-Coach-web/e2e</code>, ≥ 30 UI и ≥ 10 API, visual, axe, k6, Docker/CI, ≥ 3 дефекта red → green, PDF-отчёт и раздел промпт-инжиниринга».</td>
+    <td>План работ, каркас проекта: <code>playwright.config.ts</code>, <code>docker-compose.e2e.yml</code>, Page Objects (10 файлов), фикстуры (<code>api</code>, <code>user</code>, <code>adminToken</code>, <code>loginAs</code>), <code>ApiClient</code>, 23 API-теста, 83 UI-теста, <code>k6/smoke.js</code>, <code>e2e.yml</code>, README.</td>
+    <td>Перед генерацией проверено, что экраны не заглушки; в постановке зафиксировано «не писать тесты на заглушки». POM разделён: assertions только в тестах. Первичный каркас потребовал отладки на реальных данных (итерации 1–2).</td>
+    <td>Ревью структуры, <code>tsc --noEmit</code>, <code>npx playwright test --list</code>; запуск против <code>docker-compose.e2e.yml</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>1. API и данные</strong></td>
+    <td>«Прогони API-тесты против реального backend, исправь расхождения с фактическим контрактом и данными; не подгоняй backend».</td>
+    <td>Первичные ожидания API-тестов (в т. ч. поиск «приседания», фильтр <code>Quadriceps + Body Only + Beginner + Strength</code>).</td>
+    <td>23/24 теста прошли, 1 упал: комбинация фильтров дала 0 результатов. Выяснено: названия упражнений датасета на английском, а для <code>Strength + Quadriceps + Body Only + Beginner</code> записей нет. Тест исправлен: поиск <code>press</code> (без учёта регистра) и отдельная проверка типа <code>Stretching</code>; тест-кейс TC-CAT-02 обновлён. Проверены реальные коды 201/400/401/403/404/409/422 и <code>Content-Range</code>.</td>
+    <td><code>npx playwright test --project=api</code> → 23 passed (13,0 с); ручная сверка с <code>openapi.yaml</code>; прогон в CI.</td>
+  </tr>
+  <tr>
+    <td><strong>2. UI и поиск дефектов</strong></td>
+    <td>«Прогони UI в Chromium, исправь локаторы и ожидания; реальные дефекты приложения не маскируй — оформляй как падающие тесты».</td>
+    <td>Первые версии 76 desktop-тестов и 5 mobile-тестов; axe-тесты; сценарии замены, таймера, CRUD админки.</td>
+    <td>Первый прогон Chromium: 56 passed / 17 failed. Разобраны: (1) 8 admin-тестов не открывали <code>/admin</code> перед вкладкой — исправлено; (2) гонки чтения состояния после клика — заменено на авто-ожидающие assertions и <code>expect.poll</code>; (3) logout на <code>/catalog</code> даёт <code>/login?next=%2Fcatalog</code> — тест уточнён; (4) axe нашёл <code>color-contrast</code> (BUG-02) и <code>label-content-name-mismatch</code> (BUG-03); (5) тесты обнаружили «Оценка -1 / 10» после замены (BUG-01) и потерю фокуса XAI по Escape (BUG-04). Эти 4 дефекта оставлены падающими как red-тесты.</td>
+    <td>Повторные прогоны в Chromium и Firefox: падают только 4 дефекта (5 логических тестов × 2 браузера). Ручная проверка каждого падения в браузере и по API.</td>
+  </tr>
+  <tr>
+    <td><strong>3. Окружение и CI</strong></td>
+    <td>«Настрой Docker Compose для E2E и workflow: стек, браузеры, k6, отчёты, артефакты, ненулевой exit code; не сломай существующий CI».</td>
+    <td><code>docker-compose.e2e.yml</code>, <code>.github/workflows/e2e.yml</code>, шаг k6, bootstrap Linux-эталонов, README.</td>
+    <td>При локальном запуске выявлены: конфликт порта 5432 с локальным PostgreSQL (порт БД не публикуется), лимит 20 запросов/мин на <code>/api/users/*</code> (в E2E-стенде порог 10000/мин), unhealthy web-контейнер из-за <code>HOSTNAME</code> (добавлено <code>HOSTNAME=0.0.0.0</code>), <code>@visual</code> в PowerShell требует кавычек, мобильные visual-тесты вынесены в <code>mobile-visual.spec.ts</code>. Красный CI-прогон 51410206771 подтвердил, что падение тестов валит job; после исправлений — зелёный 51412215504.</td>
+    <td>Локальный полный прогон; два прогона CI (red → green); проверка артефактов в API GitHub Actions; <code>ci.yml</code> остался зелёным.</td>
+  </tr>
+  <tr>
+    <td><strong>4. Исправление дефектов</strong></td>
+    <td>«Исправь BUG-01…BUG-04 в web, добавь unit-тесты на новую логику, backend не трогай».</td>
+    <td>Функции <code>isItemRated</code>/<code>workoutItemStatusLabel</code> и unit-тесты; замена цвета <code>.choice__hint</code>; согласование <code>aria-label</code> с видимым текстом; вызов <code>closeXai()</code> из обработчика Escape.</td>
+    <td>Проверено, что <code>isItemCompleted</code> (семантика «элемент обработан») не изменён; исправления минимальны и не меняют API-контракт; CSS-изменение перегенерировало только эталон <code>/generator</code>; backend и mobile не редактировались.</td>
+    <td>86 unit-тестов (98,94 % строк), локальный прогон 190/190 (retries=0), зелёный CI 51412215504, axe 0 serious/critical, визуальные эталоны 12/12.</td>
+  </tr>
+  <tr>
+    <td><strong>5. Отчётность и визуальные эталоны</strong></td>
+    <td>«Добавь visual-тесты и Linux-эталоны, обнови README, wiki, матрицу, тест-кейсы, PDF-отчёт с промпт-инжинирингом; без внутренних ролей/секретов».</td>
+    <td>4 desktop + 2 mobile visual-теста, win32-эталоны, HTML-исходник и PDF отчёта, обновлённые wiki-страницы, README, карточки дефектов.</td>
+    <td>AI-сгенерированный отчёт сверен с фактическими файлами и прогонами; убраны внутренние формулировки из публичного README; проверено отсутствие <code>.env</code>, паролей и токенов в git; честно указано, что SonarQube quality gate не подтверждён.</td>
+    <td>Финальный CI-прогон 51413682271 (success), локальный полный прогон 190/190, проверка <code>git status</code>/<code>git log</code>, ссылки на отчёты.</td>
+  </tr>
+</table>
+<div class="callout"><strong>Вывод по промпт-инжинирингу.</strong> ИИ ускорил создание каркаса POM, массовых тестов и документации, но без критической проверки и реальных прогонов результат был бы недостоверным: ИИ предложил неверные ожидания по данным и синхронные чтения состояния, а реальные дефекты были подтверждены только запуском в браузерах и axe. Ключевые правила работы: не выдумывать метрики, каждую цифру брать из прогона/файла, дефекты не маскировать, backend не менять без согласования, секреты и внутренние материалы не коммитить.</div>
+
+<!-- ===================== 12. КОМАНДЫ И ССЫЛКИ ===================== -->
+<h2>12. Команды запуска и ссылки</h2>
+<pre>cd AI-Coach-web/e2e
+npm install
+npx playwright install chromium firefox
+docker compose -f docker-compose.e2e.yml up -d --build --wait
+npm test                                  # все проекты: setup + API + UI (Chromium/Firefox) + visual + a11y
+npx playwright test --project=api         # только API-тесты (23)
+npx playwright test --project=desktop-chromium tests/ui/admin.spec.ts --grep "CRUD"
+npx playwright test --grep "@visual"      # визуальная регрессия
+npx playwright test --grep "@a11y"        # доступность
+npm run report                            # HTML-отчёт playwright-report/index.html
+docker compose -f docker-compose.e2e.yml down -v</pre>
+<table>
+  <tr><th>Артефакт</th><th>Где</th></tr>
+  <tr><td>Тестовый проект</td><td><code>AI-Coach-web/e2e/</code> (<code>README.md</code>, <code>pages/</code>, <code>fixtures/</code>, <code>utils/</code>, <code>tests/</code>, <code>k6/</code>)</td></tr>
+  <tr><td>Тест-план, тест-кейсы, матрица, отчёт</td><td><code>AI-Coach.wiki/lr9/</code> (<code>test-plan.md</code>, <code>test-cases.md</code>, <code>traceability-matrix.md</code>, <code>test-report.md</code>)</td></tr>
+  <tr><td>Дефекты</td><td><code>AI-Coach.wiki/lr9/defects/BUG-01.md</code>…<code>BUG-04.md</code>; <code>AI-Coach-web/docs/defects/</code></td></tr>
+  <tr><td>CI (red)</td><td><a href="https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51410206771">E2E run 51410206771</a></td></tr>
+  <tr><td>CI (green, после исправлений)</td><td><a href="https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51412215504">E2E run 51412215504</a></td></tr>
+  <tr><td>CI (финальный, с visual)</td><td><a href="https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/51413682271">E2E run 51413682271</a></td></tr>
+  <tr><td>k6 smoke</td><td><code>AI-Coach-web/e2e/k6/smoke.js</code>, результаты — <code>e2e/k6/results/</code></td></tr>
+</table>
+<p class="small">Отчёт подготовлен 23.12.2026. Финальный общепроектный отчёт и презентация по всем лабораторным работам используют метрики и ссылки из этого отчёта.</p>
+
+</body>
+</html>
