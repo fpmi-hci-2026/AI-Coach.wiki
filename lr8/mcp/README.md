@@ -5,7 +5,7 @@
 **БД:** PostgreSQL проекта (14 таблиц, seed, 2909 упражнений)  
 **Протокол:** MCP (`mcp 1.30.0`), транспорты `streamable-http` (порт 8001) и `stdio`
 
-Страница фиксирует фактическую проверку MCP-сервера на PostgreSQL через официальный MCP Inspector CLI и официальный Python MCP-клиент. Команды приведены в сокращённом виде; сырые ответы сохранены в каталоге [`evidence/`](evidence/).
+Страница фиксирует фактическую проверку MCP-сервера на PostgreSQL через официальный MCP Inspector CLI и официальный Python MCP-клиент. Команды приведены в сокращённом виде; сырые ответы сохранены в каталоге [`evidence/`](evidence/). Первичная проверка выполнялась при недоступном Docker daemon на локальном PostgreSQL 17; после запуска Docker дополнительно проверен полный стек `db + api + mcp` из `docker-compose.yml` (раздел 7.1, [`evidence/docker/`](evidence/docker/)).
 
 ---
 
@@ -177,9 +177,27 @@ log_audit(s, actor="audit-masking-check", action="masking_probe",
 
 ---
 
+## 7.1. Повторная проверка на стеке Docker Compose
+
+После запуска Docker daemon стек `db + api + mcp` из `AI-Coach-backend/docker-compose.yml` был поднят и проверен (`docker compose up -d --build --wait`, все три контейнера `healthy`).
+
+Поскольку на хосте порт 5432 был занят локальным PostgreSQL, а порт 8000 — локальным dev-сервером API, для запуска использована копия compose-файла с хостовыми портами `55434:5432` (db) и `18000:8000` (api); MCP опубликован на штатном порту `8001:8001`. Внутри контейнерной сети API работает на `api:8000`, MCP зависит от его healthcheck.
+
+| Проверка | Команда / запрос | Результат | Доказательство |
+| --- | --- | --- | --- |
+| Контейнеры | `docker ps` | `ai-coach-db`, `ai-coach-backend`, `ai-coach-mcp` — `Up (healthy)` | [`docker/docker_ps.txt`](evidence/docker/docker_ps.txt) |
+| REST API контейнера | `GET /health`, `/health/db`, `/api/exercises?skip=0&limit=1`, `/api/workouts/form-data` | `{"status":"ok","version":"1.0.0"}`; `{"status":"ok","database":"ok"}`; `200`, `Content-Range: exercises 0-0/2909`; `200` | SQL-проверка контейнера: `exercises=2909`, `users=2`; [`docker/docker_api_logs.txt`](evidence/docker/docker_api_logs.txt) |
+| Примитивы MCP | MCP Inspector CLI 2.13.0 → `http://127.0.0.1:8001/mcp` | 4 tool, 3 resource (1 статический + 2 шаблона), 3 prompt | [`docker/docker_inspector_*.json`](evidence/docker/) |
+| Вызовы 4 tools | `request_safe_workout_plan` (user 2, Quadriceps/Glutes, 45), `find_exercise_replacement` (item 2), `log_coaching_feedback` (item 3, rating 8), `register_injury_constraint` (Knee) | `workout_id=1`, `blocked_flags=["Spine_Load"]`; замена `Square Hop` → `Alternate Leg Diagonal Bound`; `rating=8`; `Knee_Load` добавлен | [`docker/docker_call_*.json`](evidence/docker/) |
+| Чтение 3 resources и 3 prompts | `resources/read`, `prompts/get` | все 3 ресурса вернули данные из контейнерной БД, все 3 промпта отрендерены | [`docker/docker_res_*.json`](evidence/docker/), [`docker/docker_prompt_*.json`](evidence/docker/) |
+| Аудит | SQL в контейнере `ai-coach-db` | 7 записей `mcp-agent` (все `success`) + запись `masking_probe` | [`docker/docker_audit_rows.txt`](evidence/docker/docker_audit_rows.txt) |
+| Маскирование секретов | `log_audit` внутри контейнера `ai-coach-mcp` на тестовом payload | `password`, `api_key`, `access_token` → `***`, `safe` → `visible` | [`docker/docker_masking_probe.txt`](evidence/docker/docker_masking_probe.txt) |
+
+---
+
 ## 8. Ограничения проверки
 
-- **Docker-стек `db + api + mcp` из `docker-compose.yml` локально не поднимался**: Docker daemon недоступен. Проверка выполнена на локальном PostgreSQL 17 (отдельный временный кластер) и Python-запуске `mcp_server.server`; сервис `mcp` в compose проверяется в CI job `docker`.
+- **Docker-стек `db + api + mcp`** проверен дважды: первично — без Docker (локальный PostgreSQL 17 и Python-запуск `mcp_server.server`), затем — на поднятом стеке `docker compose` (раздел 7.1, все контейнеры `healthy`).
 - **MCP Inspector использован в режиме CLI** (официальный пакет `@modelcontextprotocol/inspector@2.13.0`), без скриншотов веб-интерфейса Inspector.
 - Не проверялось подключение к Claude Desktop / Cursor / иному LLM-клиенту (в окружении нет таких клиентов) и размещение MCP на облачном Render (`render.yaml` описывает только REST API).
 - Официальный Python MCP-клиент по stdio наследует не все переменные окружения: при запуске ему нужно явно передать `DATABASE_URL` (см. `mcp_stdio_client.py`); без этого сервер использует значение из `.env`.

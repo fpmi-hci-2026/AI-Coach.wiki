@@ -1,0 +1,10 @@
+﻿{
+  "resources": [
+    {
+      "name": "resource_safety_guidelines",
+      "uri": "guidelines://safety-rules",
+      "description": "╨С╨╕╨╛╨╝╨╡╤Е╨░╨╜╨╕╤З╨╡╤Б╨║╨╕╨╣ ╤Б╨┐╤А╨░╨▓╨╛╤З╨╜╨╕╨║ ╤Б╨╛╨╛╤В╨▓╨╡╤В╤Б╤В╨▓╨╕╤П ╤В╤А╨░╨▓╨╝ ╨╕ ╨╖╨░╨┐╤А╨╡╤Й╤С╨╜╨╜╤Л╤Е ╨╜╨░╨│╤А╤Г╨╖╨╛╨║.",
+      "mimeType": "text/plain"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+﻿{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"ok\": true,\n  \"data\": {\n    \"workout_item_id\": 2,\n    \"original_exercise\": \"Square Hop\",\n    \"replacement_exercise\": {\n      \"id\": 2412,\n      \"title\": \"Alternate Leg Diagonal Bound\",\n      \"equipment\": \"Body Only\",\n      \"body_part\": \"Quadriceps\",\n      \"xai\": \"╨Ч╨░╨╝╨╡╨╜╨░: ╤В╨░ ╨╢╨╡ ╨╝╤Л╤И╤Ж╨░ Quadriceps, Spine_Load = 0; ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤М Body Only, ╤Г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner.\"\n    },\n    \"safety_note\": \"╨г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╨╡ ╨╖╨░╨╝╨╡╨╜╨╡╨╜╨╛ ╤Б ╤Б╨╛╤Е╤А╨░╨╜╨╡╨╜╨╕╨╡╨╝ ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╨╡╤З╨╜╨╛╨╣ ╨│╤А╤Г╨┐╨┐╤Л ╨╕ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╨╣ ╨╖╨┤╨╛╤А╨╛╨▓╤М╤П.\"\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "data": {
+      "workout_item_id": 2,
+      "original_exercise": "Square Hop",
+      "replacement_exercise": {
+        "id": 2412,
+        "title": "Alternate Leg Diagonal Bound",
+        "equipment": "Body Only",
+        "body_part": "Quadriceps",
+        "xai": "╨Ч╨░╨╝╨╡╨╜╨░: ╤В╨░ ╨╢╨╡ ╨╝╤Л╤И╤Ж╨░ Quadriceps, Spine_Load = 0; ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤М Body Only, ╤Г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner."
+      },
+      "safety_note": "╨г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╨╡ ╨╖╨░╨╝╨╡╨╜╨╡╨╜╨╛ ╤Б ╤Б╨╛╤Е╤А╨░╨╜╨╡╨╜╨╕╨╡╨╝ ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╨╡╤З╨╜╨╛╨╣ ╨│╤А╤Г╨┐╨┐╤Л ╨╕ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╨╣ ╨╖╨┤╨╛╤А╨╛╨▓╤М╤П."
+    }
+  },
+  "isError": false
+}

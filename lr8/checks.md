@@ -9,7 +9,7 @@
 
 ## 1. Backend и контракт API
 
-Команды выполнялись 23.12.2026 в `AI-Coach-backend` на PostgreSQL 17 (отдельный временный кластер, порт 55433; Docker daemon был недоступен).
+Команды выполнялись 23.12.2026 в `AI-Coach-backend` на PostgreSQL 17 (отдельный временный кластер, порт 55433; на момент первичного прогона Docker daemon был недоступен; позднее стек `db + api + mcp` дополнительно проверен через Docker Compose — см. раздел 2).
 
 | Проверка | Команда | Фактический результат |
 | --- | --- | --- |
@@ -33,8 +33,9 @@
 | stdio-транспорт | Python MCP SDK 1.30.0 | `serverInfo: ai-fitness-coach 1.30.0`, 4 tools, 3 resources/шаблона, 3 prompts, чтение resource и рендер промпта | [`mcp_stdio_client.txt`](mcp/evidence/mcp_stdio_client.txt) |
 | Аудит | SQL-запрос к `agent_audit_log` и `GET /api/admin/audit-log` | 8 записей MCP (`actor=mcp-agent`): 7 `success`, 1 `error`; видны в админском API | [`audit_rows.txt`](mcp/evidence/audit_rows.txt), [`admin_audit_api.json`](mcp/evidence/admin_audit_api.json) |
 | Маскирование секретов | `app.services.audit.log_audit` на тестовом payload + чтение из БД | `password`, `api_key`, `access_token` сохранены как `***`, несекретное поле `safe` сохранено | [`masking_probe.txt`](mcp/evidence/masking_probe.txt), [`masking_row.txt`](mcp/evidence/masking_row.txt) |
+| Docker Compose стек (`db + api + mcp`) | `docker compose up -d --build --wait` (копия compose с хостовыми портами 18000→api:8000, 55434→db:5432 из-за занятых локальных портов; MCP — 8001), `docker ps`, REST-запросы, MCP Inspector CLI, SQL в контейнере | все 3 контейнера `healthy`; `/health`, `/health/db` — ok; 2909 упражнений, 2 пользователя; MCP Inspector: 4 tools / 3 resources / 3 prompts; вызваны все 4 tools, прочитаны 3 resources, отрендерены 3 prompts; 7 записей `mcp-agent` в аудите; маскирование `***` подтверждено в контейнерной БД | [`mcp/evidence/docker/`](mcp/evidence/docker/), [протокол](mcp/README.md) |
 
-**Ограничение:** Docker-стек `db + api + mcp` локально не поднимался (daemon недоступен); проверка выполнена на локальном PostgreSQL 17 и Python-запуске `mcp_server.server`. Подключение к Claude Desktop/Cursor и размещение MCP на Render не проверялись.
+**Ограничение:** MCP не подключался к Claude Desktop/Cursor и не размещался на Render (`render.yaml` описывает только REST API); проверены официальный MCP Inspector CLI (streamable-http) и Python MCP SDK (stdio) на локальном PostgreSQL и на стеке Docker Compose.
 
 ---
 
@@ -67,8 +68,8 @@
 
 | Репозиторий | Последний прогон | Коммит | Итог workflow | Job-детали |
 | --- | --- | --- | --- | --- |
-| [AI-Coach-backend](https://github.com/fpmi-hci-2026/AI-Coach-backend) | [50789031019](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/50789031019) | `bd3861f` | success | `Контракт OpenAPI` — success; `Тесты и покрытие (PostgreSQL)` — success; `Сборка и smoke-проверка Docker` — success; `SonarQube (quality gate)` — **failure** (non-blocking, gate не подтверждён) |
-| [AI-Coach-mobile](https://github.com/fpmi-hci-2026/AI-Coach-mobile) | [50786117133](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/50786117133) | `5fdfa69` | success | `Тесты и проверка типов` — success; `SonarQube (quality gate)` — success, шаг сканирования skipped |
+| [AI-Coach-backend](https://github.com/fpmi-hci-2026/AI-Coach-backend) | [51394698226](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/51394698226) (ранее [50789031019](https://github.com/fpmi-hci-2026/AI-Coach-backend/actions/runs/50789031019) на `bd3861f`) | `011e9a3` | success | `Контракт OpenAPI` — success; `Тесты и покрытие (PostgreSQL)` — success; `Сборка и smoke-проверка Docker` — success; `SonarQube (quality gate)` — **failure** (non-blocking, gate не подтверждён) |
+| [AI-Coach-mobile](https://github.com/fpmi-hci-2026/AI-Coach-mobile) | [51394705886](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/51394705886) (ранее [50786117133](https://github.com/fpmi-hci-2026/AI-Coach-mobile/actions/runs/50786117133) на `5fdfa69`) | `8809dbb` | success | `Тесты и проверка типов` — success; `SonarQube (quality gate)` — success, шаг сканирования skipped |
 | [AI-Coach-web](https://github.com/fpmi-hci-2026/AI-Coach-web) | [50079193232](https://github.com/fpmi-hci-2026/AI-Coach-web/actions/runs/50079193232) | `fababff` | success | `Качество и тесты` — success; `SonarQube quality gate` — success, шаг сканирования skipped; `Сборка` — success |
 
 Облачные URL (проверялись в ЛР7; актуальная повторная проверка после готовности web будет добавлена): backend [https://ai-coach-backend-8im3.onrender.com](https://ai-coach-backend-8im3.onrender.com), web [https://ai-coach-web-tau.vercel.app](https://ai-coach-web-tau.vercel.app).

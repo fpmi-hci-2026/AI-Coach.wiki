@@ -1,0 +1,109 @@
+﻿{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"ok\": true,\n  \"data\": {\n    \"workout_id\": 1,\n    \"user\": \"╨Р╨╜╨╜╨░\",\n    \"applied_safety_constraints\": [\n      \"Spine (╨Я╨╛╨╖╨▓╨╛╨╜╨╛╤З╨╜╨╕╨║)\"\n    ],\n    \"blocked_load_flags\": [\n      \"Spine_Load\"\n    ],\n    \"safety\": {\n      \"applied_injuries\": [\n        \"Spine (╨Я╨╛╨╖╨▓╨╛╨╜╨╛╤З╨╜╨╕╨║)\"\n      ],\n      \"blocked_flags\": [\n        \"Spine_Load\"\n      ],\n      \"excluded_count\": 245,\n      \"safety_guarantee\": \"0% ╨┐╤А╨╛╤В╨╕╨▓╨╛╨┐╨╛╨║╨░╨╖╨░╨╜╨╜╤Л╤Е ╤Г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╨╣ ╨▓ ╨┐╨╗╨░╨╜╨╡\"\n    },\n    \"plan_summary\": {\n      \"total_slots\": 7,\n      \"estimated_duration\": 45\n    },\n    \"slots\": [\n      {\n        \"workout_item_id\": 1,\n        \"order\": 1,\n        \"type\": \"╨а╨░╨╖╨╝╨╕╨╜╨║╨░ (Warm-up)\",\n        \"exercise\": \"Seated Glute\",\n        \"body_part\": \"Glutes\",\n        \"equipment\": \"Body Only\",\n        \"safety_verified\": true,\n        \"reason\": \"╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Glutes ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Body Only. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0.\"\n      },\n      {\n        \"workout_item_id\": 2,\n        \"order\": 2,\n        \"type\": \"╨С╨░╨╖╨╛╨▓╨╛╨╡ (Compound)\",\n        \"exercise\": \"Square Hop\",\n        \"body_part\": \"Quadriceps\",\n        \"equipment\": \"Body Only\",\n        \"safety_verified\": true,\n        \"reason\": \"╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Quadriceps ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Body Only. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0.\"\n      },\n      {\n        \"workout_item_id\": 3,\n        \"order\": 3,\n        \"type\": \"╨С╨░╨╖╨╛╨▓╨╛╨╡ (Compound)\",\n        \"exercise\": \"Hip Lift with Band\",\n        \"body_part\": \"Glutes\",\n        \"equipment\": \"Bands\",\n        \"safety_verified\": true,\n        \"reason\": \"╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Glutes ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Bands. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0.\"\n      },\n      {\n        \"workout_item_id\": 4,\n        \"order\": 4,\n        \"type\": \"╨Ш╨╖╨╛╨╗╨╕╤А╤Г╤О╤Й╨╡╨╡ (Isolation)\",\n        \"exercise\": \"Hip Flexion with Band\",\n        \"body_part\": \"Quadriceps\",\n        \"equipment\": \"Bands\",\n        \"safety_verified\": true,\n        \"reason\": \"╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Quadriceps ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Bands. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0.\"\n      },\n      {\n        \"workout_item_id\": 5,\n        \"order\": 5,\n        \"type\": \"╨Ш╨╖╨╛╨╗╨╕╤А╤Г╤О╤Й╨╡╨╡ (Isolation)\",\n        \"exercise\": \"Hip Extension with Bands\",\n        \"body_part\": \"Glutes\",\n        \"equipment\": \"Bands\",\n        \"safety_verified\": true,\n        \"reason\": \"╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Glutes ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Bands. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0.\"\n      },\n      {\n        \"workout_item_id\": 6,\n        \"order\": 6,\n        \"type\": \"╨Ш╨╖╨╛╨╗╨╕╤А╤Г╤О╤Й╨╡╨╡ (Isolation)\",\n        \"exercise\": \"Forward Band Walk\",\n        \"body_part\": \"Quadriceps\",\n        \"equipment\": \"Bands\",\n        \"safety_verified\": true,\n        \"reason\": \"╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Quadriceps ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Bands. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0.\"\n      }\n    ],\n    \"cooldown\": [\n      {\n        \"workout_item_id\": 7,\n        \"order\": 7,\n        \"exercise\": \"All Fours Quad Stretch\",\n        \"type\": \"Stretching\",\n        \"slot_type\": \"╨а╨░╤Б╤В╤П╨╢╨║╨░ (Cool-down)\",\n        \"reason\": \"╨Ч╨░╨╝╨╕╨╜╨║╨░: ╤А╨░╤Б╤В╤П╨╢╨╡╨╜╨╕╨╡ ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╤Л Quadriceps, ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛ ╨┐╤А╨╕ ╨▓╨░╤И╨╕╤Е ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╤П╤Е (Spine_Load = 0); ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤М Body Only.\"\n      }\n    ],\n    \"message\": null\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "data": {
+      "workout_id": 1,
+      "user": "╨Р╨╜╨╜╨░",
+      "applied_safety_constraints": [
+        "Spine (╨Я╨╛╨╖╨▓╨╛╨╜╨╛╤З╨╜╨╕╨║)"
+      ],
+      "blocked_load_flags": [
+        "Spine_Load"
+      ],
+      "safety": {
+        "applied_injuries": [
+          "Spine (╨Я╨╛╨╖╨▓╨╛╨╜╨╛╤З╨╜╨╕╨║)"
+        ],
+        "blocked_flags": [
+          "Spine_Load"
+        ],
+        "excluded_count": 245,
+        "safety_guarantee": "0% ╨┐╤А╨╛╤В╨╕╨▓╨╛╨┐╨╛╨║╨░╨╖╨░╨╜╨╜╤Л╤Е ╤Г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╨╣ ╨▓ ╨┐╨╗╨░╨╜╨╡"
+      },
+      "plan_summary": {
+        "total_slots": 7,
+        "estimated_duration": 45
+      },
+      "slots": [
+        {
+          "workout_item_id": 1,
+          "order": 1,
+          "type": "╨а╨░╨╖╨╝╨╕╨╜╨║╨░ (Warm-up)",
+          "exercise": "Seated Glute",
+          "body_part": "Glutes",
+          "equipment": "Body Only",
+          "safety_verified": true,
+          "reason": "╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Glutes ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Body Only. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0."
+        },
+        {
+          "workout_item_id": 2,
+          "order": 2,
+          "type": "╨С╨░╨╖╨╛╨▓╨╛╨╡ (Compound)",
+          "exercise": "Square Hop",
+          "body_part": "Quadriceps",
+          "equipment": "Body Only",
+          "safety_verified": true,
+          "reason": "╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Quadriceps ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Body Only. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0."
+        },
+        {
+          "workout_item_id": 3,
+          "order": 3,
+          "type": "╨С╨░╨╖╨╛╨▓╨╛╨╡ (Compound)",
+          "exercise": "Hip Lift with Band",
+          "body_part": "Glutes",
+          "equipment": "Bands",
+          "safety_verified": true,
+          "reason": "╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Glutes ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Bands. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0."
+        },
+        {
+          "workout_item_id": 4,
+          "order": 4,
+          "type": "╨Ш╨╖╨╛╨╗╨╕╤А╤Г╤О╤Й╨╡╨╡ (Isolation)",
+          "exercise": "Hip Flexion with Band",
+          "body_part": "Quadriceps",
+          "equipment": "Bands",
+          "safety_verified": true,
+          "reason": "╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Quadriceps ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Bands. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0."
+        },
+        {
+          "workout_item_id": 5,
+          "order": 5,
+          "type": "╨Ш╨╖╨╛╨╗╨╕╤А╤Г╤О╤Й╨╡╨╡ (Isolation)",
+          "exercise": "Hip Extension with Bands",
+          "body_part": "Glutes",
+          "equipment": "Bands",
+          "safety_verified": true,
+          "reason": "╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Glutes ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Bands. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0."
+        },
+        {
+          "workout_item_id": 6,
+          "order": 6,
+          "type": "╨Ш╨╖╨╛╨╗╨╕╤А╤Г╤О╤Й╨╡╨╡ (Isolation)",
+          "exercise": "Forward Band Walk",
+          "body_part": "Quadriceps",
+          "equipment": "Bands",
+          "safety_verified": true,
+          "reason": "╨С╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛: Spine_Load = 0. ╨б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В ╤Б ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╨╡╨╣ Quadriceps ╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤С╨╝ Bands. ╨г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner. ╨С╨╗╨╕╨╖╨╛╤Б╤В╤М ╨┐╤А╨╛╤Д╨╕╨╗╤П (k-NN): 0.57. ╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М ╨┐╨╛ ╤Б╨╗╨╛╨▓╨░╨╝-╨╝╨╛╨┤╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨░╨╝: 0.0."
+        }
+      ],
+      "cooldown": [
+        {
+          "workout_item_id": 7,
+          "order": 7,
+          "exercise": "All Fours Quad Stretch",
+          "type": "Stretching",
+          "slot_type": "╨а╨░╤Б╤В╤П╨╢╨║╨░ (Cool-down)",
+          "reason": "╨Ч╨░╨╝╨╕╨╜╨║╨░: ╤А╨░╤Б╤В╤П╨╢╨╡╨╜╨╕╨╡ ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╤Ж╤Л Quadriceps, ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛ ╨┐╤А╨╕ ╨▓╨░╤И╨╕╤Е ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╤П╤Е (Spine_Load = 0); ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤М Body Only."
+        }
+      ],
+      "message": null
+    }
+  },
+  "isError": false
+}

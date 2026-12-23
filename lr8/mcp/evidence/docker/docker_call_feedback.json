@@ -1,0 +1,19 @@
+﻿{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"ok\": true,\n  \"data\": {\n    \"success\": true,\n    \"workout_item_id\": 3,\n    \"rating\": 8,\n    \"is_skipped\": false,\n    \"message\": \"╨Ю╤Ж╨╡╨╜╨║╨░ ╤Б╨╛╤Е╤А╨░╨╜╨╡╨╜╨░\"\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "data": {
+      "success": true,
+      "workout_item_id": 3,
+      "rating": 8,
+      "is_skipped": false,
+      "message": "╨Ю╤Ж╨╡╨╜╨║╨░ ╤Б╨╛╤Е╤А╨░╨╜╨╡╨╜╨░"
+    }
+  },
+  "isError": false
+}

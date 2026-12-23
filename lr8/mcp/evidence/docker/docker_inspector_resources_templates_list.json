@@ -1,0 +1,16 @@
+﻿{
+  "resourceTemplates": [
+    {
+      "name": "resource_user_profile",
+      "uriTemplate": "profile://user/{user_id}",
+      "description": "╨Я╤А╨╛╤Д╨╕╨╗╤М ╨░╤В╨╗╨╡╤В╨░: ╤Г╤А╨╛╨▓╨╡╨╜╤М, ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤М ╨╕ ╨╝╨╡╨┤╨╕╤Ж╨╕╨╜╤Б╨║╨╕╨╡ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╤П (╨▒╨╡╨╖ ╨┐╨░╤А╨╛╨╗╨╡╨╣).",
+      "mimeType": "text/plain"
+    },
+    {
+      "name": "resource_recent_sessions",
+      "uriTemplate": "history://user/{user_id}/recent-sessions",
+      "description": "╨Ш╤Б╤В╨╛╤А╨╕╤П ╨╜╨╡╨┤╨░╨▓╨╜╨╕╤Е ╤В╤А╨╡╨╜╨╕╤А╨╛╨▓╨╛╨║ ╤Б ╨╛╤Ж╨╡╨╜╨║╨░╨╝╨╕ ╨╕ ╤Д╨░╨║╤В╨░╨╝╨╕ ╨┐╤А╨╛╨┐╤Г╤Б╨║╨╛╨▓.",
+      "mimeType": "text/plain"
+    }
+  ]
+}
