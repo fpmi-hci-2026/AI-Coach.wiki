@@ -1,8 +1,8 @@
-﻿{
+{
   "content": [
     {
       "type": "text",
-      "text": "{\n  \"ok\": true,\n  \"data\": {\n    \"workout_item_id\": 2,\n    \"original_exercise\": \"Square Hop\",\n    \"replacement_exercise\": {\n      \"id\": 2412,\n      \"title\": \"Alternate Leg Diagonal Bound\",\n      \"equipment\": \"Body Only\",\n      \"body_part\": \"Quadriceps\",\n      \"xai\": \"╨Ч╨░╨╝╨╡╨╜╨░: ╤В╨░ ╨╢╨╡ ╨╝╤Л╤И╤Ж╨░ Quadriceps, Spine_Load = 0; ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤М Body Only, ╤Г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner.\"\n    },\n    \"safety_note\": \"╨г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╨╡ ╨╖╨░╨╝╨╡╨╜╨╡╨╜╨╛ ╤Б ╤Б╨╛╤Е╤А╨░╨╜╨╡╨╜╨╕╨╡╨╝ ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╨╡╤З╨╜╨╛╨╣ ╨│╤А╤Г╨┐╨┐╤Л ╨╕ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╨╣ ╨╖╨┤╨╛╤А╨╛╨▓╤М╤П.\"\n  }\n}"
+      "text": "{\n  \"ok\": true,\n  \"data\": {\n    \"workout_item_id\": 2,\n    \"original_exercise\": \"Square Hop\",\n    \"replacement_exercise\": {\n      \"id\": 2412,\n      \"title\": \"Alternate Leg Diagonal Bound\",\n      \"equipment\": \"Body Only\",\n      \"body_part\": \"Quadriceps\",\n      \"xai\": \"Замена: та же мышца Quadriceps, Spine_Load = 0; инвентарь Body Only, уровень Beginner подходит для Beginner.\"\n    },\n    \"safety_note\": \"Упражнение заменено с сохранением целевой мышечной группы и ограничений здоровья.\"\n  }\n}"
     }
   ],
   "structuredContent": {
@@ -15,9 +15,9 @@
         "title": "Alternate Leg Diagonal Bound",
         "equipment": "Body Only",
         "body_part": "Quadriceps",
-        "xai": "╨Ч╨░╨╝╨╡╨╜╨░: ╤В╨░ ╨╢╨╡ ╨╝╤Л╤И╤Ж╨░ Quadriceps, Spine_Load = 0; ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤М Body Only, ╤Г╤А╨╛╨▓╨╡╨╜╤М Beginner ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨┤╨╗╤П Beginner."
+        "xai": "Замена: та же мышца Quadriceps, Spine_Load = 0; инвентарь Body Only, уровень Beginner подходит для Beginner."
       },
-      "safety_note": "╨г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╨╡ ╨╖╨░╨╝╨╡╨╜╨╡╨╜╨╛ ╤Б ╤Б╨╛╤Е╤А╨░╨╜╨╡╨╜╨╕╨╡╨╝ ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╤Л╤И╨╡╤З╨╜╨╛╨╣ ╨│╤А╤Г╨┐╨┐╤Л ╨╕ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╨╣ ╨╖╨┤╨╛╤А╨╛╨▓╤М╤П."
+      "safety_note": "Упражнение заменено с сохранением целевой мышечной группы и ограничений здоровья."
     }
   },
   "isError": false

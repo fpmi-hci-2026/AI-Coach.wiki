@@ -1,15 +1,15 @@
-﻿{
+{
   "resourceTemplates": [
     {
       "name": "resource_user_profile",
       "uriTemplate": "profile://user/{user_id}",
-      "description": "╨Я╤А╨╛╤Д╨╕╨╗╤М ╨░╤В╨╗╨╡╤В╨░: ╤Г╤А╨╛╨▓╨╡╨╜╤М, ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤М ╨╕ ╨╝╨╡╨┤╨╕╤Ж╨╕╨╜╤Б╨║╨╕╨╡ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╤П (╨▒╨╡╨╖ ╨┐╨░╤А╨╛╨╗╨╡╨╣).",
+      "description": "Профиль атлета: уровень, инвентарь и медицинские ограничения (без паролей).",
       "mimeType": "text/plain"
     },
     {
       "name": "resource_recent_sessions",
       "uriTemplate": "history://user/{user_id}/recent-sessions",
-      "description": "╨Ш╤Б╤В╨╛╤А╨╕╤П ╨╜╨╡╨┤╨░╨▓╨╜╨╕╤Е ╤В╤А╨╡╨╜╨╕╤А╨╛╨▓╨╛╨║ ╤Б ╨╛╤Ж╨╡╨╜╨║╨░╨╝╨╕ ╨╕ ╤Д╨░╨║╤В╨░╨╝╨╕ ╨┐╤А╨╛╨┐╤Г╤Б╨║╨╛╨▓.",
+      "description": "История недавних тренировок с оценками и фактами пропусков.",
       "mimeType": "text/plain"
     }
   ]

@@ -1,9 +1,9 @@
-﻿{
+{
   "contents": [
     {
       "uri": "profile://user/2",
       "mimeType": "text/plain",
-      "text": "{\n  \"id\": 2,\n  \"name\": \"╨Р╨╜╨╜╨░\",\n  \"email\": \"user@example.com\",\n  \"role\": \"user\",\n  \"level\": \"Beginner\",\n  \"available_equipment\": [\n    \"Body Only\",\n    \"Dumbbell\",\n    \"Bands\"\n  ],\n  \"active_injuries\": [\n    {\n      \"name\": \"Knee (╨Ъ╨╛╨╗╨╡╨╜╨╕)\",\n      \"flag\": \"Knee_Load\"\n    },\n    {\n      \"name\": \"Spine (╨Я╨╛╨╖╨▓╨╛╨╜╨╛╤З╨╜╨╕╨║)\",\n      \"flag\": \"Spine_Load\"\n    }\n  ]\n}"
+      "text": "{\n  \"id\": 2,\n  \"name\": \"Анна\",\n  \"email\": \"user@example.com\",\n  \"role\": \"user\",\n  \"level\": \"Beginner\",\n  \"available_equipment\": [\n    \"Body Only\",\n    \"Dumbbell\",\n    \"Bands\"\n  ],\n  \"active_injuries\": [\n    {\n      \"name\": \"Knee (Колени)\",\n      \"flag\": \"Knee_Load\"\n    },\n    {\n      \"name\": \"Spine (Позвоночник)\",\n      \"flag\": \"Spine_Load\"\n    }\n  ]\n}"
     }
   ]
 }

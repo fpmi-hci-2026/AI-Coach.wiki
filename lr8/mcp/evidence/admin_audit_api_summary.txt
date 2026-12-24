@@ -1,4 +1,4 @@
-﻿
+
 id actor               action                     status  user_id
 -- -----               ------                     ------  -------
 10 mcp-agent           read_guidelines            success        

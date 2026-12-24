@@ -1,15 +1,8 @@
-﻿node.exe : Processing request of type ListToolsRequest
-строка:1 знак:1
-+ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Processing requ...istToolsRequest:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
 {
   "tools": [
     {
       "name": "request_safe_workout_plan",
-      "description": "╨Ч╨░╨┐╤А╨╛╤Б╨╕╤В╤М ╨│╨╡╨╜╨╡╤А╨░╤Ж╨╕╤О ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╨│╨╛ ╨┐╨╗╨░╨╜╨░ ╤В╤А╨╡╨╜╨╕╤А╨╛╨▓╨║╨╕ ╤Г ╨╝╨░╤В╨╡╨╝╨░╤В╨╕╤З╨╡╤Б╨║╨╛╨│╨╛ ╤П╨┤╤А╨░.",
+      "description": "Запросить генерацию безопасного плана тренировки у математического ядра.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -56,7 +49,7 @@
     },
     {
       "name": "find_exercise_replacement",
-      "description": "╨Я╨╛╨┤╨╛╨▒╤А╨░╤В╤М ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╨╡ ╨░╨╗╤М╤В╨╡╤А╨╜╨░╤В╨╕╨▓╨╜╨╛╨╡ ╤Г╨┐╤А╨░╨╢╨╜╨╡╨╜╨╕╨╡ ╨┐╤А╨╕ ╨▒╨╛╨╗╨╕ ╨╕╨╗╨╕ ╨╛╤В╤Б╤Г╤В╤Б╤В╨▓╨╕╨╕ ╨╕╨╜╨▓╨╡╨╜╤В╨░╤А╤П.",
+      "description": "Подобрать безопасное альтернативное упражнение при боли или отсутствии инвентаря.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -95,7 +88,7 @@
     },
     {
       "name": "log_coaching_feedback",
-      "description": "╨Ч╨░╤Д╨╕╨║╤Б╨╕╤А╨╛╨▓╨░╤В╤М ╤Б╤Г╨▒╤К╨╡╨║╤В╨╕╨▓╨╜╤Г╤О ╨╛╤Ж╨╡╨╜╨║╤Г ╨╜╨░╨│╤А╤Г╨╖╨║╨╕ ╨┐╨╛ ╤И╨║╨░╨╗╨╡ RPE (1тАУ10) ╨╕╨╗╨╕ ╨┐╤А╨╛╨┐╤Г╤Б╨║ (-1).",
+      "description": "Зафиксировать субъективную оценку нагрузки по шкале RPE (1–10) или пропуск (-1).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -139,7 +132,7 @@
     },
     {
       "name": "register_injury_constraint",
-      "description": "╨Ч╨░╤А╨╡╨│╨╕╤Б╤В╤А╨╕╤А╨╛╨▓╨░╤В╤М ╨╜╨╛╨▓╨╛╨╡ ╨╝╨╡╨┤╨╕╤Ж╨╕╨╜╤Б╨║╨╛╨╡ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╨╡ (╤В╤А╨░╨▓╨╝╤Г) ╤Б╨╛ ╤Б╨╗╨╛╨▓ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П.",
+      "description": "Зарегистрировать новое медицинское ограничение (травму) со слов пользователя.",
       "inputSchema": {
         "type": "object",
         "properties": {

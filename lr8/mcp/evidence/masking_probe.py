@@ -1,4 +1,4 @@
-﻿from app.db.session import SessionLocal
+from app.db.session import SessionLocal
 from app.services.audit import log_audit
 from app.models import AgentAuditLog
 with SessionLocal() as s:
