@@ -1,27 +1,37 @@
-Проверка облачных сервисов AI Coach
-Дата/время: 2026-12-23 22:38:41 +03:00 (Europe/Moscow)
+РџСЂРѕРІРµСЂРєР° РѕР±Р»Р°С‡РЅС‹С… СЃРµСЂРІРёСЃРѕРІ AI Coach
+Р”Р°С‚Р°/РІСЂРµРјСЏ: 2026-12-24 16:57:09 вЂ“ 16:58:17 +03:00 (Europe/Moscow)
 
 Backend (Render): https://ai-coach-backend-8im3.onrender.com
-- GET /health -> 200 за 42.6 с (холодный старт Render free), тело: {"status":"ok","version":"1.0.0"}
-- GET /health/db -> 200 за 0.2 с, тело: {"status":"ok","database":"ok"}
-- GET /api/workouts/form-data -> 200 за 0.3 с, длина 591 байт (muscles, equipment, injuries, levels, types)
-- GET /openapi.json -> 200, 31 путь; присутствуют /api/workouts/generate и /api/admin/stats
-- GET /api/exercises?skip=0&limit=1 -> 200, Content-Range: exercises 0-0/2909
-- POST /api/workouts/generate без токена -> 401
-Повторная проверка GET /health: 200, {"status":"ok","version":"1.0.0"}
+- GET /health -> 200 Р·Р° 0.57 СЃ (РїРµСЂРІР°СЏ РїРѕРїС‹С‚РєР°, РёРЅСЃС‚Р°РЅСЃ СѓР¶Рµ Р±С‹Р» РїСЂРѕРіСЂРµС‚ вЂ” С…РѕР»РѕРґРЅС‹Р№ СЃС‚Р°СЂС‚ РЅРµ РїРѕС‚СЂРµР±РѕРІР°Р»СЃСЏ), С‚РµР»Рѕ: {"status":"ok","version":"1.0.0"}
+- GET /health/db -> 200 Р·Р° 0.23 СЃ, С‚РµР»Рѕ: {"status":"ok","database":"ok"}
+- GET /api/workouts/form-data -> 200 Р·Р° 0.30 СЃ, РґР»РёРЅР° 591 Р±Р°Р№С‚ (muscles, equipment, injuries, levels, types; РјР°СЃСЃРёРІС‹ 17/12/3/3/7)
+- GET /openapi.json -> 200 Р·Р° 0.69 СЃ, 31 РїСѓС‚СЊ; РїСЂРёСЃСѓС‚СЃС‚РІСѓСЋС‚ /api/workouts/generate Рё /api/admin/stats
+- GET /api/exercises?skip=0&limit=1 -> 200 Р·Р° 0.11 СЃ, Content-Range: exercises 0-0/2909
+- POST /api/workouts/generate Р±РµР· С‚РѕРєРµРЅР° -> 401 Р·Р° 0.12 СЃ, С‚РµР»Рѕ: {"detail":"РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕРІРµСЂРёС‚СЊ СѓС‡РµС‚РЅС‹Рµ РґР°РЅРЅС‹Рµ (РўРѕРєРµРЅ РЅРµРґРµР№СЃС‚РІРёС‚РµР»РµРЅ)"}
+- CORS GET /health СЃ Origin https://ai-coach-web-tau.vercel.app -> 200 Р·Р° 0.13 СЃ, Access-Control-Allow-Origin: https://ai-coach-web-tau.vercel.app, Access-Control-Allow-Credentials: true
+- CORS preflight OPTIONS /api/workouts/generate -> 200 Р·Р° 0.13 СЃ, Access-Control-Allow-Origin: https://ai-coach-web-tau.vercel.app, Access-Control-Allow-Methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, QUERY, Access-Control-Allow-Headers: content-type,authorization
+- GET /docs -> 200, Swagger UI В«AI Coach API 1.0.0 OAS 3.1В»
 
-Web (Vercel): https://ai-coach-web-tau.vercel.app
-- GET / -> 200 (0.8 с), содержит logo.svg и icon-192 (обновлённая сборка ЛР8)
-- GET /login -> 200 (0.4 с)
-- GET /register -> 200 (0.4 с)
-- GET /catalog -> 200 (0.3 с)
-- GET /generator -> 200 (0.3 с)
-- GET /history -> 200 (0.3 с)
-- GET /profile -> 200 (0.4 с)
-- GET /admin -> 200 (0.4 с)
-- GET /assistant -> 200 (0.3 с)
-- GET /forgot-password -> 200 (0.6 с)
-Защищённые маршруты без токена отдают оболочку приложения (страница входа/редирект на клиенте).
+Web (Vercel): https://ai-coach-web-tau.vercel.app (Server: Vercel, x-vercel-id СЃ СЂРµРіРёРѕРЅРѕРј fra1)
+- GET / -> 200 (0.70 СЃ, 21 714 Р±Р°Р№С‚), СЃРѕРґРµСЂР¶РёС‚ logo.svg Рё icon-192 (РѕР±РЅРѕРІР»С‘РЅРЅР°СЏ СЃР±РѕСЂРєР° Р›Р 8), title В«AI Coach вЂ” РїРµСЂСЃРѕРЅР°Р»СЊРЅС‹Рµ Рё Р±РµР·РѕРїР°СЃРЅС‹Рµ С‚СЂРµРЅРёСЂРѕРІРєРёВ»
+- GET /login -> 200 (0.45 СЃ)
+- GET /register -> 200 (0.45 СЃ)
+- GET /catalog -> 200 (0.31 СЃ)
+- GET /generator -> 200 (0.44 СЃ), title В«Р“РµРЅРµСЂР°С‚РѕСЂ С‚СЂРµРЅРёСЂРѕРІРєРё вЂ” AI CoachВ», РІ HTML РµСЃС‚СЊ logo.svg Рё icon-192
+- GET /history -> 200 (0.45 СЃ)
+- GET /profile -> 200 (0.32 СЃ)
+- GET /admin -> 200 (0.46 СЃ)
+- GET /assistant -> 200 (0.33 СЃ)
+- GET /forgot-password -> 200 (0.31 СЃ)
+Р—Р°С‰РёС‰С‘РЅРЅС‹Рµ РјР°СЂС€СЂСѓС‚С‹ Р±РµР· С‚РѕРєРµРЅР° РЅР° СЃРµСЂРІРµСЂРµ РѕС‚РґР°СЋС‚ 200 (РѕР±РѕР»РѕС‡РєР° РїСЂРёР»РѕР¶РµРЅРёСЏ), Р° РІ Р±СЂР°СѓР·РµСЂРµ РїСЂРѕРёСЃС…РѕРґРёС‚ РєР»РёРµРЅС‚СЃРєРёР№ СЂРµРґРёСЂРµРєС‚: /generator -> /login?next=%2Fgenerator (РїРѕРґС‚РІРµСЂР¶РґРµРЅРѕ Playwright, Р·Р°РіРѕР»РѕРІРѕРє В«Р’С…РѕРґ вЂ” AI CoachВ»).
 
-Примечание: локальные проверки Lighthouse/W3C/скриншоты выполнялись на production-стеке
-(PG 16 + backend :8000 + web :3000, standalone-образ Next.js) из AI-Coach-web/e2e/docker-compose.e2e.yml.
+РџСЂРёРјРµС‡Р°РЅРёРµ: Р»РѕРєР°Р»СЊРЅС‹Рµ РїСЂРѕРІРµСЂРєРё Lighthouse/W3C/СЃРєСЂРёРЅС€РѕС‚С‹ РІС‹РїРѕР»РЅСЏР»РёСЃСЊ РЅР° production-СЃС‚РµРєРµ
+(PG 16 + backend :8000 + web :3000, standalone-РѕР±СЂР°Р· Next.js) РёР· AI-Coach-web/e2e/docker-compose.e2e.yml.
+РћР±Р»Р°С‡РЅР°СЏ РїСЂРѕРІРµСЂРєР° 2026-12-24 РІС‹РїРѕР»РЅРµРЅР° СЃ Р»РѕРєР°Р»СЊРЅРѕР№ РјР°С€РёРЅС‹ С‡РµСЂРµР· Node.js fetch (undici) Рё Playwright Chromium headless; РІСЃРµ Р·Р°РїСЂРѕСЃС‹ Рє Render Рё Vercel Р·Р°РІРµСЂС€РёР»РёСЃСЊ СѓСЃРїРµС€РЅРѕ СЃ РїРµСЂРІРѕР№ РїРѕРїС‹С‚РєРё.
+
+РЎРєСЂРёРЅС€РѕС‚С‹ (Playwright Chromium headless, viewport 1440x900, waitUntil networkidle, СЃРІРµР¶РёРµ РѕС‚ 2026-12-24 16:57вЂ“16:58):
+- lr8/screenshots/cloud-vercel-home-1440.png вЂ” 93 275 Р±Р°Р№С‚ (200, РіР»Р°РІРЅР°СЏ СЃС‚СЂР°РЅРёС†Р° Vercel)
+- lr8/screenshots/cloud-vercel-login-1440.png вЂ” 161 481 Р±Р°Р№С‚ (200, /login, С„РѕСЂРјР° В«Р’С…РѕРґ РІ Р»РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚В»)
+- lr8/screenshots/cloud-vercel-generator-1440.png вЂ” 161 481 Р±Р°Р№С‚ (РѕС‚РєСЂС‹С‚ /generator, РєР»РёРµРЅС‚СЃРєРёР№ СЂРµРґРёСЂРµРєС‚ РЅР° /login?next=%2Fgenerator вЂ” РЅР° СЃРЅРёРјРєРµ СЃС‚СЂР°РЅРёС†Р° РІС…РѕРґР°)
+- lr8/screenshots/cloud-render-health.png вЂ” 7 953 Р±Р°Р№С‚ (200, /health, Р±СЂР°СѓР·РµСЂ РїРѕРєР°Р·С‹РІР°РµС‚ JSON {"status":"ok","version":"1.0.0"})
+- lr8/screenshots/cloud-render-docs.png вЂ” 65 376 Р±Р°Р№С‚ (200, /docs, Swagger UI В«AI Coach API 1.0.0В»)

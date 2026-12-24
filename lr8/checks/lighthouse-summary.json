@@ -3,138 +3,138 @@
   "runs": {
     "home": {
       "url": "http://localhost:3000/",
-      "fetchTime": "2026-12-23T19:44:40.738Z",
+      "fetchTime": "2026-12-24T14:44:36.723Z",
       "formFactor": "mobile",
       "scores": {
-        "performance": 99,
-        "accessibility": 100,
-        "best-practices": 100
-      },
-      "metrics": {
-        "first-contentful-paint": "1.4 s",
-        "largest-contentful-paint": "1.8 s",
-        "total-blocking-time": "70 ms",
-        "cumulative-layout-shift": "0.007",
-        "speed-index": "1.4 s"
-      }
-    },
-    "login": {
-      "url": "http://localhost:3000/login",
-      "fetchTime": "2026-12-23T19:45:01.720Z",
-      "formFactor": "mobile",
-      "scores": {
-        "performance": 93,
-        "accessibility": 100,
-        "best-practices": 100
-      },
-      "metrics": {
-        "first-contentful-paint": "1.4 s",
-        "largest-contentful-paint": "2.5 s",
-        "total-blocking-time": "30 ms",
-        "cumulative-layout-shift": "0.114",
-        "speed-index": "1.4 s"
-      }
-    },
-    "register": {
-      "url": "http://localhost:3000/register",
-      "fetchTime": "2026-12-23T19:45:18.644Z",
-      "formFactor": "mobile",
-      "scores": {
-        "performance": 96,
-        "accessibility": 100,
-        "best-practices": 100
-      },
-      "metrics": {
-        "first-contentful-paint": "1.4 s",
-        "largest-contentful-paint": "2.6 s",
-        "total-blocking-time": "50 ms",
-        "cumulative-layout-shift": "0.057",
-        "speed-index": "1.4 s"
-      }
-    },
-    "forgot-password": {
-      "url": "http://localhost:3000/forgot-password",
-      "fetchTime": "2026-12-23T19:45:35.786Z",
-      "formFactor": "mobile",
-      "scores": {
-        "performance": 99,
-        "accessibility": 100,
-        "best-practices": 100
-      },
-      "metrics": {
-        "first-contentful-paint": "1.4 s",
-        "largest-contentful-paint": "2.1 s",
-        "total-blocking-time": "40 ms",
-        "cumulative-layout-shift": "0.001",
-        "speed-index": "1.4 s"
-      }
-    },
-    "admin": {
-      "url": "http://localhost:3000/admin",
-      "fetchTime": "2026-12-23T19:46:23.442Z",
-      "formFactor": "mobile",
-      "scores": {
-        "performance": 94,
+        "performance": 97,
         "accessibility": 100,
         "best-practices": 100
       },
       "metrics": {
         "first-contentful-paint": "0.8 s",
-        "largest-contentful-paint": "3.0 s",
-        "total-blocking-time": "100 ms",
+        "largest-contentful-paint": "2.4 s",
+        "total-blocking-time": "90 ms",
         "cumulative-layout-shift": "0",
         "speed-index": "0.8 s"
       }
     },
-    "generator": {
-      "url": "http://localhost:3000/generator",
-      "fetchTime": "2026-12-23T19:46:06.113Z",
+    "login": {
+      "url": "http://localhost:3000/login",
+      "fetchTime": "2026-12-24T14:44:49.205Z",
       "formFactor": "mobile",
       "scores": {
-        "performance": 85,
+        "performance": 97,
         "accessibility": 100,
         "best-practices": 100
       },
       "metrics": {
-        "first-contentful-paint": "1.1 s",
-        "largest-contentful-paint": "3.1 s",
+        "first-contentful-paint": "0.8 s",
+        "largest-contentful-paint": "2.6 s",
+        "total-blocking-time": "70 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "0.8 s"
+      }
+    },
+    "register": {
+      "url": "http://localhost:3000/register",
+      "fetchTime": "2026-12-24T14:45:01.565Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0.8 s",
+        "largest-contentful-paint": "2.6 s",
+        "total-blocking-time": "60 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "0.8 s"
+      }
+    },
+    "forgot-password": {
+      "url": "http://localhost:3000/forgot-password",
+      "fetchTime": "2026-12-24T14:45:13.975Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0.8 s",
+        "largest-contentful-paint": "2.6 s",
+        "total-blocking-time": "70 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "0.8 s"
+      }
+    },
+    "admin": {
+      "url": "http://localhost:3000/admin",
+      "fetchTime": "2026-12-24T14:45:27.267Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0.6 s",
+        "largest-contentful-paint": "1.5 s",
         "total-blocking-time": "110 ms",
-        "cumulative-layout-shift": "0.182",
-        "speed-index": "1.1 s"
+        "cumulative-layout-shift": "0",
+        "speed-index": "0.7 s"
+      }
+    },
+    "generator": {
+      "url": "http://localhost:3000/generator",
+      "fetchTime": "2026-12-24T14:45:40.597Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0.6 s",
+        "largest-contentful-paint": "1.5 s",
+        "total-blocking-time": "60 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "0.6 s"
       }
     },
     "generator_run1": {
       "url": "http://localhost:3000/generator",
-      "fetchTime": "2026-12-23T19:46:52.615Z",
+      "fetchTime": "2026-12-24T14:45:53.744Z",
       "formFactor": "mobile",
       "scores": {
-        "performance": 84,
+        "performance": 100,
         "accessibility": 100,
         "best-practices": 100
       },
       "metrics": {
-        "first-contentful-paint": "0.8 s",
-        "largest-contentful-paint": "2.9 s",
-        "total-blocking-time": "190 ms",
-        "cumulative-layout-shift": "0.182",
-        "speed-index": "0.8 s"
+        "first-contentful-paint": "0.6 s",
+        "largest-contentful-paint": "1.5 s",
+        "total-blocking-time": "70 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "0.7 s"
       }
     },
     "generator_run2": {
       "url": "http://localhost:3000/generator",
-      "fetchTime": "2026-12-23T19:47:09.843Z",
+      "fetchTime": "2026-12-24T14:46:07.068Z",
       "formFactor": "mobile",
       "scores": {
-        "performance": 87,
+        "performance": 100,
         "accessibility": 100,
         "best-practices": 100
       },
       "metrics": {
-        "first-contentful-paint": "0.8 s",
-        "largest-contentful-paint": "2.9 s",
-        "total-blocking-time": "80 ms",
-        "cumulative-layout-shift": "0.182",
-        "speed-index": "0.8 s"
+        "first-contentful-paint": "0.6 s",
+        "largest-contentful-paint": "1.5 s",
+        "total-blocking-time": "60 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "0.7 s"
       }
     }
   }

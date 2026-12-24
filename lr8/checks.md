@@ -1,6 +1,6 @@
 # Проверки ЛР8
 
-**Дата фиксации:** 23.12.2026  
+**Дата фиксации:** 23.12.2026 (разделы 4.3 Lighthouse, 4.1 скриншоты и 5 облако обновлены 24.12.2026)  
 **Назначение:** сводка фактически выполненных проверок по ЛР8 с доказательствами и ограничениями. Краткий отчёт — [Лабораторная-8](../Лабораторная-8.md), детали MCP — [Проверка MCP-сервера на PostgreSQL (ЛР8)](mcp/README.md), галерея — [Скриншоты ЛР8](screenshots/README.md).
 
 > **Важно о SonarQube.** Job `sonar` присутствует в CI-пайплайнах, но **quality gate не подтверждён**: в `AI-Coach-web` и `AI-Coach-mobile` секреты сканирования не заданы (шаг пропускается), в `AI-Coach-backend` job `sonar` завершается ошибкой и не блокирует workflow. Нигде в отчётах не утверждается, что quality gate пройден.
@@ -60,7 +60,7 @@
 
 - сценарий: вход → каталог → генерация плана (`Quadriceps`/`Glutes`, 45 мин) → XAI-модалка → выполнение → оценка 8/10 → замена упражнения (`Seated Glute` → `Glute Kickback`) → завершение → история → профиль → ИИ-помощник → админка; не-администратор на `/admin` получает экран 403; ошибок JS/консоли — **0**;
 - адаптивность: на 320 px найден и исправлен горизонтальный скролл шапки лендинга (`scrollWidth=365` → `320`, коммит `71565ad`); после исправления на 320 px проверены все ключевые маршруты (`/`, `/login`, `/register`, `/forgot-password`, `/catalog`, `/generator`, `/history`, `/profile`, `/assistant`, `/workout/1`, `/admin`) — `scrollWidth = clientWidth = 320`, прокрутка по X равна 0;
-- снято **36 скриншотов** (320/375/768/1440/1920 px; Chromium, Firefox, Edge) — [`screenshots/`](screenshots/README.md), журнал — [`screenshots-run.txt`](checks/screenshots-run.txt), шаги и результаты — [`browser-scenarios.json`](checks/browser-scenarios.json);
+- снято **36 скриншотов web** (320/375/768/1440/1920 px; Chromium, Firefox, Edge) — [`screenshots/`](screenshots/README.md), журнал — [`screenshots-run.txt`](checks/screenshots-run.txt), шаги и результаты — [`browser-scenarios.json`](checks/browser-scenarios.json) (оба файла относятся к прогону 23.12.2026, исторические данные не переписывались). 24.12.2026 после добавления сортировки каталога обновлены `catalog-1440.png`, `catalog-375.png`, `catalog-1440-firefox.png`, `generator-form-1440.png`, `generator-plan-1440.png`, `generator-plan-375.png`, а также добавлены 5 облачных скриншотов (итого 41 PNG);
 - в `/assistant` локальный Nu HTML Checker нашёл `aria-label` на `div` без роли — исправлено добавлением `role="group"` (`71565ad`).
 
 ### 4.2. Unit и E2E
@@ -73,18 +73,18 @@
 
 ### 4.3. Lighthouse mobile
 
-Локальный production-стек, Lighthouse 12 CLI, `form-factor=mobile`, экран 360×640 DPR 2; для защищённых страниц — авторизация через профиль браузера (JWT в `localStorage`). Полная сводка — [`checks/lighthouse-summary.json`](checks/lighthouse-summary.json).
+Локальный production-стек, Lighthouse 12 CLI (12.8.2), `form-factor=mobile`, экран 360×640 DPR 2, замеры 24.12.2026 17:44–17:46 +03:00; для защищённых страниц (/admin, /generator) — авторизация через профиль браузера (JWT в `localStorage`). Полная сводка — [`checks/lighthouse-summary.json`](checks/lighthouse-summary.json), raw LHR сохранены в [`checks/lhr/`](checks/lhr/): `home.json`, `login.json`, `register.json`, `forgot-password.json`, `admin.json`, `generator.json`, `generator_run1.json`, `generator_run2.json`.
 
 | Страница | Performance | Accessibility | Best Practices | LCP | CLS | TBT |
 | --- | --- | --- | --- | --- | --- | --- |
-| `/` | **99** | **100** | **100** | 1,8 с | 0,007 | 70 мс |
-| `/login` | **93** | **100** | **100** | 2,5 с | 0,114 | 30 мс |
-| `/register` | **96** | **100** | **100** | 2,6 с | 0,057 | 50 мс |
-| `/forgot-password` | **99** | **100** | **100** | 2,1 с | 0,001 | 40 мс |
-| `/admin` (под admin) | **94** | **100** | **100** | 3,0 с | 0 | 100 мс |
-| `/generator` (под admin) | **85 / 84 / 87** (3 прогона) | **100** | **100** | 2,9–3,1 с | 0,182 | 80–190 мс |
+| `/` | **97** | **100** | **100** | 2,4 с | 0 | 90 мс |
+| `/login` | **97** | **100** | **100** | 2,6 с | 0 | 70 мс |
+| `/register` | **97** | **100** | **100** | 2,6 с | 0 | 60 мс |
+| `/forgot-password` | **97** | **100** | **100** | 2,6 с | 0 | 70 мс |
+| `/admin` (под admin) | **99** | **100** | **100** | 1,5 с | 0 | 110 мс |
+| `/generator` (под user) | **100 / 100 / 100** (3 прогона) | **100** | **100** | 1,5 с | 0 | 60–70 мс |
 
-**Ограничение:** на `/generator` Performance **84–87** (< 90) — Lighthouse указывает LCP ~2,9–3,1 с, CLS 0,182, неиспользуемый и legacy JS; Accessibility и Best Practices — 100. На остальных проверенных страницах все три категории ≥ 90.
+Порог **Performance / Accessibility / Best Practices ≥ 90 выполнен на всех проверенных страницах**, включая `/generator` (3 прогона: 100/100/100, CLS 0 на каждом). Для достижения порога выполнены оптимизации: локальные woff2 latin+cyrillic с `<link rel="preload">` и метрически скорректированным fallback-шрифтом (устранён CLS при swap шрифта), отключён агрессивный prefetch ссылок, устранён layout-shift загрузки справочников в `/generator` (загрузочное состояние без сдвига формы), `AuthProvider` вынесен из корневого layout публичных страниц. Ограничение по `/generator` снято.
 
 ### 4.4. W3C-валидация
 
@@ -96,10 +96,11 @@
 
 ## 5. Облако (Render и Vercel)
 
-Проверка 23.12.2026 22:38 +03:00, подробности — [`checks/cloud-checks.txt`](checks/cloud-checks.txt):
+Проверка 24.12.2026 16:57–16:58 +03:00, подробности — [`checks/cloud-checks.txt`](checks/cloud-checks.txt):
 
-- **Render backend:** `GET /health` → 200 за 42,6 с (холодный старт Render free) `{"status":"ok","version":"1.0.0"}`; `GET /health/db` → 200 за 0,2 с `{"status":"ok","database":"ok"}`; `GET /api/workouts/form-data` → 200 за 0,3 с (591 байт); `GET /openapi.json` → 31 путь, включая `/api/workouts/generate` и `/api/admin/stats`; `GET /api/exercises?skip=0&limit=1` → 200, `Content-Range: exercises 0-0/2909`; `POST /api/workouts/generate` без токена → 401.
-- **Vercel web:** `https://ai-coach-web-tau.vercel.app` — `/`, `/login`, `/register`, `/catalog`, `/generator`, `/history`, `/profile`, `/admin`, `/assistant`, `/forgot-password` отвечают 200 (0,3–0,8 с); главная содержит `logo.svg` и `icon-192` (обновлённая сборка ЛР8).
+- **Render backend:** `GET /health` → 200 за 0,57 с `{"status":"ok","version":"1.0.0"}`; `GET /health/db` → 200 за 0,23 с `{"status":"ok","database":"ok"}`; `GET /api/workouts/form-data` → 200 за 0,30 с (591 байт); `GET /openapi.json` → 31 путь, включая `/api/workouts/generate` и `/api/admin/stats`; `GET /api/exercises?skip=0&limit=1` → 200, `Content-Range: exercises 0-0/2909`; `POST /api/workouts/generate` без токена → 401; CORS с Origin Vercel → 200 с `Access-Control-Allow-Origin: https://ai-coach-web-tau.vercel.app`.
+- **Vercel web:** `https://ai-coach-web-tau.vercel.app` — `/`, `/login`, `/register`, `/catalog`, `/generator`, `/history`, `/profile`, `/admin`, `/assistant`, `/forgot-password` отвечают 200 (0,31–0,70 с); главная содержит `logo.svg` и `icon-192`; защищённые маршруты в браузере выполняют клиентский редирект на `/login?next=...`.
+- **Свежие облачные скриншоты (24.12.2026, 1440×900):** [`screenshots/cloud-vercel-home-1440.png`](screenshots/cloud-vercel-home-1440.png), [`cloud-vercel-login-1440.png`](screenshots/cloud-vercel-login-1440.png), [`cloud-vercel-generator-1440.png`](screenshots/cloud-vercel-generator-1440.png), [`cloud-render-health.png`](screenshots/cloud-render-health.png), [`cloud-render-docs.png`](screenshots/cloud-render-docs.png).
 
 ---
 
